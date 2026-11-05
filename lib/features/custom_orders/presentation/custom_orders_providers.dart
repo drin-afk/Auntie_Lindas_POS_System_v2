@@ -1,5 +1,26 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../cart/domain/cart.dart';
 import '../domain/custom_order.dart';
+
+class CustomOrderSalesSummary {
+  const CustomOrderSalesSummary({
+    required this.totalOrdersCount,
+    required this.totalContractValueCentavos,
+    required this.collectedSalesCentavos,
+    required this.pendingBalanceCentavos,
+    required this.fullyPaidCount,
+    required this.pickedUpCount,
+    required this.receiptsIssuedCount,
+  });
+
+  final int totalOrdersCount;
+  final int totalContractValueCentavos;
+  final int collectedSalesCentavos;
+  final int pendingBalanceCentavos;
+  final int fullyPaidCount;
+  final int pickedUpCount;
+  final int receiptsIssuedCount;
+}
 
 final _initialCustomOrders = <CustomOrder>[
   CustomOrder(
@@ -16,6 +37,8 @@ final _initialCustomOrders = <CustomOrder>[
     userId: 'u-cashier-1',
     cashierName: 'Claire',
     cashierCode: 'CSH-001',
+    paymentMethod: PaymentMethod.gcash,
+    paymentReferenceNo: 'GC-55182930',
   ),
   CustomOrder(
     id: 'co-2',
@@ -30,6 +53,8 @@ final _initialCustomOrders = <CustomOrder>[
     userId: 'u-cashier-2',
     cashierName: 'Marco',
     cashierCode: 'CSH-002',
+    paymentMethod: PaymentMethod.cash,
+    paymentReferenceNo: 'CASH-TENDER',
   ),
   CustomOrder(
     id: 'co-3',
@@ -44,6 +69,9 @@ final _initialCustomOrders = <CustomOrder>[
     userId: 'u-cashier-1',
     cashierName: 'Claire',
     cashierCode: 'CSH-001',
+    receiptNo: 'OR-20261019-CO03',
+    paymentMethod: PaymentMethod.maya,
+    paymentReferenceNo: 'MY-66291044',
   ),
 ];
 
@@ -65,11 +93,25 @@ class CustomOrdersController extends StateNotifier<List<CustomOrder>> {
     String id,
     CustomOrderStatus status, {
     String? transactionId,
+    String? receiptNo,
+    int? depositCentavos,
+    PaymentMethod? paymentMethod,
+    String? paymentReferenceNo,
   }) {
     state = [
       for (final o in state)
         if (o.id == id)
-          o.copyWith(status: status, transactionId: transactionId)
+          o.copyWith(
+            status: status,
+            transactionId: transactionId ?? o.transactionId,
+            receiptNo: receiptNo ?? o.receiptNo,
+            depositCentavos: depositCentavos ??
+                (status == CustomOrderStatus.pickedUp
+                    ? o.totalCentavos
+                    : o.depositCentavos),
+            paymentMethod: paymentMethod ?? o.paymentMethod,
+            paymentReferenceNo: paymentReferenceNo ?? o.paymentReferenceNo,
+          )
         else
           o,
     ];
@@ -90,6 +132,47 @@ final customOrdersProvider =
     StateNotifierProvider<CustomOrdersController, List<CustomOrder>>(
   (_) => CustomOrdersController(),
 );
+
+final customOrderSalesSummaryProvider = Provider<CustomOrderSalesSummary>((ref) {
+  final orders = ref.watch(customOrdersProvider);
+  var totalValue = 0;
+  var collected = 0;
+  var pending = 0;
+  var fullyPaid = 0;
+  var pickedUp = 0;
+  var receipts = 0;
+
+  for (final o in orders) {
+    totalValue += o.totalCentavos;
+    final paidAmount = o.status == CustomOrderStatus.pickedUp
+        ? o.totalCentavos
+        : o.depositCentavos.clamp(0, o.totalCentavos);
+    collected += paidAmount;
+    pending += (o.totalCentavos - paidAmount).clamp(0, o.totalCentavos);
+    if (o.isFullyPaid || o.status == CustomOrderStatus.pickedUp) {
+      fullyPaid++;
+    }
+    if (o.status == CustomOrderStatus.pickedUp) {
+      pickedUp++;
+    }
+    if ((o.receiptNo != null && o.receiptNo!.isNotEmpty) ||
+        (o.transactionId != null && o.transactionId!.isNotEmpty) ||
+        o.depositCentavos > 0 ||
+        o.status == CustomOrderStatus.pickedUp) {
+      receipts++;
+    }
+  }
+
+  return CustomOrderSalesSummary(
+    totalOrdersCount: orders.length,
+    totalContractValueCentavos: totalValue,
+    collectedSalesCentavos: collected,
+    pendingBalanceCentavos: pending,
+    fullyPaidCount: fullyPaid,
+    pickedUpCount: pickedUp,
+    receiptsIssuedCount: receipts,
+  );
+});
 
 final customOrderSearchProvider = StateProvider<String>((_) => '');
 

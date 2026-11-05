@@ -128,8 +128,8 @@ enum LoginMode {
   final String label;
 }
 
-/// Maps directly to `users` in the ERD (`user_id`, `name`, `username`, `password`, `role`, `created_at`)
-/// plus enterprise POS employee metadata (employee code, shift schedule, contact, PIN status, and RBAC overrides).
+/// Maps directly to `users` / `employees` in the ERD (`id`, `employee_code`, `username`, `display_name`, `role`, `created_at`)
+/// plus enterprise POS employee metadata (shift schedule, contact, PIN status, and RBAC overrides).
 class AppUser {
   const AppUser({
     required this.id,
@@ -212,6 +212,143 @@ class AppUser {
           : (customPermissions ?? this.customPermissions),
     );
   }
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'username': username,
+        'displayName': displayName,
+        'role': role.name,
+        'employeeCode': employeeCode,
+        'active': active,
+        'contactNo': contactNo,
+        'email': email,
+        'shiftSchedule': shiftSchedule,
+        'notes': notes,
+        'pinEnabled': pinEnabled,
+        'createdAt': createdAt?.toIso8601String(),
+        'lastLoginAt': lastLoginAt?.toIso8601String(),
+        'lastLoginMode': lastLoginMode?.name,
+        'customPermissions': customPermissions?.map((p) => p.name).toList(),
+      };
+
+  factory AppUser.fromJson(Map<String, dynamic> json) {
+    final roleStr = json['role'] as String? ?? 'cashier';
+    final role = UserRole.values.firstWhere(
+      (r) =>
+          r.name.toLowerCase() == roleStr.toLowerCase() ||
+          r.label.toLowerCase() == roleStr.toLowerCase(),
+      orElse: () => UserRole.cashier,
+    );
+    final modeStr = json['lastLoginMode'] as String?;
+    final loginMode = modeStr == null
+        ? null
+        : LoginMode.values.firstWhere(
+            (m) => m.name == modeStr || m.label == modeStr,
+            orElse: () => LoginMode.credentials,
+          );
+    final rawCustomPerms = json['customPermissions'] as List<dynamic>?;
+    final Set<Permission>? customPerms = rawCustomPerms
+        ?.whereType<String>()
+        .map(
+          (name) =>
+              Permission.values.where((p) => p.name == name).firstOrNull,
+        )
+        .whereType<Permission>()
+        .toSet();
+
+    return AppUser(
+      id: json['id'] as String? ?? '',
+      username: json['username'] as String? ?? '',
+      displayName: json['displayName'] as String? ?? '',
+      role: role,
+      employeeCode: json['employeeCode'] as String? ?? 'EMP-001',
+      active: json['active'] as bool? ?? true,
+      contactNo: json['contactNo'] as String? ?? '',
+      email: json['email'] as String? ?? '',
+      shiftSchedule:
+          json['shiftSchedule'] as String? ?? 'Morning Shift (6:00 AM – 2:00 PM)',
+      notes: json['notes'] as String? ?? '',
+      pinEnabled: json['pinEnabled'] as bool? ?? true,
+      createdAt: json['createdAt'] != null
+          ? DateTime.tryParse(json['createdAt'] as String)
+          : null,
+      lastLoginAt: json['lastLoginAt'] != null
+          ? DateTime.tryParse(json['lastLoginAt'] as String)
+          : null,
+      lastLoginMode: loginMode,
+      customPermissions: customPerms,
+    );
+  }
+}
+
+/// Complete serializable staff account record (including salted HMAC-SHA256
+/// password and PIN hashes) used for local storage persistence and database sync.
+class StoredStaffAccount {
+  const StoredStaffAccount({
+    required this.user,
+    required this.salt,
+    required this.passwordHash,
+    required this.pinHash,
+    this.updatedAt,
+  });
+
+  final AppUser user;
+  final String salt;
+  final String passwordHash;
+  final String pinHash;
+  final DateTime? updatedAt;
+
+  StoredStaffAccount copyWith({
+    AppUser? user,
+    String? salt,
+    String? passwordHash,
+    String? pinHash,
+    DateTime? updatedAt,
+  }) {
+    return StoredStaffAccount(
+      user: user ?? this.user,
+      salt: salt ?? this.salt,
+      passwordHash: passwordHash ?? this.passwordHash,
+      pinHash: pinHash ?? this.pinHash,
+      updatedAt: updatedAt ?? this.updatedAt,
+    );
+  }
+
+  Map<String, dynamic> toJson() => {
+        'user': user.toJson(),
+        'salt': salt,
+        'passwordHash': passwordHash,
+        'pinHash': pinHash,
+        'updatedAt': (updatedAt ?? DateTime.now()).toIso8601String(),
+      };
+
+  /// Maps directly to the `public.employees` table in Supabase (`001_pos_schema_and_rpcs.sql`).
+  Map<String, dynamic> toSupabaseEmployeeRow() => {
+        'id': user.id,
+        'employee_code': user.employeeCode,
+        'username': user.username,
+        'display_name': user.displayName,
+        'role': user.role.label,
+        'password_hash': '$salt:$passwordHash',
+        'pin_hash': '$salt:$pinHash',
+        'active': user.active,
+        'created_at': (user.createdAt ?? DateTime.now()).toUtc().toIso8601String(),
+        'updated_at': (updatedAt ?? DateTime.now()).toUtc().toIso8601String(),
+      };
+
+  factory StoredStaffAccount.fromJson(Map<String, dynamic> json) {
+    final rawUser =
+        json['user'] as Map<String, dynamic>? ?? const <String, dynamic>{};
+    return StoredStaffAccount(
+      user: AppUser.fromJson(rawUser),
+      salt: json['salt'] as String? ?? 's-default',
+      passwordHash: json['passwordHash'] as String? ?? '',
+      pinHash: json['pinHash'] as String? ?? '',
+      updatedAt: json['updatedAt'] != null
+          ? DateTime.tryParse(json['updatedAt'] as String)
+          : null,
+    );
+  }
 }
 
 class AuthSession {
@@ -292,6 +429,40 @@ class AuthAuditEntry {
   final String terminalId;
   final String message;
   final UserRole? role;
+
+  Map<String, dynamic> toJson() => {
+        'id': id,
+        'timestamp': timestamp.toIso8601String(),
+        'eventType': eventType.name,
+        'username': username,
+        'terminalId': terminalId,
+        'message': message,
+        'role': role?.name,
+      };
+
+  factory AuthAuditEntry.fromJson(Map<String, dynamic> json) {
+    final evtStr = json['eventType'] as String? ?? 'loginSuccess';
+    final evt = AuthAuditEventType.values.firstWhere(
+      (e) => e.name == evtStr || e.label == evtStr,
+      orElse: () => AuthAuditEventType.loginSuccess,
+    );
+    final roleStr = json['role'] as String?;
+    final role = roleStr == null
+        ? null
+        : UserRole.values
+            .where((r) => r.name == roleStr || r.label == roleStr)
+            .firstOrNull;
+    return AuthAuditEntry(
+      id: json['id'] as String? ?? '',
+      timestamp: DateTime.tryParse(json['timestamp'] as String? ?? '') ??
+          DateTime.now(),
+      eventType: evt,
+      username: json['username'] as String? ?? 'unknown',
+      terminalId: json['terminalId'] as String? ?? 'POS-TERM-01',
+      message: json['message'] as String? ?? '',
+      role: role,
+    );
+  }
 }
 
 class AuthSecurityStatus {

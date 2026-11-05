@@ -3,34 +3,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../core/security/password_hasher.dart';
 import '../domain/auth.dart';
 
-class _StoredAccountRecord {
-  const _StoredAccountRecord({
-    required this.user,
-    required this.salt,
-    required this.passwordHash,
-    required this.pinHash,
-  });
-
-  final AppUser user;
-  final String salt;
-  final String passwordHash;
-  final String pinHash;
-
-  _StoredAccountRecord copyWith({
-    AppUser? user,
-    String? salt,
-    String? passwordHash,
-    String? pinHash,
-  }) {
-    return _StoredAccountRecord(
-      user: user ?? this.user,
-      salt: salt ?? this.salt,
-      passwordHash: passwordHash ?? this.passwordHash,
-      pinHash: pinHash ?? this.pinHash,
-    );
-  }
-}
-
 class AuthSecurityNotifier extends StateNotifier<AuthSecurityStatus> {
   AuthSecurityNotifier()
       : super(
@@ -92,14 +64,26 @@ class StaffUsersNotifier extends StateNotifier<List<AppUser>> {
   }
 }
 
+class StaffAccountsNotifier extends StateNotifier<List<StoredStaffAccount>> {
+  StaffAccountsNotifier(super.initialAccounts);
+
+  void setAccounts(List<StoredStaffAccount> accounts) {
+    state = List<StoredStaffAccount>.unmodifiable(accounts);
+  }
+}
+
 class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
-  AuthController(this._security, [this._usersNotifier])
-      : _accounts = Map<String, _StoredAccountRecord>.from(_seedAccounts),
+  AuthController(
+    this._security, [
+    this._usersNotifier,
+    this._accountsNotifier,
+  ])  : _accounts = Map<String, StoredStaffAccount>.from(_seedAccounts),
         super(const AsyncData(null));
 
   final AuthSecurityNotifier _security;
   final StaffUsersNotifier? _usersNotifier;
-  final Map<String, _StoredAccountRecord> _accounts;
+  final StaffAccountsNotifier? _accountsNotifier;
+  final Map<String, StoredStaffAccount> _accounts;
   Timer? _lockoutTimer;
 
   static const int maxFailedAttempts = 5;
@@ -107,21 +91,22 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
   static const Duration sessionDuration = Duration(hours: 8);
 
   // Salted HMAC-SHA256 credential records initialized once at startup (no plaintext comparison).
-  static final Map<String, _StoredAccountRecord> _seedAccounts =
+  static final Map<String, StoredStaffAccount> _seedAccounts =
       _buildSeedAccounts();
 
-  static Map<String, _StoredAccountRecord> _buildSeedAccounts() {
-    _StoredAccountRecord make({
+  static Map<String, StoredStaffAccount> _buildSeedAccounts() {
+    StoredStaffAccount make({
       required AppUser user,
       required String salt,
       required String initialPassword,
       required String initialPin,
     }) {
-      return _StoredAccountRecord(
+      return StoredStaffAccount(
         user: user,
         salt: salt,
         passwordHash: PasswordHasher.hashSecret(initialPassword, salt: salt),
         pinHash: PasswordHasher.hashSecret(initialPin, salt: '$salt::pin'),
+        updatedAt: user.createdAt ?? DateTime(2026, 1, 10, 8, 0),
       );
     }
 
@@ -227,6 +212,40 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
 
   void _syncUsersNotifier() {
     _usersNotifier?.setUsers(allUsers);
+    _accountsNotifier?.setAccounts(exportStaffAccounts());
+  }
+
+  /// Returns all stored staff account records (including salted credential hashes) for persistence & sync.
+  List<StoredStaffAccount> exportStaffAccounts() =>
+      _accounts.values.toList(growable: false);
+
+  /// Hydrates staff accounts and optional security audit logs from local disk or cloud sync.
+  void hydrateStaffAccounts(
+    List<StoredStaffAccount> accounts, {
+    List<AuthAuditEntry>? auditLog,
+  }) {
+    if (accounts.isNotEmpty) {
+      final hasActiveAdmin = accounts.any(
+        (a) => a.user.active && a.user.role == UserRole.admin,
+      );
+      if (hasActiveAdmin) {
+        _accounts.clear();
+        for (final acc in accounts) {
+          final key = sanitizeUsername(acc.user.username) ?? acc.user.username;
+          if (key.isNotEmpty) {
+            _accounts[key] = acc;
+          }
+        }
+        _syncUsersNotifier();
+      }
+    }
+    if (auditLog != null && auditLog.isNotEmpty) {
+      _security.updateState(
+        _security.state.copyWith(
+          auditLog: List<AuthAuditEntry>.unmodifiable(auditLog.take(60)),
+        ),
+      );
+    }
   }
 
   /// Returns all staff accounts (both active and inactive).
@@ -559,7 +578,10 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
     );
     final existingRecord = _accounts[user.username];
     if (existingRecord != null) {
-      _accounts[user.username] = existingRecord.copyWith(user: updatedUser);
+      _accounts[user.username] = existingRecord.copyWith(
+        user: updatedUser,
+        updatedAt: now,
+      );
       _syncUsersNotifier();
     }
 
@@ -651,7 +673,7 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
         .length;
   }
 
-  MapEntry<String, _StoredAccountRecord>? _findRecordById(String userId) {
+  MapEntry<String, StoredStaffAccount>? _findRecordById(String userId) {
     for (final entry in _accounts.entries) {
       if (entry.value.user.id == userId) {
         return entry;
@@ -745,11 +767,12 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
       customPermissions: customPermissions,
     );
 
-    _accounts[cleanUser] = _StoredAccountRecord(
+    _accounts[cleanUser] = StoredStaffAccount(
       user: newUser,
       salt: salt,
       passwordHash: PasswordHasher.hashSecret(initialPassword, salt: salt),
       pinHash: PasswordHasher.hashSecret(initialPin, salt: '$salt::pin'),
+      updatedAt: now,
     );
 
     _syncUsersNotifier();
@@ -863,10 +886,13 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
           clearCustomPermissions || (roleChanged && customPermissions == null),
     );
 
-    final updatedRecord = oldRecord.copyWith(user: updatedUser);
+    final updatedRecord = oldRecord.copyWith(
+      user: updatedUser,
+      updatedAt: DateTime.now(),
+    );
     if (cleanUser != oldKey) {
       // Preserve map order while updating username key
-      final rebuilt = <String, _StoredAccountRecord>{};
+      final rebuilt = <String, StoredStaffAccount>{};
       for (final entry in _accounts.entries) {
         if (entry.key == oldKey) {
           rebuilt[cleanUser] = updatedRecord;
@@ -958,6 +984,7 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
       user: updatedUser,
       passwordHash: updatedPasswordHash,
       pinHash: updatedPinHash,
+      updatedAt: DateTime.now(),
     );
 
     if (state.valueOrNull?.id == userId) {
@@ -1014,7 +1041,10 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
     }
 
     final updatedUser = oldUser.copyWith(active: nextActive);
-    _accounts[key] = oldRecord.copyWith(user: updatedUser);
+    _accounts[key] = oldRecord.copyWith(
+      user: updatedUser,
+      updatedAt: DateTime.now(),
+    );
 
     _syncUsersNotifier();
     final statusWord = nextActive ? 'Activated' : 'Suspended';
@@ -1059,7 +1089,10 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
       customPermissions: customPermissions,
       clearCustomPermissions: customPermissions == null,
     );
-    _accounts[key] = oldRecord.copyWith(user: updatedUser);
+    _accounts[key] = oldRecord.copyWith(
+      user: updatedUser,
+      updatedAt: DateTime.now(),
+    );
 
     if (state.valueOrNull?.id == userId) {
       state = AsyncData(updatedUser);
@@ -1154,16 +1187,29 @@ final _staffUsersInternalProvider =
   ),
 );
 
+final _staffAccountsInternalProvider =
+    StateNotifierProvider<StaffAccountsNotifier, List<StoredStaffAccount>>(
+  (_) => StaffAccountsNotifier(
+    AuthController._seedAccounts.values.toList(growable: false),
+  ),
+);
+
 final authControllerProvider =
     StateNotifierProvider<AuthController, AsyncValue<AppUser?>>(
   (ref) {
     final secNotifier = ref.read(authSecurityProvider.notifier);
     final usersNotifier = ref.read(_staffUsersInternalProvider.notifier);
-    return AuthController(secNotifier, usersNotifier);
+    final accountsNotifier = ref.read(_staffAccountsInternalProvider.notifier);
+    return AuthController(secNotifier, usersNotifier, accountsNotifier);
   },
 );
 
 /// Reactive list of all POS staff accounts (synchronized with [AuthController]).
 final staffUsersProvider = Provider<List<AppUser>>((ref) {
   return ref.watch(_staffUsersInternalProvider);
+});
+
+/// Reactive list of full stored staff records (including salted credential hashes) for persistence & database sync.
+final staffAccountsProvider = Provider<List<StoredStaffAccount>>((ref) {
+  return ref.watch(_staffAccountsInternalProvider);
 });

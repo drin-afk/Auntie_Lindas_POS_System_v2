@@ -131,159 +131,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
     }
   }
 
-  void _showAuditAndDemoSheet() {
-    final sec = ref.read(authSecurityProvider);
-    showModalBottomSheet<void>(
-      context: context,
-      backgroundColor: Colors.white,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
-      ),
-      builder: (ctx) => Padding(
-        padding: const EdgeInsets.fromLTRB(28, 20, 28, 28),
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              Row(
-                children: [
-                  const Icon(Icons.verified_user, color: AppColors.maroon),
-                  const SizedBox(width: 10),
-                  Expanded(
-                    child: Text(
-                      'POS Security & Staff Access Reference',
-                      style: GoogleFonts.leagueSpartan(
-                        fontSize: 26,
-                        fontWeight: FontWeight.w800,
-                        color: AppColors.maroon,
-                      ),
-                    ),
-                  ),
-                  IconButton(
-                    icon: const Icon(Icons.close),
-                    onPressed: () => Navigator.pop(ctx),
-                  ),
-                ],
-              ),
-              const Text(
-                'Tap any role below to auto-fill credentials for testing, or view recent security audit logs.',
-                style: TextStyle(fontSize: 13, color: Colors.black54),
-              ),
-              const SizedBox(height: 12),
-              Wrap(
-                spacing: 10,
-                runSpacing: 8,
-                children: [
-                  _QuickFillCard(
-                    role: 'Cashier',
-                    user: 'claire',
-                    pass: 'password123',
-                    pin: '1234',
-                    onSelect: () {
-                      setState(() {
-                        _user.text = 'claire';
-                        _pass.text = 'password123';
-                        _selectedPinUser = 'claire';
-                        _inlineError = null;
-                        _usernameAuthError = null;
-                        _passwordAuthError = null;
-                      });
-                      Navigator.pop(ctx);
-                    },
-                  ),
-                  _QuickFillCard(
-                    role: 'Manager',
-                    user: 'manager',
-                    pass: 'manager123',
-                    pin: '5678',
-                    onSelect: () {
-                      setState(() {
-                        _user.text = 'manager';
-                        _pass.text = 'manager123';
-                        _selectedPinUser = 'manager';
-                        _inlineError = null;
-                        _usernameAuthError = null;
-                        _passwordAuthError = null;
-                      });
-                      Navigator.pop(ctx);
-                    },
-                  ),
-                  _QuickFillCard(
-                    role: 'Admin',
-                    user: 'admin',
-                    pass: 'admin123',
-                    pin: '9999',
-                    onSelect: () {
-                      setState(() {
-                        _user.text = 'admin';
-                        _pass.text = 'admin123';
-                        _selectedPinUser = 'admin';
-                        _inlineError = null;
-                        _usernameAuthError = null;
-                        _passwordAuthError = null;
-                      });
-                      Navigator.pop(ctx);
-                    },
-                  ),
-                ],
-              ),
-              const SizedBox(height: 18),
-              const Divider(),
-              const SizedBox(height: 8),
-              const Text(
-                'Recent Security Audit Trail',
-                style: TextStyle(
-                  fontWeight: FontWeight.w800,
-                  fontSize: 15,
-                  color: AppColors.maroon,
-                ),
-              ),
-              const SizedBox(height: 6),
-              if (sec.auditLog.isEmpty)
-                const Padding(
-                  padding: EdgeInsets.symmetric(vertical: 8),
-                  child: Text(
-                    'No authentication events recorded in this session yet.',
-                    style: TextStyle(color: Colors.black54, fontSize: 13),
-                  ),
-                )
-              else
-                for (final item in sec.auditLog.take(5))
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Row(
-                      children: [
-                        Icon(
-                          item.eventType == AuthAuditEventType.loginSuccess
-                              ? Icons.check_circle_outline
-                              : item.eventType ==
-                                      AuthAuditEventType.accountLockedOut
-                                  ? Icons.lock_clock
-                                  : Icons.warning_amber_rounded,
-                          size: 18,
-                          color:
-                              item.eventType == AuthAuditEventType.loginSuccess
-                                  ? const Color(0xFF4F6B12)
-                                  : const Color(0xFFA52A2A),
-                        ),
-                        const SizedBox(width: 8),
-                        Expanded(
-                          child: Text(
-                            '[${item.username}] ${item.message}',
-                            style: const TextStyle(fontSize: 13),
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-            ],
-          ),
-        ),
-      ),
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     ref.listen<AsyncValue<AppUser?>>(authControllerProvider, (_, next) {
@@ -414,25 +261,6 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                             ),
                           ),
                           CloudSyncStatusPill(compact: isPhone),
-                          TextButton.icon(
-                            style: TextButton.styleFrom(
-                              foregroundColor: Colors.white,
-                              backgroundColor:
-                                  Colors.black.withValues(alpha: 0.35),
-                              padding: EdgeInsets.symmetric(
-                                horizontal: isPhone ? 10 : 14,
-                                vertical: 8,
-                              ),
-                            ),
-                            onPressed: _showAuditAndDemoSheet,
-                            icon: const Icon(Icons.shield_outlined, size: 17),
-                            label: Text(
-                              isPhone
-                                  ? 'Staff Demo'
-                                  : 'Staff Demo & Security Log',
-                              style: TextStyle(fontSize: isPhone ? 12 : 14),
-                            ),
-                          ),
                         ],
                       ),
                     ),
@@ -490,196 +318,209 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                                       color: AppColors.maroon,
                                     ),
                                   ),
-                              const Text(
-                                'Point of Sale & Inventory System',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  color: Colors.black54,
-                                  fontWeight: FontWeight.w600,
-                                ),
-                              ),
-                              const SizedBox(height: 18),
+                                  const Text(
+                                    'Point of Sale & Inventory System',
+                                    style: TextStyle(
+                                      fontSize: 13,
+                                      color: Colors.black54,
+                                      fontWeight: FontWeight.w600,
+                                    ),
+                                  ),
+                                  const SizedBox(height: 18),
 
-                              // Mode Switcher: Password vs Quick PIN
-                              Container(
-                                padding: const EdgeInsets.all(4),
-                                decoration: BoxDecoration(
-                                  color: const Color(0xFFEFE3D7),
-                                  borderRadius: BorderRadius.circular(24),
-                                ),
-                                child: Row(
-                                  children: [
-                                    for (final m in LoginMode.values)
-                                      Expanded(
-                                        child: GestureDetector(
-                                          onTap: loading
-                                              ? null
-                                              : () => setState(() {
-                                                    _mode = m;
-                                                    _inlineError = null;
-                                                    _usernameAuthError = null;
-                                                    _passwordAuthError = null;
-                                                    _pinBuffer = '';
-                                                  }),
-                                          child: Container(
-                                            padding: const EdgeInsets.symmetric(
-                                              vertical: 9,
-                                              horizontal: 8,
-                                            ),
-                                            decoration: BoxDecoration(
-                                              color: _mode == m
-                                                  ? AppColors.maroon
-                                                  : Colors.transparent,
-                                              borderRadius:
-                                                  BorderRadius.circular(20),
-                                            ),
-                                            child: FittedBox(
-                                              fit: BoxFit.scaleDown,
-                                              child: Row(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.center,
-                                                children: [
-                                                  Icon(
-                                                    m == LoginMode.credentials
-                                                        ? Icons.password_rounded
-                                                        : Icons.dialpad_rounded,
-                                                    size: 16,
-                                                    color: _mode == m
-                                                        ? Colors.white
-                                                        : AppColors.maroon,
+                                  // Mode Switcher: Password vs Quick PIN
+                                  Container(
+                                    padding: const EdgeInsets.all(4),
+                                    decoration: BoxDecoration(
+                                      color: const Color(0xFFEFE3D7),
+                                      borderRadius: BorderRadius.circular(24),
+                                    ),
+                                    child: Row(
+                                      children: [
+                                        for (final m in LoginMode.values)
+                                          Expanded(
+                                            child: GestureDetector(
+                                              onTap: loading
+                                                  ? null
+                                                  : () => setState(() {
+                                                        _mode = m;
+                                                        _inlineError = null;
+                                                        _usernameAuthError =
+                                                            null;
+                                                        _passwordAuthError =
+                                                            null;
+                                                        _pinBuffer = '';
+                                                      }),
+                                              child: Container(
+                                                padding:
+                                                    const EdgeInsets.symmetric(
+                                                  vertical: 9,
+                                                  horizontal: 8,
+                                                ),
+                                                decoration: BoxDecoration(
+                                                  color: _mode == m
+                                                          ? AppColors.maroon
+                                                          : Colors.transparent,
+                                                  borderRadius:
+                                                      BorderRadius.circular(20),
+                                                ),
+                                                child: FittedBox(
+                                                  fit: BoxFit.scaleDown,
+                                                  child: Row(
+                                                    mainAxisAlignment:
+                                                        MainAxisAlignment
+                                                            .center,
+                                                    children: [
+                                                      Icon(
+                                                        m ==
+                                                                LoginMode
+                                                                    .credentials
+                                                            ? Icons
+                                                                .password_rounded
+                                                            : Icons
+                                                                .dialpad_rounded,
+                                                        size: 16,
+                                                        color: _mode == m
+                                                            ? Colors.white
+                                                            : AppColors.maroon,
+                                                      ),
+                                                      const SizedBox(width: 6),
+                                                      Text(
+                                                        m.label,
+                                                        style: TextStyle(
+                                                          fontSize: 13,
+                                                          fontWeight:
+                                                              FontWeight.w700,
+                                                          color: _mode == m
+                                                              ? Colors.white
+                                                              : AppColors
+                                                                  .maroon,
+                                                        ),
+                                                      ),
+                                                    ],
                                                   ),
-                                                  const SizedBox(width: 6),
-                                                  Text(
-                                                    m.label,
-                                                    style: TextStyle(
-                                                      fontSize: 13,
-                                                      fontWeight:
-                                                          FontWeight.w700,
-                                                      color: _mode == m
-                                                          ? Colors.white
-                                                          : AppColors.maroon,
-                                                    ),
-                                                  ),
-                                                ],
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                      ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(height: 18),
-
-                              // Lockout Banner
-                              if (isLocked)
-                                Container(
-                                  width: double.infinity,
-                                  margin: const EdgeInsets.only(bottom: 16),
-                                  padding: const EdgeInsets.all(14),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFDECEA),
-                                    borderRadius: BorderRadius.circular(18),
-                                    border: Border.all(
-                                      color: const Color(0xFFA52A2A),
+                                      ],
                                     ),
                                   ),
-                                  child: Column(
-                                    children: [
-                                      Row(
+                                  const SizedBox(height: 18),
+
+                                  // Lockout Banner
+                                  if (isLocked)
+                                    Container(
+                                      width: double.infinity,
+                                      margin: const EdgeInsets.only(bottom: 16),
+                                      padding: const EdgeInsets.all(14),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFDECEA),
+                                        borderRadius: BorderRadius.circular(18),
+                                        border: Border.all(
+                                          color: const Color(0xFFA52A2A),
+                                        ),
+                                      ),
+                                      child: Column(
                                         children: [
-                                          const Icon(
-                                            Icons.lock_clock,
-                                            color: Color(0xFFA52A2A),
-                                          ),
-                                          const SizedBox(width: 10),
-                                          Expanded(
-                                            child: Text(
-                                              'Terminal Locked — Retry in ${lockSeconds}s',
-                                              style: const TextStyle(
+                                          Row(
+                                            children: [
+                                              const Icon(
+                                                Icons.lock_clock,
                                                 color: Color(0xFFA52A2A),
-                                                fontWeight: FontWeight.w800,
-                                                fontSize: 14,
+                                              ),
+                                              const SizedBox(width: 10),
+                                              Expanded(
+                                                child: Text(
+                                                  'Terminal Locked — Retry in ${lockSeconds}s',
+                                                  style: const TextStyle(
+                                                    color: Color(0xFFA52A2A),
+                                                    fontWeight: FontWeight.w800,
+                                                    fontSize: 14,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(height: 6),
+                                          const Text(
+                                            'Temporarily locked after 5 failed authentication attempts to protect against unauthorized access.',
+                                            style: TextStyle(
+                                              fontSize: 12,
+                                              color: Colors.black87,
+                                            ),
+                                          ),
+                                          const SizedBox(height: 8),
+                                          Align(
+                                            alignment: Alignment.centerRight,
+                                            child: TextButton.icon(
+                                              onPressed:
+                                                  _showSupervisorUnlockDialog,
+                                              icon: const Icon(
+                                                Icons.key_rounded,
+                                                size: 16,
+                                              ),
+                                              label: const Text(
+                                                'Supervisor Override',
                                               ),
                                             ),
                                           ),
                                         ],
                                       ),
-                                      const SizedBox(height: 6),
-                                      const Text(
-                                        'Temporarily locked after 5 failed authentication attempts to protect against unauthorized access.',
-                                        style: TextStyle(
-                                          fontSize: 12,
-                                          color: Colors.black87,
+                                    )
+                                  else if (_inlineError != null)
+                                    Container(
+                                      width: double.infinity,
+                                      margin: const EdgeInsets.only(bottom: 16),
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 14,
+                                        vertical: 10,
+                                      ),
+                                      decoration: BoxDecoration(
+                                        color: const Color(0xFFFDECEA),
+                                        borderRadius: BorderRadius.circular(16),
+                                        border: Border.all(
+                                          color: const Color(0xFFA52A2A)
+                                              .withValues(alpha: 0.6),
                                         ),
                                       ),
-                                      const SizedBox(height: 8),
-                                      Align(
-                                        alignment: Alignment.centerRight,
-                                        child: TextButton.icon(
-                                          onPressed:
-                                              _showSupervisorUnlockDialog,
-                                          icon: const Icon(
-                                            Icons.key_rounded,
-                                            size: 16,
-                                          ),
-                                          label: const Text(
-                                            'Supervisor Override',
-                                          ),
-                                        ),
-                                      ),
-                                    ],
-                                  ),
-                                )
-                              else if (_inlineError != null)
-                                Container(
-                                  width: double.infinity,
-                                  margin: const EdgeInsets.only(bottom: 16),
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 14,
-                                    vertical: 10,
-                                  ),
-                                  decoration: BoxDecoration(
-                                    color: const Color(0xFFFDECEA),
-                                    borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(
-                                      color: const Color(0xFFA52A2A)
-                                          .withValues(alpha: 0.6),
-                                    ),
-                                  ),
-                                  child: Row(
-                                    children: [
-                                      const Icon(
-                                        Icons.error_outline,
-                                        color: Color(0xFFA52A2A),
-                                        size: 20,
-                                      ),
-                                      const SizedBox(width: 8),
-                                      Expanded(
-                                        child: Text(
-                                          _inlineError!,
-                                          style: const TextStyle(
+                                      child: Row(
+                                        children: [
+                                          const Icon(
+                                            Icons.error_outline,
                                             color: Color(0xFFA52A2A),
-                                            fontSize: 13,
-                                            fontWeight: FontWeight.w600,
+                                            size: 20,
                                           ),
-                                        ),
+                                          const SizedBox(width: 8),
+                                          Expanded(
+                                            child: Text(
+                                              _inlineError!,
+                                              style: const TextStyle(
+                                                color: Color(0xFFA52A2A),
+                                                fontSize: 13,
+                                                fontWeight: FontWeight.w600,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    ],
-                                  ),
-                                ),
+                                    ),
 
-                              if (_mode == LoginMode.credentials)
-                                _buildCredentialsForm(loading, isLocked)
-                              else
-                                _buildQuickPinPad(staffList, loading, isLocked),
-                            ],
+                                  if (_mode == LoginMode.credentials)
+                                    _buildCredentialsForm(loading, isLocked)
+                                  else
+                                    _buildQuickPinPad(
+                                      staffList,
+                                      loading,
+                                      isLocked,
+                                    ),
+                                ],
+                              ),
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ),
                   ],
                 );
               },
@@ -713,7 +554,7 @@ class _LoginPageState extends ConsumerState<LoginPage> {
                 LengthLimitingTextInputFormatter(32),
               ],
               decoration: InputDecoration(
-                hintText: 'e.g. claire or admin',
+                hintText: 'Enter username',
                 errorText: _usernameAuthError,
                 prefixIcon: const Icon(Icons.person_outline),
                 suffixIcon: _user.text.isNotEmpty
@@ -1109,60 +950,6 @@ class _PinKeyButton extends StatelessWidget {
                     color: enabled ? AppColors.maroon : Colors.black26,
                   ),
                 ),
-        ),
-      ),
-    );
-  }
-}
-
-class _QuickFillCard extends StatelessWidget {
-  const _QuickFillCard({
-    required this.role,
-    required this.user,
-    required this.pass,
-    required this.pin,
-    required this.onSelect,
-  });
-
-  final String role;
-  final String user;
-  final String pass;
-  final String pin;
-  final VoidCallback onSelect;
-
-  @override
-  Widget build(BuildContext context) {
-    return InkWell(
-      onTap: onSelect,
-      borderRadius: BorderRadius.circular(14),
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
-        decoration: BoxDecoration(
-          color: const Color(0xFFF6EFEA),
-          borderRadius: BorderRadius.circular(14),
-          border: Border.all(color: AppColors.maroon.withValues(alpha: 0.3)),
-        ),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Text(
-              role,
-              style: const TextStyle(
-                fontWeight: FontWeight.w800,
-                color: AppColors.maroon,
-                fontSize: 14,
-              ),
-            ),
-            Text(
-              'User: $user • Pass: $pass',
-              style: const TextStyle(fontSize: 12, color: Colors.black87),
-            ),
-            Text(
-              'Quick PIN: $pin',
-              style: const TextStyle(fontSize: 12, color: Colors.black54),
-            ),
-          ],
         ),
       ),
     );

@@ -36,14 +36,19 @@ class CloudSyncStatusPill extends ConsumerWidget {
     super.key,
     this.compact = false,
     this.iconOnly = false,
+    this.visible = false,
   });
 
   final bool compact;
   final bool iconOnly;
+  final bool visible;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final syncState = ref.watch(posSyncProvider);
+    if (!visible) {
+      return const SizedBox.shrink();
+    }
     final isConfigured = syncState.isCloudConfigured;
     final hasError = syncState.lastSyncError != null &&
         syncState.lastSyncError!.trim().isNotEmpty;

@@ -245,9 +245,13 @@ void main() {
       expect(carrot().stockFor(whole), 1);
     });
 
-    test('CustomOrdersController adds and selects custom order', () {
+    test(
+        'CustomOrdersController tracks sales summary and records official receipt transactions',
+        () {
       final container = ProviderContainer();
       addTearDown(container.dispose);
+
+      final beforeSummary = container.read(customOrderSalesSummaryProvider);
 
       final order = CustomOrder(
         id: 'co-test',
@@ -259,6 +263,8 @@ void main() {
         depositCentavos: 50000,
         itemCount: 1,
         status: CustomOrderStatus.inProgress,
+        paymentMethod: PaymentMethod.gcash,
+        paymentReferenceNo: 'GC-TEST-001',
       );
       container.read(customOrdersProvider.notifier).add(order);
       container.read(selectedCustomOrderIdProvider.notifier).state = order.id;
@@ -266,6 +272,29 @@ void main() {
       final selected = container.read(selectedCustomOrderProvider);
       expect(selected?.customerName, 'Test Customer');
       expect(selected?.balanceCentavos, 100000);
+
+      final afterSummary = container.read(customOrderSalesSummaryProvider);
+      expect(
+        afterSummary.totalContractValueCentavos,
+        beforeSummary.totalContractValueCentavos + 150000,
+      );
+      expect(
+        afterSummary.collectedSalesCentavos,
+        beforeSummary.collectedSalesCentavos + 50000,
+      );
+      expect(
+        afterSummary.pendingBalanceCentavos,
+        beforeSummary.pendingBalanceCentavos + 100000,
+      );
+
+      // Record an Official Receipt transaction for the Custom Order deposit
+      final txn = container
+          .read(transactionsProvider.notifier)
+          .recordCustomOrderTransaction(order: order);
+      expect(txn.linkedCustomOrderId, 'co-test');
+      expect(txn.totalAmountCentavos, 50000);
+      expect(txn.payment.paymentMethod, PaymentMethod.gcash);
+      expect(txn.receiptNo, startsWith('OR-'));
     });
 
     testWidgets(
@@ -1158,6 +1187,52 @@ void main() {
       await tester.tap(find.text('Inventory Movement Log'));
       await tester.pumpAndSettle();
       expect(tester.takeException(), isNull);
+    });
+
+    test('Users & Staff Management syncs to local snapshot and outbox queue',
+        () async {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+
+      // Initialize sync controller so domain listeners are attached
+      final syncController = container.read(posSyncProvider.notifier);
+      final authNotifier = container.read(authControllerProvider.notifier);
+
+      final created = authNotifier.createUser(
+        username: 'rosa_baker',
+        displayName: 'Rosa Santos',
+        role: UserRole.cashier,
+        initialPassword: 'password123',
+        initialPin: '2468',
+        shiftSchedule: 'Morning Shift (6:00 AM – 2:00 PM)',
+        contactNo: '09171234567',
+        email: 'rosa@auntielindas.ph',
+        notes: 'Senior front counter cashier',
+        performedBy: 'Admin',
+      );
+
+      expect(created.username, 'rosa_baker');
+
+      // Staff account mutation should be enqueued in the outbox for `employees` table sync
+      final syncState = container.read(posSyncProvider);
+      expect(
+        syncState.outbox.any(
+          (i) =>
+              i.operation == SyncOperationType.upsertStaffAccount &&
+              i.entityId == created.id,
+        ),
+        isTrue,
+      );
+
+      // Snapshot should serialize and restore all staff accounts (including Rosa) and audit logs
+      final snapshot = await syncController.persistCurrentSnapshot();
+      final jsonMap = snapshot.toJson();
+      final restored = PosLocalSnapshot.fromJson(jsonMap);
+      expect(
+        restored.staffAccounts.any((s) => s.user.username == 'rosa_baker'),
+        isTrue,
+      );
+      expect(restored.authAudits, isNotEmpty);
     });
   });
 }

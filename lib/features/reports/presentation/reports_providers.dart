@@ -1,6 +1,8 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../cart/domain/cart.dart';
+import '../../cart/presentation/cart_controller.dart';
 import '../domain/sales_report.dart';
 
 /// Returns percentage change in tenths of a percent (e.g., `125` => `+12.5%`).
@@ -47,11 +49,49 @@ final reportCustomRangeProvider = StateProvider<DateTimeRange>((_) {
   return DateTimeRange(start: start, end: end);
 });
 
+const _seedTransactionIds = <String>{
+  'TXN-20261024-005',
+  'TXN-20261024-004',
+  'TXN-20261023-003',
+  'TXN-20261021-002',
+  'TXN-20261021-001',
+};
+
 final salesReportProvider = Provider<SalesReport>((ref) {
   final period = ref.watch(reportPeriodProvider);
   final date = ref.watch(reportSelectedDateProvider);
   final customRange = ref.watch(reportCustomRangeProvider);
-  return computeSalesReport(period, date, customRange);
+  final txns = ref.watch(transactionsProvider);
+  final base = computeSalesReport(period, date, customRange);
+
+  final liveTxns = txns.where(
+    (t) =>
+        !_seedTransactionIds.contains(t.transactionId) &&
+        t.status != TransactionStatus.voided,
+  );
+  if (liveTxns.isEmpty) return base;
+
+  final liveSalesCentavos =
+      liveTxns.fold<int>(0, (sum, t) => sum + t.netAmountCentavos);
+  final liveTxnCount = liveTxns.length;
+  final updatedTrend = [...base.trendCentavos];
+  if (updatedTrend.isNotEmpty) {
+    updatedTrend[updatedTrend.length - 1] += liveSalesCentavos;
+  }
+
+  return SalesReport(
+    period: base.period,
+    dateRange: base.dateRange,
+    totalCentavos: base.totalCentavos + liveSalesCentavos,
+    prevTotalCentavos: base.prevTotalCentavos,
+    transactions: base.transactions + liveTxnCount,
+    prevTransactions: base.prevTransactions,
+    unsold: base.unsold,
+    prevUnsold: base.prevUnsold,
+    trendLabels: base.trendLabels,
+    trendCentavos: updatedTrend,
+    products: base.products,
+  );
 });
 
 SalesReport computeSalesReport(

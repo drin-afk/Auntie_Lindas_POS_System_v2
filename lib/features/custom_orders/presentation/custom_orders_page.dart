@@ -73,6 +73,7 @@ class CustomOrdersPage extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final allOrders = ref.watch(customOrdersProvider);
+    final salesSummary = ref.watch(customOrderSalesSummaryProvider);
     final searchOrders = ref.watch(filteredCustomOrdersProvider);
     final statusFilter = ref.watch(customOrderStatusFilterProvider);
     final orders = statusFilter == null
@@ -162,28 +163,42 @@ class CustomOrdersPage extends ConsumerWidget {
                               ],
                             )
                           else ...[
-                            const CircleAvatar(
-                              radius: 36,
-                              backgroundColor: Colors.white,
-                              backgroundImage:
-                                  AssetImage('assets/images/logo.png'),
-                            ),
-                            Text(
-                              'Custom Orders',
-                              style: GoogleFonts.leagueSpartan(
-                                fontSize: 52,
-                                fontWeight: FontWeight.w800,
-                                color: Colors.white,
-                                shadows: const [
-                                  Shadow(
-                                    blurRadius: 6,
-                                    color: Colors.black38,
+                            Row(
+                              children: [
+                                const CircleAvatar(
+                                  radius: 32,
+                                  backgroundColor: Colors.white,
+                                  backgroundImage:
+                                      AssetImage('assets/images/logo.png'),
+                                ),
+                                const SizedBox(width: 14),
+                                Expanded(
+                                  child: Text(
+                                    'Custom Orders',
+                                    style: GoogleFonts.leagueSpartan(
+                                      fontSize: 48,
+                                      fontWeight: FontWeight.w800,
+                                      color: Colors.white,
+                                      shadows: const [
+                                        Shadow(
+                                          blurRadius: 6,
+                                          color: Colors.black38,
+                                        ),
+                                      ],
+                                    ),
                                   ),
-                                ],
-                              ),
+                                ),
+                              ],
                             ),
                           ],
-                          SizedBox(height: isPhone ? 10 : 12),
+                          SizedBox(height: isPhone ? 8 : 10),
+
+                          // Custom Orders Sales Tracking Bar
+                          _CustomOrderSalesSummaryBar(
+                            summary: salesSummary,
+                            compact: isPhone,
+                          ),
+                          SizedBox(height: isPhone ? 8 : 12),
 
                           // Search Bar + Desktop New Order CTA
                           Row(
@@ -220,7 +235,7 @@ class CustomOrdersPage extends ConsumerWidget {
                                 const SizedBox(width: 24),
                                 FilledButton(
                                   style: FilledButton.styleFrom(
-                                    minimumSize: const Size(220, 56),
+                                    minimumSize: const Size(220, 52),
                                     shape: RoundedRectangleBorder(
                                       borderRadius: BorderRadius.circular(30),
                                     ),
@@ -236,7 +251,7 @@ class CustomOrdersPage extends ConsumerWidget {
                                   child: const Text(
                                     '+ New Orders',
                                     style: TextStyle(
-                                      fontSize: 24,
+                                      fontSize: 22,
                                       fontWeight: FontWeight.w800,
                                     ),
                                   ),
@@ -284,7 +299,7 @@ class CustomOrdersPage extends ConsumerWidget {
                               ],
                             ),
                           ),
-                          SizedBox(height: isPhone ? 10 : 16),
+                          SizedBox(height: isPhone ? 10 : 14),
 
                           // Orders List / Table + Split Details Panel
                           Expanded(
@@ -321,18 +336,24 @@ class CustomOrdersPage extends ConsumerWidget {
                                                     ref,
                                                     o.id,
                                                   ),
+                                                  onReceiptTap: () {
+                                                    HapticFeedback
+                                                        .selectionClick();
+                                                    openOrGenerateCustomOrderReceipt(
+                                                      context,
+                                                      ref,
+                                                      o,
+                                                    );
+                                                  },
                                                   onStatusChanged: (newStatus) {
                                                     HapticFeedback
                                                         .selectionClick();
-                                                    ref
-                                                        .read(
-                                                          customOrdersProvider
-                                                              .notifier,
-                                                        )
-                                                        .setStatus(
-                                                          o.id,
-                                                          newStatus,
-                                                        );
+                                                    handleCustomOrderStatusChange(
+                                                      context,
+                                                      ref,
+                                                      o,
+                                                      newStatus,
+                                                    );
                                                   },
                                                 );
                                               },
@@ -353,8 +374,9 @@ class CustomOrdersPage extends ConsumerWidget {
                                                   'Placed By',
                                                   'Order Items',
                                                   'Pickup',
-                                                  'Total',
+                                                  'Total / Paid',
                                                   'Status',
+                                                  'Receipt',
                                                 ],
                                               ),
                                               const Divider(height: 1),
@@ -375,6 +397,24 @@ class CustomOrdersPage extends ConsumerWidget {
                                                         ),
                                                         itemBuilder: (_, i) {
                                                           final o = orders[i];
+                                                          final totalStr =
+                                                              formatPeso(
+                                                            o.totalCentavos,
+                                                          ).replaceAll(
+                                                            '.00',
+                                                            '',
+                                                          );
+                                                          final paidStr =
+                                                              formatPeso(
+                                                            o.status ==
+                                                                    CustomOrderStatus
+                                                                        .pickedUp
+                                                                ? o.totalCentavos
+                                                                : o.depositCentavos,
+                                                          ).replaceAll(
+                                                            '.00',
+                                                            '',
+                                                          );
                                                           return InkWell(
                                                             onTap: () {
                                                               if (isCompact) {
@@ -403,27 +443,28 @@ class CustomOrdersPage extends ConsumerWidget {
                                                                 '${o.itemCount}',
                                                                 formatDate(
                                                                     o.pickup),
-                                                                formatPeso(
-                                                                  o.totalCentavos,
-                                                                ).replaceAll(
-                                                                  '.00',
-                                                                  '',
-                                                                ),
+                                                                '$totalStr ($paidStr)',
                                                               ],
                                                               status: o.status,
                                                               onStatusChanged:
                                                                   (newStatus) {
                                                                 HapticFeedback
                                                                     .selectionClick();
-                                                                ref
-                                                                    .read(
-                                                                      customOrdersProvider
-                                                                          .notifier,
-                                                                    )
-                                                                    .setStatus(
-                                                                      o.id,
-                                                                      newStatus,
-                                                                    );
+                                                                handleCustomOrderStatusChange(
+                                                                  context,
+                                                                  ref,
+                                                                  o,
+                                                                  newStatus,
+                                                                );
+                                                              },
+                                                              onReceiptTap: () {
+                                                                HapticFeedback
+                                                                    .selectionClick();
+                                                                openOrGenerateCustomOrderReceipt(
+                                                                  context,
+                                                                  ref,
+                                                                  o,
+                                                                );
                                                               },
                                                             ),
                                                           );
@@ -479,6 +520,161 @@ class CustomOrdersPage extends ConsumerWidget {
   }
 }
 
+class _CustomOrderSalesSummaryBar extends StatelessWidget {
+  const _CustomOrderSalesSummaryBar({
+    required this.summary,
+    required this.compact,
+  });
+
+  final CustomOrderSalesSummary summary;
+  final bool compact;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = [
+      (
+        'CUSTOM SALES COLLECTED',
+        formatPeso(summary.collectedSalesCentavos),
+        const Color(0xFF2E7D32),
+        Icons.payments_rounded,
+      ),
+      (
+        'CONTRACT ORDER VALUE',
+        formatPeso(summary.totalContractValueCentavos),
+        AppColors.maroon,
+        Icons.cake_rounded,
+      ),
+      (
+        'BALANCE RECEIVABLE',
+        formatPeso(summary.pendingBalanceCentavos),
+        const Color(0xFFD97706),
+        Icons.account_balance_wallet_outlined,
+      ),
+      (
+        'SETTLED / RECEIPTS',
+        '${summary.fullyPaidCount}/${summary.totalOrdersCount} Paid • ${summary.receiptsIssuedCount} OR',
+        const Color(0xFF1A0FB0),
+        Icons.receipt_long_rounded,
+      ),
+    ];
+
+    if (compact) {
+      return SingleChildScrollView(
+        scrollDirection: Axis.horizontal,
+        child: Row(
+          children: [
+            for (var i = 0; i < items.length; i++) ...[
+              if (i > 0) const SizedBox(width: 8),
+              Container(
+                padding:
+                    const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+                decoration: BoxDecoration(
+                  color: Colors.white.withValues(alpha: .92),
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.black12),
+                ),
+                child: Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Icon(items[i].$4, size: 18, color: items[i].$3),
+                    const SizedBox(width: 8),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          items[i].$1,
+                          style: const TextStyle(
+                            fontSize: 9.5,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.black54,
+                          ),
+                        ),
+                        Text(
+                          items[i].$2,
+                          style: TextStyle(
+                            fontSize: 13.5,
+                            fontWeight: FontWeight.w900,
+                            color: items[i].$3,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ],
+        ),
+      );
+    }
+
+    return Row(
+      children: [
+        for (var i = 0; i < items.length; i++) ...[
+          if (i > 0) const SizedBox(width: 12),
+          Expanded(
+            child: Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 10),
+              decoration: BoxDecoration(
+                color: Colors.white.withValues(alpha: .92),
+                borderRadius: BorderRadius.circular(18),
+                border: Border.all(color: Colors.black12),
+              ),
+              child: Row(
+                children: [
+                  Container(
+                    width: 36,
+                    height: 36,
+                    decoration: BoxDecoration(
+                      color: items[i].$3.withValues(alpha: .12),
+                      borderRadius: BorderRadius.circular(10),
+                    ),
+                    child: Icon(items[i].$4, size: 20, color: items[i].$3),
+                  ),
+                  const SizedBox(width: 10),
+                  Expanded(
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Text(
+                          items[i].$1,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            fontSize: 10.5,
+                            fontWeight: FontWeight.w800,
+                            color: Colors.black54,
+                            letterSpacing: 0.3,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        FittedBox(
+                          fit: BoxFit.scaleDown,
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            items[i].$2,
+                            style: TextStyle(
+                              fontSize: 16,
+                              fontWeight: FontWeight.w900,
+                              color: items[i].$3,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+}
+
 class _StatusFilterChip extends StatelessWidget {
   const _StatusFilterChip({
     required this.label,
@@ -526,16 +722,22 @@ class _MobileCustomOrderCard extends StatelessWidget {
     required this.order,
     required this.selected,
     required this.onTap,
+    required this.onReceiptTap,
     required this.onStatusChanged,
   });
 
   final CustomOrder order;
   final bool selected;
   final VoidCallback onTap;
+  final VoidCallback onReceiptTap;
   final ValueChanged<CustomOrderStatus> onStatusChanged;
 
   @override
   Widget build(BuildContext context) {
+    final paidCentavos = order.status == CustomOrderStatus.pickedUp
+        ? order.totalCentavos
+        : order.depositCentavos;
+
     return Material(
       color: selected
           ? const Color(0xFFF3E3D3)
@@ -571,7 +773,18 @@ class _MobileCustomOrderCard extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(width: 8),
+                  const SizedBox(width: 6),
+                  IconButton.filledTonal(
+                    tooltip: 'Official Receipt',
+                    visualDensity: VisualDensity.compact,
+                    style: IconButton.styleFrom(
+                      backgroundColor: const Color(0xFFF6EFEA),
+                      foregroundColor: AppColors.maroon,
+                    ),
+                    onPressed: onReceiptTap,
+                    icon: const Icon(Icons.receipt_long_rounded, size: 18),
+                  ),
+                  const SizedBox(width: 4),
                   CustomOrderStatusDropdown(
                     status: order.status,
                     onChanged: onStatusChanged,
@@ -636,9 +849,9 @@ class _MobileCustomOrderCard extends StatelessWidget {
                     ],
                   ),
                   Text(
-                    'Total: ${formatPeso(order.totalCentavos).replaceAll('.00', '')}',
+                    'Total: ${formatPeso(order.totalCentavos).replaceAll('.00', '')} • Paid: ${formatPeso(paidCentavos).replaceAll('.00', '')}',
                     style: const TextStyle(
-                      fontSize: 13.5,
+                      fontSize: 13,
                       fontWeight: FontWeight.w900,
                       color: AppColors.maroon,
                     ),
@@ -660,12 +873,14 @@ class _Row extends StatelessWidget {
     this.status,
     this.selected = false,
     this.onStatusChanged,
+    this.onReceiptTap,
   });
   final List<String> cells;
   final bool header;
   final bool selected;
   final CustomOrderStatus? status;
   final ValueChanged<CustomOrderStatus>? onStatusChanged;
+  final VoidCallback? onReceiptTap;
 
   @override
   Widget build(BuildContext context) {
@@ -677,68 +892,103 @@ class _Row extends StatelessWidget {
           )
         : const TextStyle(
             color: Colors.black,
-            fontSize: 16,
+            fontSize: 15,
             fontWeight: FontWeight.w500,
           );
     Widget cell(String t, int flex, {bool left = false}) => Expanded(
-        flex: flex,
-        child: Text(
-          t,
-          maxLines: 1,
-          overflow: TextOverflow.ellipsis,
-          textAlign: left ? TextAlign.left : TextAlign.center,
-          style: style,
-        ));
+          flex: flex,
+          child: Text(
+            t,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+            textAlign: left ? TextAlign.left : TextAlign.center,
+            style: style,
+          ),
+        );
     return Container(
       color: selected ? const Color(0xFFF3E3D3) : null,
-      padding: EdgeInsets.symmetric(horizontal: 24, vertical: header ? 12 : 14),
-      child: Row(children: [
-        cell(cells[0], 3, left: !header),
-        Expanded(
-          flex: 3,
-          child: header
-              ? Text(cells[1], textAlign: TextAlign.center, style: style)
-              : Center(
-                  child: Container(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 10,
-                      vertical: 4,
-                    ),
-                    decoration: BoxDecoration(
-                      color: const Color(0xFFF6EFEA),
-                      borderRadius: BorderRadius.circular(12),
-                      border: Border.all(
-                        color: AppColors.brown.withValues(alpha: .35),
+      padding: EdgeInsets.symmetric(horizontal: 20, vertical: header ? 12 : 12),
+      child: Row(
+        children: [
+          cell(cells[0], 3, left: !header),
+          Expanded(
+            flex: 3,
+            child: header
+                ? Text(cells[1], textAlign: TextAlign.center, style: style)
+                : Center(
+                    child: Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 10,
+                        vertical: 4,
                       ),
-                    ),
-                    child: Text(
-                      cells[1],
-                      maxLines: 1,
-                      overflow: TextOverflow.ellipsis,
-                      style: const TextStyle(
-                        color: AppColors.maroon,
-                        fontSize: 13,
-                        fontWeight: FontWeight.w800,
+                      decoration: BoxDecoration(
+                        color: const Color(0xFFF6EFEA),
+                        borderRadius: BorderRadius.circular(12),
+                        border: Border.all(
+                          color: AppColors.brown.withValues(alpha: .35),
+                        ),
+                      ),
+                      child: Text(
+                        cells[1],
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          color: AppColors.maroon,
+                          fontSize: 12.5,
+                          fontWeight: FontWeight.w800,
+                        ),
                       ),
                     ),
                   ),
-                ),
-        ),
-        cell(cells[2], 2),
-        cell(cells[3], 2),
-        cell(cells[4], 2),
-        Expanded(
-          flex: 3,
-          child: header
-              ? Text(cells[5], textAlign: TextAlign.center, style: style)
-              : Center(
-                  child: CustomOrderStatusDropdown(
-                    status: status!,
-                    onChanged: onStatusChanged,
+          ),
+          cell(cells[2], 2),
+          cell(cells[3], 2),
+          cell(cells[4], 3),
+          Expanded(
+            flex: 3,
+            child: header
+                ? Text(cells[5], textAlign: TextAlign.center, style: style)
+                : Center(
+                    child: CustomOrderStatusDropdown(
+                      status: status!,
+                      onChanged: onStatusChanged,
+                    ),
                   ),
-                ),
-        ),
-      ]),
+          ),
+          Expanded(
+            flex: 2,
+            child: header
+                ? Text(cells[6], textAlign: TextAlign.center, style: style)
+                : Center(
+                    child: OutlinedButton.icon(
+                      style: OutlinedButton.styleFrom(
+                        visualDensity: VisualDensity.compact,
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 10,
+                          vertical: 6,
+                        ),
+                        foregroundColor: AppColors.maroon,
+                        side: BorderSide(
+                          color: AppColors.maroon.withValues(alpha: .45),
+                        ),
+                        shape: RoundedRectangleBorder(
+                          borderRadius: BorderRadius.circular(12),
+                        ),
+                      ),
+                      onPressed: onReceiptTap,
+                      icon: const Icon(Icons.receipt_long_rounded, size: 15),
+                      label: const Text(
+                        'Receipt',
+                        style: TextStyle(
+                          fontSize: 12,
+                          fontWeight: FontWeight.w800,
+                        ),
+                      ),
+                    ),
+                  ),
+          ),
+        ],
+      ),
     );
   }
 }

@@ -421,7 +421,8 @@ class SupabasePosGateway {
         method = 'POST';
         bodyData = {'payload': item.payload};
       } else if (item.operation == SyncOperationType.deleteProduct ||
-          item.operation == SyncOperationType.deleteCustomOrder) {
+          item.operation == SyncOperationType.deleteCustomOrder ||
+          item.operation == SyncOperationType.deleteStaffAccount) {
         uri = Uri.parse(
           '${config.restBaseUrl}/${item.operation.endpointTarget}?id=eq.${Uri.encodeComponent(item.entityId)}',
         );

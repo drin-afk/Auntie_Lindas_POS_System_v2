@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import '../../custom_orders/domain/custom_order.dart';
 import '../../menu/domain/product.dart';
 import '../domain/cart.dart';
 
@@ -572,6 +573,139 @@ class TransactionsController extends StateNotifier<List<PosTransaction>> {
     );
 
     state = [txn, ...state];
+    return txn;
+  }
+
+  /// Finds an existing [PosTransaction] linked to [order], if any.
+  PosTransaction? findTransactionForCustomOrder(CustomOrder order) {
+    if (order.transactionId != null && order.transactionId!.trim().isNotEmpty) {
+      for (final t in state) {
+        if (t.transactionId == order.transactionId) return t;
+      }
+    }
+    for (final t in state) {
+      if (t.linkedCustomOrderId == order.id) return t;
+    }
+    return null;
+  }
+
+  /// Records or updates an official [PosTransaction] & Receipt for a [CustomOrder]
+  /// so custom order sales and deposits are tracked in POS sales & receipts.
+  PosTransaction recordCustomOrderTransaction({
+    required CustomOrder order,
+    PaymentMethod? paymentMethod,
+    int? amountTenderedCentavos,
+    String? referenceNo,
+    String? userId,
+    String? cashierName,
+    DateTime? timestamp,
+  }) {
+    final now = timestamp ?? order.createdAt ?? DateTime.now();
+    final method = paymentMethod ?? order.paymentMethod;
+    final settledCentavos = order.depositCentavos > 0
+        ? order.depositCentavos
+        : order.totalCentavos;
+    final tendered = amountTenderedCentavos != null &&
+            amountTenderedCentavos >= settledCentavos
+        ? amountTenderedCentavos
+        : settledCentavos;
+    final change = tendered - settledCentavos;
+    final rawRef = (referenceNo ?? order.paymentReferenceNo).trim();
+    final resolvedRef = rawRef.isEmpty
+        ? (method == PaymentMethod.cash
+            ? 'CASH-TENDER'
+            : '${method.refPrefix}-${order.id.toUpperCase()}')
+        : rawRef;
+
+    final existingIdx = state.indexWhere(
+      (t) =>
+          (order.transactionId != null &&
+              t.transactionId == order.transactionId) ||
+          t.linkedCustomOrderId == order.id,
+    );
+
+    final String txnId;
+    final String receiptNo;
+    final String payId;
+
+    if (existingIdx >= 0) {
+      final existing = state[existingIdx];
+      txnId = existing.transactionId;
+      receiptNo = existing.receiptNo;
+      payId = existing.payment.paymentId;
+    } else {
+      final seqStr = _sequence.toString().padLeft(4, '0');
+      final ymd =
+          '${now.year}${now.month.toString().padLeft(2, '0')}${now.day.toString().padLeft(2, '0')}';
+      txnId = 'TXN-$ymd-$seqStr';
+      receiptNo = order.receiptNo ?? 'OR-$ymd-$seqStr';
+      payId = 'PAY-$ymd-$seqStr';
+      _sequence++;
+    }
+
+    final variantLabel = order.isFullyPaid
+        ? 'Full Payment'
+        : (order.depositCentavos > 0
+            ? 'Deposit (${((order.depositCentavos / (order.totalCentavos > 0 ? order.totalCentavos : 1)) * 100).round()}%)'
+            : 'Custom Order');
+
+    final shortDetails = order.details.length > 42
+        ? '${order.details.substring(0, 39)}...'
+        : order.details;
+
+    final itemRecord = TransactionItemRecord(
+      itemId: 'TI-CO-${order.id}',
+      transactionId: txnId,
+      productId: 'custom-order-${order.id}',
+      productCode: 'CO-${order.id.toUpperCase()}',
+      productName: 'Custom Cake/Order: $shortDetails',
+      variantLabel: variantLabel,
+      batchId: 'BTH-CUSTOM',
+      quantity: order.itemCount > 0 ? order.itemCount : 1,
+      unitPriceCentavos: settledCentavos ~/
+          (order.itemCount > 0 ? order.itemCount : 1),
+      lineTotalCentavos: settledCentavos,
+    );
+
+    final paymentRecord = PaymentRecord(
+      paymentId: payId,
+      transactionId: txnId,
+      paymentMethod: method,
+      amountPaidCentavos: tendered,
+      changeAmountCentavos: change,
+      referenceNo: resolvedRef,
+      paidAt: now,
+      verified: method == PaymentMethod.cash,
+    );
+
+    final txn = PosTransaction(
+      transactionId: txnId,
+      userId: userId ?? order.userId,
+      cashierName: cashierName ?? order.cashierName,
+      receiptNo: receiptNo,
+      date: now,
+      subtotalCentavos: settledCentavos,
+      discountType: 'NONE',
+      discountValue: 0,
+      discountAmountCentavos: 0,
+      totalAmountCentavos: settledCentavos,
+      status: TransactionStatus.completed,
+      items: [itemRecord],
+      payment: paymentRecord,
+      customerName: order.customerName,
+      notes: order.details,
+      fulfillmentType: OrderFulfillmentType.pickup,
+      linkedCustomOrderId: order.id,
+      idempotencyKey: 'CO-TXN-${order.id}-$settledCentavos',
+    );
+
+    if (existingIdx >= 0) {
+      final updated = [...state];
+      updated[existingIdx] = txn;
+      state = updated;
+    } else {
+      state = [txn, ...state];
+    }
     return txn;
   }
 

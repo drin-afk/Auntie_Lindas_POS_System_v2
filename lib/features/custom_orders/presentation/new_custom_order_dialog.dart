@@ -4,6 +4,9 @@ import 'package:google_fonts/google_fonts.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../../auth/presentation/auth_controller.dart';
+import '../../cart/domain/cart.dart';
+import '../../cart/presentation/cart_controller.dart';
+import '../../cashier/presentation/receipt_dialog.dart';
 import '../domain/custom_order.dart';
 import 'custom_order_details_panel.dart' show formatDate, formatTime;
 import 'custom_orders_page.dart' show CustomOrderStatusDropdown;
@@ -26,8 +29,11 @@ class _State extends ConsumerState<NewCustomOrderDialog> {
   late final TextEditingController _pickupText;
   late final TextEditingController _total;
   late final TextEditingController _deposit;
+  late final TextEditingController _refNo;
   DateTime? _pickup;
   late CustomOrderStatus _status;
+  late PaymentMethod _paymentMethod;
+  bool _issueReceiptOnSave = true;
   bool _saving = false;
 
   bool get _isEditing => widget.existingOrder != null;
@@ -58,7 +64,12 @@ class _State extends ConsumerState<NewCustomOrderDialog> {
     _deposit = TextEditingController(
       text: existing != null ? _centavosToInput(existing.depositCentavos) : '',
     );
+    _refNo = TextEditingController(
+      text: existing?.paymentReferenceNo ?? '',
+    );
     _status = existing?.status ?? CustomOrderStatus.inProgress;
+    _paymentMethod = existing?.paymentMethod ?? PaymentMethod.cash;
+    _issueReceiptOnSave = !(_isEditing);
   }
 
   @override
@@ -70,29 +81,36 @@ class _State extends ConsumerState<NewCustomOrderDialog> {
       _pickupText,
       _total,
       _deposit,
+      _refNo,
     ]) {
       c.dispose();
     }
     super.dispose();
   }
 
-  InputDecoration _dec({String? prefix, Widget? suffix}) => InputDecoration(
+  InputDecoration _dec({String? prefix, Widget? suffix, String? hintText}) =>
+      InputDecoration(
         isDense: true,
         prefixText: prefix,
         suffixIcon: suffix,
+        hintText: hintText,
         filled: true,
         fillColor: Colors.white,
         contentPadding:
             const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
         border: OutlineInputBorder(
-            borderRadius: BorderRadius.circular(24),
-            borderSide: const BorderSide(color: Colors.black54, width: .6)),
+          borderRadius: BorderRadius.circular(24),
+          borderSide: const BorderSide(color: Colors.black54, width: .6),
+        ),
       );
 
   Widget _label(String t) => Padding(
-      padding: const EdgeInsets.only(left: 4, top: 12, bottom: 4),
-      child:
-          Text(t, style: const TextStyle(fontSize: 17, color: Colors.black)));
+        padding: const EdgeInsets.only(left: 4, top: 12, bottom: 4),
+        child: Text(
+          t,
+          style: const TextStyle(fontSize: 17, color: Colors.black),
+        ),
+      );
 
   Future<void> _pickDateTime() async {
     final now = DateTime.now();
@@ -111,7 +129,9 @@ class _State extends ConsumerState<NewCustomOrderDialog> {
     if (date == null || !mounted) return;
     final defaultTime = currentPickup ?? now.add(const Duration(hours: 1));
     final time = await showTimePicker(
-        context: context, initialTime: TimeOfDay.fromDateTime(defaultTime));
+      context: context,
+      initialTime: TimeOfDay.fromDateTime(defaultTime),
+    );
     if (time == null) return;
     setState(() {
       _pickup =
@@ -123,29 +143,19 @@ class _State extends ConsumerState<NewCustomOrderDialog> {
   String? _required(String? v, String msg) =>
       (v == null || v.trim().isEmpty) ? msg : null;
 
-  void _confirm() {
+  Future<void> _confirm() async {
     if (_saving || !_form.currentState!.validate()) return;
     _saving = true; // duplicate-submit guard
 
     final total = parsePesoToCentavos(_total.text)!;
-    final deposit = parsePesoToCentavos(_deposit.text) ?? 0;
-
-    final existing = widget.existingOrder;
-    if (existing != null) {
-      final updated = existing.copyWith(
-        customerName: _name.text.trim(),
-        contactNo: _contact.text.trim(),
-        details: _details.text.trim(),
-        pickup: _pickup!,
-        totalCentavos: total,
-        depositCentavos: deposit,
-        status: _status,
-      );
-      ref.read(customOrdersProvider.notifier).update(updated);
-      ref.read(selectedCustomOrderIdProvider.notifier).state = updated.id;
-      Navigator.pop(context, true);
-      return;
-    }
+    final rawDeposit = parsePesoToCentavos(_deposit.text) ?? 0;
+    final deposit =
+        _status == CustomOrderStatus.pickedUp ? total : rawDeposit;
+    final cleanedRef = _paymentMethod == PaymentMethod.cash
+        ? 'CASH-TENDER'
+        : (_refNo.text.trim().isEmpty
+            ? '${_paymentMethod.refPrefix}-CUSTOM'
+            : _refNo.text.trim().toUpperCase());
 
     final user = ref.read(authControllerProvider).valueOrNull;
     final cashierName = (user == null || user.displayName.isEmpty)
@@ -154,7 +164,59 @@ class _State extends ConsumerState<NewCustomOrderDialog> {
     final cashierCode = user?.employeeCode ?? 'CSH-001';
     final userId = user?.id ?? 'u-cashier-1';
 
-    final order = CustomOrder(
+    final existing = widget.existingOrder;
+    if (existing != null) {
+      var updated = existing.copyWith(
+        customerName: _name.text.trim(),
+        contactNo: _contact.text.trim(),
+        details: _details.text.trim(),
+        pickup: _pickup!,
+        totalCentavos: total,
+        depositCentavos: deposit,
+        status: _status,
+        paymentMethod: _paymentMethod,
+        paymentReferenceNo: cleanedRef,
+      );
+
+      PosTransaction? recordedTxn;
+      if (deposit > 0 ||
+          _status == CustomOrderStatus.pickedUp ||
+          _issueReceiptOnSave) {
+        recordedTxn = ref
+            .read(transactionsProvider.notifier)
+            .recordCustomOrderTransaction(
+              order: updated,
+              paymentMethod: _paymentMethod,
+              referenceNo: cleanedRef,
+              userId: userId,
+              cashierName: cashierName,
+            );
+        updated = updated.copyWith(
+          transactionId: recordedTxn.transactionId,
+          receiptNo: recordedTxn.receiptNo,
+        );
+        ref.read(transactionAuditLogsProvider.notifier).recordAudit(
+              transactionId: recordedTxn.transactionId,
+              receiptNo: recordedTxn.receiptNo,
+              type: TransactionAuditType.saleRecorded,
+              amountImpactCentavos: recordedTxn.totalAmountCentavos,
+              paymentMethod: _paymentMethod,
+              performedBy: cashierName,
+              reason:
+                  'Custom Order #${updated.id.toUpperCase()} updated (${formatPeso(recordedTxn.totalAmountCentavos)})',
+            );
+      }
+
+      ref.read(customOrdersProvider.notifier).update(updated);
+      ref.read(selectedCustomOrderIdProvider.notifier).state = updated.id;
+      Navigator.pop(context, true);
+      if (_issueReceiptOnSave && recordedTxn != null && context.mounted) {
+        await showReceiptDialog(context, recordedTxn);
+      }
+      return;
+    }
+
+    var order = CustomOrder(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
       customerName: _name.text.trim(),
       contactNo: _contact.text.trim(),
@@ -167,11 +229,45 @@ class _State extends ConsumerState<NewCustomOrderDialog> {
       userId: userId,
       cashierName: cashierName,
       cashierCode: cashierCode,
+      paymentMethod: _paymentMethod,
+      paymentReferenceNo: cleanedRef,
       createdAt: DateTime.now(),
     );
+
+    PosTransaction? recordedTxn;
+    if (deposit > 0 || _issueReceiptOnSave) {
+      recordedTxn =
+          ref.read(transactionsProvider.notifier).recordCustomOrderTransaction(
+                order: order,
+                paymentMethod: _paymentMethod,
+                referenceNo: cleanedRef,
+                userId: userId,
+                cashierName: cashierName,
+                timestamp: order.createdAt,
+              );
+      order = order.copyWith(
+        transactionId: recordedTxn.transactionId,
+        receiptNo: recordedTxn.receiptNo,
+      );
+      ref.read(transactionAuditLogsProvider.notifier).recordAudit(
+            transactionId: recordedTxn.transactionId,
+            receiptNo: recordedTxn.receiptNo,
+            type: TransactionAuditType.saleRecorded,
+            amountImpactCentavos: recordedTxn.totalAmountCentavos,
+            paymentMethod: _paymentMethod,
+            performedBy: cashierName,
+            reason:
+                'Custom Order #${order.id.toUpperCase()} (${order.customerName}) • ${recordedTxn.items.first.variantLabel}',
+            timestamp: recordedTxn.date,
+          );
+    }
+
     ref.read(customOrdersProvider.notifier).add(order);
     ref.read(selectedCustomOrderIdProvider.notifier).state = order.id;
     Navigator.pop(context, true);
+    if (_issueReceiptOnSave && recordedTxn != null && context.mounted) {
+      await showReceiptDialog(context, recordedTxn);
+    }
   }
 
   Future<void> _confirmDelete() async {
@@ -397,200 +493,297 @@ class _State extends ConsumerState<NewCustomOrderDialog> {
           ),
           child: Form(
             key: _form,
-            child:
-                Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Row(children: [
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                          _isEditing ? 'Edit Custom Order' : 'New Custom Order',
-                          style: GoogleFonts.leagueSpartan(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  children: [
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(
+                            _isEditing
+                                ? 'Edit Custom Order'
+                                : 'New Custom Order',
+                            style: GoogleFonts.leagueSpartan(
                               fontSize: isPhone ? 28 : 38,
-                              fontWeight: FontWeight.w800)),
-                      Text(
-                        _isEditing
-                            ? 'Placed by: $cashierName ($cashierCode)'
-                            : 'Recorded by: $cashierName ($cashierCode)',
-                        style: const TextStyle(
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w700,
-                          color: AppColors.maroon,
-                        ),
+                              fontWeight: FontWeight.w800,
+                            ),
+                          ),
+                          Text(
+                            _isEditing
+                                ? 'Placed by: $cashierName ($cashierCode)'
+                                : 'Recorded by: $cashierName ($cashierCode)',
+                            style: const TextStyle(
+                              fontSize: 13.5,
+                              fontWeight: FontWeight.w700,
+                              color: AppColors.maroon,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    IconButton.filled(
+                      tooltip: 'Close',
+                      style: IconButton.styleFrom(
+                        backgroundColor: AppColors.orange,
+                        foregroundColor: Colors.white,
+                      ),
+                      icon: const Icon(Icons.chevron_left),
+                      onPressed: () => Navigator.pop(context),
+                    ),
+                  ],
+                ),
+                if (_isEditing) ...[
+                  const SizedBox(height: 14),
+                  Row(
+                    children: [
+                      const Text(
+                        'Order Status:',
+                        style: TextStyle(fontSize: 17, color: Colors.black),
+                      ),
+                      const SizedBox(width: 12),
+                      CustomOrderStatusDropdown(
+                        status: _status,
+                        onChanged: (s) => setState(() => _status = s),
                       ),
                     ],
                   ),
+                ],
+                _label('Customer Name'),
+                TextFormField(
+                  controller: _name,
+                  textCapitalization: TextCapitalization.words,
+                  textInputAction: TextInputAction.next,
+                  decoration: _dec(),
+                  validator: (v) => _required(v, 'Enter the customer name'),
                 ),
-                IconButton.filled(
-                  tooltip: 'Close',
-                  style: IconButton.styleFrom(
-                      backgroundColor: AppColors.orange,
-                      foregroundColor: Colors.white),
-                  icon: const Icon(Icons.chevron_left),
-                  onPressed: () => Navigator.pop(context),
+                _label('Contact No.'),
+                TextFormField(
+                  controller: _contact,
+                  keyboardType: TextInputType.phone,
+                  textInputAction: TextInputAction.next,
+                  decoration: _dec(),
+                  validator: (v) {
+                    final d = (v ?? '').replaceAll(RegExp(r'[\s\-+()]'), '');
+                    return RegExp(r'^\d{7,15}$').hasMatch(d)
+                        ? null
+                        : 'Enter a valid contact number';
+                  },
                 ),
-              ]),
-              if (_isEditing) ...[
-                const SizedBox(height: 14),
-                Row(
-                  children: [
-                    const Text(
-                      'Order Status:',
-                      style: TextStyle(fontSize: 17, color: Colors.black),
-                    ),
-                    const SizedBox(width: 12),
-                    CustomOrderStatusDropdown(
-                      status: _status,
-                      onChanged: (s) => setState(() => _status = s),
-                    ),
-                  ],
-                ),
-              ],
-              _label('Customer Name'),
-              TextFormField(
-                controller: _name,
-                textCapitalization: TextCapitalization.words,
-                textInputAction: TextInputAction.next,
-                decoration: _dec(),
-                validator: (v) => _required(v, 'Enter the customer name'),
-              ),
-              _label('Contact No.'),
-              TextFormField(
-                controller: _contact,
-                keyboardType: TextInputType.phone,
-                textInputAction: TextInputAction.next,
-                decoration: _dec(),
-                validator: (v) {
-                  final d = (v ?? '').replaceAll(RegExp(r'[\s\-+()]'), '');
-                  return RegExp(r'^\d{7,15}$').hasMatch(d)
-                      ? null
-                      : 'Enter a valid contact number';
-                },
-              ),
-              _label('Order Details'),
-              TextFormField(
-                controller: _details,
-                maxLines: 4,
-                decoration: _dec().copyWith(
+                _label('Order Details'),
+                TextFormField(
+                  controller: _details,
+                  maxLines: 3,
+                  decoration: _dec().copyWith(
                     border: OutlineInputBorder(
-                        borderRadius: BorderRadius.circular(24),
-                        borderSide: const BorderSide(
-                            color: Colors.black54, width: .6))),
-                validator: (v) => _required(v, 'Describe the order'),
-              ),
-              _label('Pickup Date and Time'),
-              TextFormField(
-                controller: _pickupText,
-                readOnly: true,
-                onTap: _pickDateTime,
-                decoration: _dec(suffix: const Icon(Icons.event)),
-                validator: (_) {
-                  if (_pickup == null) return 'Choose a pickup date and time';
-                  if (!_isEditing) {
-                    final nowMinute =
-                        DateTime.now().subtract(const Duration(minutes: 1));
-                    if (_pickup!.isBefore(nowMinute)) {
-                      return 'Pickup must be in the future';
+                      borderRadius: BorderRadius.circular(24),
+                      borderSide:
+                          const BorderSide(color: Colors.black54, width: .6),
+                    ),
+                  ),
+                  validator: (v) => _required(v, 'Describe the order'),
+                ),
+                _label('Pickup Date and Time'),
+                TextFormField(
+                  controller: _pickupText,
+                  readOnly: true,
+                  onTap: _pickDateTime,
+                  decoration: _dec(suffix: const Icon(Icons.event)),
+                  validator: (_) {
+                    if (_pickup == null) return 'Choose a pickup date and time';
+                    if (!_isEditing) {
+                      final nowMinute =
+                          DateTime.now().subtract(const Duration(minutes: 1));
+                      if (_pickup!.isBefore(nowMinute)) {
+                        return 'Pickup must be in the future';
+                      }
                     }
-                  }
-                  return null;
-                },
-              ),
-              Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Expanded(
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _label('Total:'),
-                        TextFormField(
-                          controller: _total,
-                          keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true),
-                          decoration: _dec(prefix: '₱ '),
-                          validator: (v) {
-                            final c = parsePesoToCentavos(v ?? '');
-                            return (c == null || c <= 0)
-                                ? 'Enter the total'
-                                : null;
-                          },
-                        ),
-                      ]),
+                    return null;
+                  },
                 ),
-                SizedBox(width: isPhone ? 12 : 32),
-                Expanded(
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        _label('Deposit:'),
-                        TextFormField(
-                          controller: _deposit,
-                          keyboardType: const TextInputType.numberWithOptions(
-                              decimal: true),
-                          decoration: _dec(prefix: '₱ '),
-                          validator: (v) {
-                            if (v == null || v.trim().isEmpty) {
-                              return null; // optional
-                            }
-                            final d = parsePesoToCentavos(v);
-                            if (d == null) return 'Invalid amount';
-                            final t = parsePesoToCentavos(_total.text);
-                            if (t != null && d > t) {
-                              return 'More than the total';
-                            }
-                            return null;
-                          },
-                        ),
-                      ]),
-                ),
-              ]),
-              const SizedBox(height: 24),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  if (_isEditing) ...[
+                Row(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
                     Expanded(
-                      flex: isPhone ? 1 : 0,
-                      child: OutlinedButton.icon(
-                        style: OutlinedButton.styleFrom(
-                          minimumSize: Size(isPhone ? 0 : 160, 52),
-                          foregroundColor: const Color(0xFFB3261E),
-                          side: const BorderSide(
-                            color: Color(0xFFB3261E),
-                            width: 1.5,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          _label('Total:'),
+                          TextFormField(
+                            controller: _total,
+                            keyboardType:
+                                const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            decoration: _dec(prefix: '₱ '),
+                            validator: (v) {
+                              final c = parsePesoToCentavos(v ?? '');
+                              return (c == null || c <= 0)
+                                  ? 'Enter the total'
+                                  : null;
+                            },
                           ),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(26),
-                          ),
-                        ),
-                        onPressed: _confirmDelete,
-                        icon: const Icon(Icons.delete_outline, size: 20),
-                        label: Text(
-                          isPhone ? 'Delete' : 'Delete Order',
-                          style: const TextStyle(fontWeight: FontWeight.w700),
-                        ),
+                        ],
                       ),
                     ),
-                    SizedBox(width: isPhone ? 10 : 16),
+                    SizedBox(width: isPhone ? 12 : 32),
+                    Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            children: [
+                              _label('Deposit:'),
+                              TextButton(
+                                style: TextButton.styleFrom(
+                                  visualDensity: VisualDensity.compact,
+                                  padding:
+                                      const EdgeInsets.symmetric(horizontal: 6),
+                                ),
+                                onPressed: () {
+                                  if (_total.text.trim().isNotEmpty) {
+                                    setState(() {
+                                      _deposit.text = _total.text.trim();
+                                    });
+                                  }
+                                },
+                                child: const Text(
+                                  'Full Paid (100%)',
+                                  style: TextStyle(
+                                    fontSize: 12,
+                                    fontWeight: FontWeight.w800,
+                                    color: AppColors.maroon,
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                          TextFormField(
+                            controller: _deposit,
+                            keyboardType:
+                                const TextInputType.numberWithOptions(
+                              decimal: true,
+                            ),
+                            decoration: _dec(prefix: '₱ '),
+                            validator: (v) {
+                              if (v == null || v.trim().isEmpty) {
+                                return null; // optional
+                              }
+                              final d = parsePesoToCentavos(v);
+                              if (d == null) return 'Invalid amount';
+                              final t = parsePesoToCentavos(_total.text);
+                              if (t != null && d > t) {
+                                return 'More than the total';
+                              }
+                              return null;
+                            },
+                          ),
+                        ],
+                      ),
+                    ),
                   ],
-                  Expanded(
-                    flex: isPhone ? 1 : 0,
-                    child: FilledButton(
-                      style: FilledButton.styleFrom(
+                ),
+                _label('Payment Method (for Sales & Receipt Tracking)'),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    for (final m in PaymentMethod.values)
+                      ChoiceChip(
+                        label: Text(m.displayName),
+                        selected: _paymentMethod == m,
+                        selectedColor: AppColors.maroon,
+                        labelStyle: TextStyle(
+                          fontWeight: FontWeight.w800,
+                          color: _paymentMethod == m
+                              ? Colors.white
+                              : AppColors.maroon,
+                        ),
+                        onSelected: (_) => setState(() => _paymentMethod = m),
+                      ),
+                  ],
+                ),
+                if (_paymentMethod != PaymentMethod.cash) ...[
+                  _label('${_paymentMethod.displayName} Reference No.'),
+                  TextFormField(
+                    controller: _refNo,
+                    textCapitalization: TextCapitalization.characters,
+                    decoration: _dec(
+                      hintText: 'e.g. ${_paymentMethod.refPrefix}-88410293',
+                    ),
+                  ),
+                ],
+                const SizedBox(height: 10),
+                CheckboxListTile(
+                  value: _issueReceiptOnSave,
+                  onChanged: (v) =>
+                      setState(() => _issueReceiptOnSave = v ?? false),
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  activeColor: AppColors.maroon,
+                  title: const Text(
+                    'Generate & Show Official Sales Receipt upon save',
+                    style: TextStyle(
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w700,
+                      color: AppColors.maroon,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 14),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    if (_isEditing) ...[
+                      Expanded(
+                        flex: isPhone ? 1 : 0,
+                        child: OutlinedButton.icon(
+                          style: OutlinedButton.styleFrom(
+                            minimumSize: Size(isPhone ? 0 : 160, 52),
+                            foregroundColor: const Color(0xFFB3261E),
+                            side: const BorderSide(
+                              color: Color(0xFFB3261E),
+                              width: 1.5,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(26),
+                            ),
+                          ),
+                          onPressed: _confirmDelete,
+                          icon: const Icon(Icons.delete_outline, size: 20),
+                          label: Text(
+                            isPhone ? 'Delete' : 'Delete Order',
+                            style: const TextStyle(fontWeight: FontWeight.w700),
+                          ),
+                        ),
+                      ),
+                      SizedBox(width: isPhone ? 10 : 16),
+                    ],
+                    Expanded(
+                      flex: isPhone ? 1 : 0,
+                      child: FilledButton(
+                        style: FilledButton.styleFrom(
                           minimumSize: Size(
                             isPhone ? 0 : (_isEditing ? 240 : 280),
                             52,
                           ),
                           shape: RoundedRectangleBorder(
-                              borderRadius: BorderRadius.circular(26))),
-                      onPressed: _confirm,
-                      child:
-                          Text(_isEditing ? 'Save Changes' : 'Confirm Order'),
+                            borderRadius: BorderRadius.circular(26),
+                          ),
+                        ),
+                        onPressed: _confirm,
+                        child: Text(
+                          _isEditing ? 'Save Changes' : 'Confirm Order',
+                        ),
+                      ),
                     ),
-                  ),
-                ],
-              ),
-            ]),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ),

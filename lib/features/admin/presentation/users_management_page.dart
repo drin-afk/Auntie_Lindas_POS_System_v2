@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:google_fonts/google_fonts.dart';
+import '../../../core/backend/pos_sync_controller.dart';
 import '../../../core/theme/app_theme.dart';
 import '../../../core/utils/money.dart';
 import '../../../core/widgets/app_background.dart';
@@ -373,9 +374,38 @@ class _UsersManagementPageState extends ConsumerState<UsersManagementPage> {
     }
   }
 
+  Future<void> _syncStaffNow(BuildContext context) async {
+    final syncNotifier = ref.read(posSyncProvider.notifier);
+    final syncState = ref.read(posSyncProvider);
+    final staffAccounts = ref.read(staffAccountsProvider);
+
+    await syncNotifier.persistCurrentSnapshot(pushToCloud: true);
+    bool cloudSynced = false;
+    if (syncState.isCloudConfigured) {
+      for (final account in staffAccounts) {
+        await syncNotifier.enqueueStaffAccount(account);
+      }
+      cloudSynced = await syncNotifier.syncNow();
+    }
+
+    if (!context.mounted) return;
+    ScaffoldMessenger.of(context).showSnackBar(
+      SnackBar(
+        behavior: SnackBarBehavior.floating,
+        backgroundColor: const Color(0xFF1B5E20),
+        content: Text(
+          cloudSynced
+              ? 'Synced ${staffAccounts.length} staff accounts & permissions to app storage and cloud database.'
+              : 'Saved ${staffAccounts.length} staff accounts & permissions to local POS database.',
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final allUsers = ref.watch(staffUsersProvider);
+    final syncState = ref.watch(posSyncProvider);
     final currentSignedInUser = ref.watch(authControllerProvider).valueOrNull;
     final securityStatus = ref.watch(authSecurityProvider);
     final allTransactions = ref.watch(transactionsProvider);
@@ -666,6 +696,44 @@ class _UsersManagementPageState extends ConsumerState<UsersManagementPage> {
                               ),
                             ),
                             const SizedBox(width: 10),
+                            OutlinedButton.icon(
+                              style: OutlinedButton.styleFrom(
+                                minimumSize: Size(0, isPhone ? 40 : 48),
+                                backgroundColor:
+                                    Colors.white.withValues(alpha: 0.92),
+                                foregroundColor: const Color(0xFF1B5E20),
+                                side: const BorderSide(
+                                  color: Color(0xFFA5D6A7),
+                                  width: 1.4,
+                                ),
+                                padding: EdgeInsets.symmetric(
+                                  horizontal: isPhone ? 10 : 16,
+                                  vertical: isPhone ? 8 : 12,
+                                ),
+                                shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(20),
+                                ),
+                              ),
+                              onPressed: syncState.isSyncing
+                                  ? null
+                                  : () => _syncStaffNow(context),
+                              icon: Icon(
+                                syncState.isSyncing
+                                    ? Icons.sync_rounded
+                                    : Icons.cloud_done_rounded,
+                                size: isPhone ? 16 : 18,
+                              ),
+                              label: Text(
+                                syncState.isSyncing
+                                    ? 'Syncing...'
+                                    : (isPhone ? 'Sync' : 'Sync Staff'),
+                                style: TextStyle(
+                                  fontSize: isPhone ? 12 : 14,
+                                  fontWeight: FontWeight.w800,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(width: 8),
                             FilledButton.icon(
                               style: FilledButton.styleFrom(
                                 minimumSize: Size(0, isPhone ? 40 : 48),

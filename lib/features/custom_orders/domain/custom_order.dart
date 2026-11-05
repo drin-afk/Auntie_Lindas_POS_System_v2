@@ -1,3 +1,5 @@
+import '../../cart/domain/cart.dart';
+
 enum CustomOrderStatus {
   inProgress,
   ready,
@@ -19,6 +21,9 @@ class CustomOrder {
     this.cashierName = 'Claire',
     this.cashierCode = 'CSH-001',
     this.transactionId,
+    this.receiptNo,
+    this.paymentMethod = PaymentMethod.cash,
+    this.paymentReferenceNo = '',
     this.createdAt,
   });
 
@@ -35,10 +40,15 @@ class CustomOrder {
   final String cashierName;
   final String cashierCode;
   final String? transactionId;
+  final String? receiptNo;
+  final PaymentMethod paymentMethod;
+  final String paymentReferenceNo;
   final DateTime? createdAt;
 
   int get balanceCentavos =>
       (totalCentavos - depositCentavos).clamp(0, totalCentavos);
+
+  bool get isFullyPaid => totalCentavos > 0 && balanceCentavos == 0;
 
   CustomOrder copyWith({
     String? id,
@@ -54,6 +64,9 @@ class CustomOrder {
     String? cashierName,
     String? cashierCode,
     String? transactionId,
+    String? receiptNo,
+    PaymentMethod? paymentMethod,
+    String? paymentReferenceNo,
     DateTime? createdAt,
   }) {
     return CustomOrder(
@@ -70,6 +83,9 @@ class CustomOrder {
       cashierName: cashierName ?? this.cashierName,
       cashierCode: cashierCode ?? this.cashierCode,
       transactionId: transactionId ?? this.transactionId,
+      receiptNo: receiptNo ?? this.receiptNo,
+      paymentMethod: paymentMethod ?? this.paymentMethod,
+      paymentReferenceNo: paymentReferenceNo ?? this.paymentReferenceNo,
       createdAt: createdAt ?? this.createdAt,
     );
   }
@@ -88,6 +104,9 @@ class CustomOrder {
         'cashierName': cashierName,
         'cashierCode': cashierCode,
         'transactionId': transactionId,
+        'receiptNo': receiptNo,
+        'paymentMethod': paymentMethod.label,
+        'paymentReferenceNo': paymentReferenceNo,
         'createdAt': createdAt?.toIso8601String(),
       };
 
@@ -96,6 +115,11 @@ class CustomOrder {
     final status = CustomOrderStatus.values.firstWhere(
       (s) => s.name == statusStr,
       orElse: () => CustomOrderStatus.inProgress,
+    );
+    final methodStr = json['paymentMethod'] as String? ?? 'CASH';
+    final method = PaymentMethod.values.firstWhere(
+      (m) => m.label == methodStr || m.name == methodStr,
+      orElse: () => PaymentMethod.cash,
     );
     return CustomOrder(
       id: json['id'] as String? ?? '',
@@ -112,6 +136,9 @@ class CustomOrder {
       cashierName: json['cashierName'] as String? ?? 'Claire',
       cashierCode: json['cashierCode'] as String? ?? 'CSH-001',
       transactionId: json['transactionId'] as String?,
+      receiptNo: json['receiptNo'] as String?,
+      paymentMethod: method,
+      paymentReferenceNo: json['paymentReferenceNo'] as String? ?? '',
       createdAt: json['createdAt'] != null
           ? DateTime.tryParse(json['createdAt'] as String)
           : null,

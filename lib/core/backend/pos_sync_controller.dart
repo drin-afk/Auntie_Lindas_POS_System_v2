@@ -2,6 +2,8 @@ import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../../features/auth/domain/auth.dart';
+import '../../features/auth/presentation/auth_controller.dart';
 import '../../features/cart/domain/cart.dart';
 import '../../features/cart/presentation/cart_controller.dart';
 import '../../features/custom_orders/domain/custom_order.dart';
@@ -244,11 +246,62 @@ class PosSyncController extends StateNotifier<PosSyncState> {
       }
       persistCurrentSnapshot(pushToCloud: true);
     });
+
+    // 6. Automatically enqueue & sync Users & Staff Management changes
+    _ref.listen<List<StoredStaffAccount>>(staffAccountsProvider, (prev, next) {
+      if (_isHydrating || prev == null) return;
+      if (next.length > prev.length) {
+        final prevIds = prev.map((a) => a.user.id).toSet();
+        final added = next.firstWhere(
+          (a) => !prevIds.contains(a.user.id),
+          orElse: () => next.last,
+        );
+        enqueueStaffAccount(added);
+        return;
+      }
+      if (next.length < prev.length) {
+        final nextIds = next.map((a) => a.user.id).toSet();
+        for (final old in prev) {
+          if (!nextIds.contains(old.user.id)) {
+            enqueueDeleteStaffAccount(old.user.id);
+            return;
+          }
+        }
+      }
+      for (final cur in next) {
+        final oldIdx = prev.indexWhere((a) => a.user.id == cur.user.id);
+        if (oldIdx >= 0) {
+          final old = prev[oldIdx];
+          if (old.updatedAt != cur.updatedAt ||
+              old.passwordHash != cur.passwordHash ||
+              old.pinHash != cur.pinHash ||
+              old.user.active != cur.user.active ||
+              old.user.role != cur.user.role ||
+              old.user.displayName != cur.user.displayName ||
+              old.user.username != cur.user.username ||
+              old.user.employeeCode != cur.user.employeeCode ||
+              old.user.pinEnabled != cur.user.pinEnabled) {
+            enqueueStaffAccount(cur);
+            return;
+          }
+        }
+      }
+      persistCurrentSnapshot(pushToCloud: true);
+    });
+
+    // 7. Automatically persist security & staff audit log entries
+    _ref.listen<AuthSecurityStatus>(authSecurityProvider, (prev, next) {
+      if (_isHydrating || prev == null) return;
+      if (prev.auditLog.length != next.auditLog.length) {
+        persistCurrentSnapshot(pushToCloud: true);
+      }
+    });
   }
 
   /// Loads any previously saved local snapshot & cloud config and hydrates the POS controllers.
   Future<bool> hydrateFromLocalStore() async {
     final savedCfg = await _localStore.loadCloudConfig();
+    if (!mounted) return false;
     if (savedCfg != null &&
         (savedCfg.isCloudConfigured || !_gateway.config.isCloudConfigured)) {
       _gateway = _gateway.copyWithConfig(savedCfg);
@@ -260,10 +313,11 @@ class PosSyncController extends StateNotifier<PosSyncState> {
     _configureAutoSyncTimer();
 
     final snapshot = await _localStore.loadSnapshot();
+    if (!mounted) return false;
     if (snapshot == null) {
       state = state.copyWith(isHydrated: true);
       await persistCurrentSnapshot(pushToCloud: false);
-      if (_gateway.isCloudConfigured) {
+      if (mounted && _gateway.isCloudConfigured) {
         unawaited(pullAndMergeCloudSnapshot(pushAfterMerge: true));
       }
       return false;
@@ -289,6 +343,13 @@ class PosSyncController extends StateNotifier<PosSyncState> {
       }
       if (snapshot.customOrders.isNotEmpty) {
         _ref.read(customOrdersProvider.notifier).hydrate(snapshot.customOrders);
+      }
+      if (snapshot.staffAccounts.isNotEmpty || snapshot.authAudits.isNotEmpty) {
+        _ref.read(authControllerProvider.notifier).hydrateStaffAccounts(
+              snapshot.staffAccounts,
+              auditLog:
+                  snapshot.authAudits.isNotEmpty ? snapshot.authAudits : null,
+            );
       }
     } finally {
       _isHydrating = false;
@@ -320,10 +381,13 @@ class PosSyncController extends StateNotifier<PosSyncState> {
       transactions: _ref.read(transactionsProvider),
       transactionAudits: _ref.read(transactionAuditLogsProvider),
       customOrders: _ref.read(customOrdersProvider),
+      staffAccounts: _ref.read(staffAccountsProvider),
+      authAudits: _ref.read(authSecurityProvider).auditLog,
       outbox: state.outbox,
       savedAt: now,
     );
     await _localStore.saveSnapshot(snapshot);
+    if (!mounted) return snapshot;
     state = state.copyWith(lastSavedLocallyAt: now);
 
     if (pushToCloud && _gateway.isCloudConfigured) {
@@ -348,7 +412,7 @@ class PosSyncController extends StateNotifier<PosSyncState> {
 
   /// Performs an immediate two-way synchronization:
   /// 1. Pulls remote store snapshot (`pos_cloud_snapshots` or zero-setup Cloud Relay)
-  ///    and merges any transactions, audits, stock movements, custom orders, and products.
+  ///    and merges any transactions, audits, stock movements, custom orders, products, and staff accounts.
   /// 2. Pushes the unified snapshot back to the cloud so both phones are 100% in sync.
   /// 3. Flushes any pending RPC outbox mutations if Supabase is configured.
   Future<bool> syncNow() async {
@@ -361,8 +425,8 @@ class PosSyncController extends StateNotifier<PosSyncState> {
   }
 
   /// Pulls the latest cloud snapshot and non-destructively merges remote
-  /// transactions, audits, stock movements, custom orders, and product stocks
-  /// into the local Riverpod providers.
+  /// transactions, audits, stock movements, custom orders, product stocks,
+  /// and staff accounts into the local Riverpod providers.
   Future<bool> pullAndMergeCloudSnapshot({
     bool pushAfterMerge = false,
   }) async {
@@ -386,7 +450,8 @@ class PosSyncController extends StateNotifier<PosSyncState> {
 
       final remote = pullRes.snapshot;
       final localSavedAt = state.lastSavedLocallyAt ?? DateTime(2000);
-      final remoteSavedAt = pullRes.updatedAt ?? remote?.savedAt ?? DateTime(2000);
+      final remoteSavedAt =
+          pullRes.updatedAt ?? remote?.savedAt ?? DateTime(2000);
       final remoteIsNewer = remoteSavedAt.isAfter(localSavedAt);
 
       if (remote != null) {
@@ -459,7 +524,8 @@ class PosSyncController extends StateNotifier<PosSyncState> {
           } else if (remoteIsNewer &&
               (existing.status != rOrder.status ||
                   existing.depositCentavos != rOrder.depositCentavos ||
-                  existing.totalCentavos != rOrder.totalCentavos)) {
+                  existing.totalCentavos != rOrder.totalCentavos ||
+                  existing.receiptNo != rOrder.receiptNo)) {
             mergedOrdersMap[rOrder.id] = rOrder;
             ordersChanged = true;
           }
@@ -486,11 +552,52 @@ class PosSyncController extends StateNotifier<PosSyncState> {
           }
         }
 
+        // 6. Merge Staff Accounts & Auth Audit Logs
+        final localStaff = _ref.read(staffAccountsProvider);
+        final mergedStaffMap = <String, StoredStaffAccount>{
+          for (final s in localStaff) s.user.id: s,
+        };
+        var staffChanged = false;
+        for (final rStaff in remote.staffAccounts) {
+          final existing = mergedStaffMap[rStaff.user.id];
+          if (existing == null) {
+            mergedStaffMap[rStaff.user.id] = rStaff;
+            staffChanged = true;
+          } else {
+            final rUpdated = rStaff.updatedAt ?? DateTime(2000);
+            final lUpdated = existing.updatedAt ?? DateTime(2000);
+            if (rUpdated.isAfter(lUpdated) ||
+                (remoteIsNewer &&
+                    (existing.user.active != rStaff.user.active ||
+                        existing.user.role != rStaff.user.role ||
+                        existing.user.displayName != rStaff.user.displayName ||
+                        existing.passwordHash != rStaff.passwordHash ||
+                        existing.pinHash != rStaff.pinHash))) {
+              mergedStaffMap[rStaff.user.id] = rStaff;
+              staffChanged = true;
+            }
+          }
+        }
+
+        final localAuthAudits = _ref.read(authSecurityProvider).auditLog;
+        final mergedAuthAuditsMap = <String, AuthAuditEntry>{
+          for (final a in localAuthAudits) a.id: a,
+        };
+        var authAuditsChanged = false;
+        for (final rAuthAudit in remote.authAudits) {
+          if (!mergedAuthAuditsMap.containsKey(rAuthAudit.id)) {
+            mergedAuthAuditsMap[rAuthAudit.id] = rAuthAudit;
+            authAuditsChanged = true;
+          }
+        }
+
         if (txnChanged ||
             auditsChanged ||
             movesChanged ||
             ordersChanged ||
-            productsChanged) {
+            productsChanged ||
+            staffChanged ||
+            authAuditsChanged) {
           _isHydrating = true;
           try {
             if (txnChanged) {
@@ -521,6 +628,14 @@ class PosSyncController extends StateNotifier<PosSyncState> {
               _ref
                   .read(productsProvider.notifier)
                   .hydrate(mergedProductsMap.values.toList());
+            }
+            if (staffChanged || authAuditsChanged) {
+              final sortedAuthAudits = mergedAuthAuditsMap.values.toList()
+                ..sort((a, b) => b.timestamp.compareTo(a.timestamp));
+              _ref.read(authControllerProvider.notifier).hydrateStaffAccounts(
+                    mergedStaffMap.values.toList(),
+                    auditLog: sortedAuthAudits,
+                  );
             }
           } finally {
             _isHydrating = false;
@@ -649,6 +764,28 @@ class PosSyncController extends StateNotifier<PosSyncState> {
     );
   }
 
+  /// Helper to enqueue a staff account upsert to `public.employees`.
+  Future<SyncOutboxItem> enqueueStaffAccount(StoredStaffAccount account) {
+    final ts = account.updatedAt?.microsecondsSinceEpoch ?? 0;
+    return enqueueMutation(
+      operation: SyncOperationType.upsertStaffAccount,
+      entityId: account.user.id,
+      idempotencyKey: 'EMP-${account.user.id}-$ts',
+      payload: account.toSupabaseEmployeeRow(),
+    );
+  }
+
+  /// Helper to enqueue a staff account deletion from `public.employees`.
+  Future<SyncOutboxItem> enqueueDeleteStaffAccount(String userId) {
+    return enqueueMutation(
+      operation: SyncOperationType.deleteStaffAccount,
+      entityId: userId,
+      idempotencyKey:
+          'EMP-DEL-$userId-${DateTime.now().microsecondsSinceEpoch}',
+      payload: {'id': userId},
+    );
+  }
+
   /// Flushes all pending/failed outbox mutations in strict FIFO order to Supabase.
   Future<int> syncPendingOutbox({String? accessToken}) async {
     if (state.isSyncing) return 0;
@@ -673,6 +810,7 @@ class PosSyncController extends StateNotifier<PosSyncState> {
         item,
         accessToken: accessToken,
       );
+      if (!mounted) return flushedThisRun;
 
       if (result.isSuccess) {
         flushedThisRun++;

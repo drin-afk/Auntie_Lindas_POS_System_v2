@@ -1,3 +1,4 @@
+import '../../features/auth/domain/auth.dart';
 import '../../features/cart/domain/cart.dart';
 import '../../features/custom_orders/domain/custom_order.dart';
 import '../../features/menu/domain/product.dart';
@@ -12,7 +13,9 @@ enum SyncOperationType {
   deleteProduct('DELETE_PRODUCT', 'products'),
   recordStockMovement('RECORD_STOCK_MOVEMENT', 'stock_movement_logs'),
   upsertCustomOrder('UPSERT_CUSTOM_ORDER', 'custom_orders'),
-  deleteCustomOrder('DELETE_CUSTOM_ORDER', 'custom_orders');
+  deleteCustomOrder('DELETE_CUSTOM_ORDER', 'custom_orders'),
+  upsertStaffAccount('UPSERT_STAFF_ACCOUNT', 'employees'),
+  deleteStaffAccount('DELETE_STAFF_ACCOUNT', 'employees');
 
   const SyncOperationType(this.code, this.endpointTarget);
   final String code;
@@ -127,6 +130,8 @@ class PosLocalSnapshot {
     required this.customOrders,
     required this.outbox,
     required this.savedAt,
+    this.staffAccounts = const [],
+    this.authAudits = const [],
   });
 
   final List<Product> products;
@@ -136,6 +141,8 @@ class PosLocalSnapshot {
   final List<CustomOrder> customOrders;
   final List<SyncOutboxItem> outbox;
   final DateTime savedAt;
+  final List<StoredStaffAccount> staffAccounts;
+  final List<AuthAuditEntry> authAudits;
 
   Map<String, dynamic> toJson() => {
         'savedAt': savedAt.toIso8601String(),
@@ -144,6 +151,8 @@ class PosLocalSnapshot {
         'transactions': transactions.map((t) => t.toJson()).toList(),
         'transactionAudits': transactionAudits.map((a) => a.toJson()).toList(),
         'customOrders': customOrders.map((c) => c.toJson()).toList(),
+        'staffAccounts': staffAccounts.map((s) => s.toJson()).toList(),
+        'authAudits': authAudits.map((a) => a.toJson()).toList(),
         'outbox': outbox.map((o) => o.toJson()).toList(),
       };
 
@@ -153,6 +162,8 @@ class PosLocalSnapshot {
     final rawTxns = json['transactions'] as List<dynamic>? ?? const [];
     final rawAudits = json['transactionAudits'] as List<dynamic>? ?? const [];
     final rawOrders = json['customOrders'] as List<dynamic>? ?? const [];
+    final rawStaff = json['staffAccounts'] as List<dynamic>? ?? const [];
+    final rawAuthAudits = json['authAudits'] as List<dynamic>? ?? const [];
     final rawOutbox = json['outbox'] as List<dynamic>? ?? const [];
 
     return PosLocalSnapshot(
@@ -177,6 +188,14 @@ class PosLocalSnapshot {
       customOrders: rawOrders
           .whereType<Map<String, dynamic>>()
           .map(CustomOrder.fromJson)
+          .toList(),
+      staffAccounts: rawStaff
+          .whereType<Map<String, dynamic>>()
+          .map(StoredStaffAccount.fromJson)
+          .toList(),
+      authAudits: rawAuthAudits
+          .whereType<Map<String, dynamic>>()
+          .map(AuthAuditEntry.fromJson)
           .toList(),
       outbox: rawOutbox
           .whereType<Map<String, dynamic>>()
