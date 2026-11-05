@@ -23,7 +23,24 @@ It replaces manual logbooks, calculators, and spreadsheets with a single unified
 
 ---
 
-## 3. User Roles & Access Levels
+## 3. Technology Stack & Engineering Architecture
+
+| Layer / Category | Technology Used | Why It Was Chosen for Auntie Linda’s POS |
+| :--- | :--- | :--- |
+| **Cross-Platform Framework** | **Flutter (Material 3)** | Single codebase that runs natively on **Android**, **iOS (iPhone/iPad)**, **Web (PWA)**, **Windows**, and **macOS** at 60–120 FPS. |
+| **Programming Language** | **Dart 3 (`>=3.3.0 <4.0.0`)** | Strongly typed, null-safe language with pattern matching and ahead-of-time (AOT) compilation for fast startup on POS terminals. |
+| **State Management** | **Flutter Riverpod (`flutter_riverpod ^2.5.1`)** | Reactive, compile-safe state management (`StateNotifierProvider`, `AsyncNotifierProvider`) connecting the Cashier Cart, FIFO Inventory, Custom Orders, Staff RBAC, and Sales Reports in real time. |
+| **Navigation & Routing Guard** | **GoRouter (`go_router ^14.2.0`)** | Declarative URL/route navigation with automatic Role-Based Access Control (RBAC) redirect guards so Cashiers cannot access Admin routes. |
+| **Offline-First Local Database** | **Atomic JSON Snapshot Engine (`path_provider ^2.1.6` + `dart:io`)** | Persists all products, batches, sales, custom orders, staff accounts, and the FIFO sync outbox (`pos_state_v1.json`) directly on the device so the POS works 100% offline. |
+| **Cloud Backend & Database** | **Supabase (PostgreSQL + REST API + PL/pgSQL RPCs)** | Cloud PostgreSQL database with Row-Level Security (RLS), atomic stored procedures (`process_pos_sale`, `void_or_refund_transaction`), and real-time multi-device snapshot synchronization. |
+| **Security & Cryptography** | **Dart Crypto (`crypto ^3.0.7` — Salted `HMAC-SHA256`)** | Hashes staff passwords and 4-digit Quick PINs with unique per-user salts and constant-time verification to prevent credential leaks and timing attacks. |
+| **Financial Precision Engine** | **Integer Centavo Math (`Money` Utility)** | Stores and computes all Philippine Peso (`₱`) amounts in exact integer centavos (`₱150.00` = `15000` centavos) to eliminate floating-point rounding errors. |
+| **Typography & Media** | **Google Fonts (`google_fonts ^6.2.1`) & Image Picker (`image_picker ^1.2.4`)** | Branded bakeshop UI using *League Spartan* & *Inter* fonts, plus camera/gallery product photo uploads. |
+| **Quality Assurance & Testing** | **Flutter Test & Flutter Lints (`flutter_test`, `flutter_lints ^4.0.0`)** | Automated unit and multi-viewport widget tests covering checkout math, FIFO stock deduction, RBAC security, and offline-to-cloud outbox synchronization. |
+
+---
+
+## 4. User Roles & Access Levels
 
 1. **Cashier (`Front Counter`)**
    - Sign in via Username/Password or 4-digit **Quick PIN**.
@@ -43,7 +60,7 @@ It replaces manual logbooks, calculators, and spreadsheets with a single unified
 
 ---
 
-## 4. High-Level System Architecture & Navigation Flowchart
+## 5. High-Level System Architecture & Navigation Flowchart
 
 Use this diagram to show the client how the app is organized from login to each workspace based on staff role:
 
@@ -82,7 +99,7 @@ flowchart TD
 
 ---
 
-## 5. Counter Checkout & FIFO Inventory Flowchart
+## 6. Counter Checkout & FIFO Inventory Flowchart
 
 Use this diagram to explain how a normal walk-in customer order is processed from item selection to receipt generation and automatic stock deduction:
 
@@ -107,7 +124,7 @@ flowchart LR
 
 ---
 
-## 6. Custom Cake Orders & Sales Receipt Flowchart
+## 7. Custom Cake Orders & Sales Receipt Flowchart
 
 Use this diagram to explain how custom pre-orders (birthday cakes, wedding cakes, bulk boxes) are tracked and recorded into store sales:
 
@@ -134,7 +151,7 @@ flowchart TD
 
 ---
 
-## 7. Users, Staff RBAC & Multi-Device Sync Flowchart
+## 8. Users, Staff RBAC & Multi-Device Sync Flowchart
 
 Use this diagram to explain how the business owner manages employees, security permissions, and database synchronization:
 
@@ -159,7 +176,7 @@ sequenceDiagram
 
 ---
 
-## 8. Module-by-Module Talking Points for Your Client Demo
+## 9. Module-by-Module Talking Points for Your Client Demo
 
 1. **Start at the Login Screen (`/login`):**
    - Show the clean production interface with **Password Login** and **Quick 4-Digit PIN Pad** for fast cashier switching during busy hours.
