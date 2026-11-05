@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 1060" width="640" height="1060">
+  <!-- Outer Canvas Backdrop (Light Neutral Gray for viewing on screen; Receipt paper itself is pure white) -->
+  <rect x="0" y="0" width="640" height="1060" fill="#F2F2F2" />
+
+  <!-- Receipt Paper Body (Pure White, Thin Black Border, Zero Solid Fills) -->
+  <rect x="60" y="36" width="520" height="988" fill="#FFFFFF" stroke="#000000" stroke-width="1.5" />
+
+  <!-- Minimalist Line-Art Emblem (Outline Only - Saves Ink) -->
+  <circle cx="320" cy="88" r="24" fill="none" stroke="#000000" stroke-width="1.8" />
+  <text x="320" y="95" font-family="Courier New, monospace" font-size="18" font-weight="bold" fill="#000000" text-anchor="middle">AL</text>
+
+  <!-- Store Header -->
+  <text x="320" y="138" font-family="Arial, sans-serif" font-size="22" font-weight="bold" fill="#000000" text-anchor="middle" letter-spacing="2">AUNTIE LINDA&apos;S</text>
+  <text x="320" y="158" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#000000" text-anchor="middle" letter-spacing="1.5">BAKERY, CAKES &amp; CAFE</text>
+  <text x="320" y="178" font-family="Courier New, monospace" font-size="11" fill="#000000" text-anchor="middle">123 Sweet Crumb Ave., Metro Manila</text>
+  <text x="320" y="194" font-family="Courier New, monospace" font-size="11" fill="#000000" text-anchor="middle">VAT Reg TIN: 000-123-456-000 • Tel: (02) 8123-4567</text>
+
+  <!-- Official Receipt Title Rules -->
+  <line x1="96" y1="214" x2="544" y2="214" stroke="#000000" stroke-width="1" />
+  <text x="320" y="233" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000" text-anchor="middle" letter-spacing="3">OFFICIAL RECEIPT</text>
+  <line x1="96" y1="244" x2="544" y2="244" stroke="#000000" stroke-width="1" />
+
+  <!-- Transaction Metadata (transactions & users tables) -->
+  <text x="96" y="270" font-family="Courier New, monospace" font-size="12" fill="#000000">Receipt No:</text>
+  <text x="544" y="270" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#000000" text-anchor="end">OR-2026-000142</text>
+
+  <text x="96" y="290" font-family="Courier New, monospace" font-size="12" fill="#000000">Transaction ID:</text>
+  <text x="544" y="290" font-family="Courier New, monospace" font-size="12" fill="#000000" text-anchor="end">TXN-10048</text>
+
+  <text x="96" y="310" font-family="Courier New, monospace" font-size="12" fill="#000000">Date &amp; Time:</text>
+  <text x="544" y="310" font-family="Courier New, monospace" font-size="12" fill="#000000" text-anchor="end">2026-10-21 17:40</text>
+
+  <text x="96" y="330" font-family="Courier New, monospace" font-size="12" fill="#000000">Cashier:</text>
+  <text x="544" y="330" font-family="Courier New, monospace" font-size="12" fill="#000000" text-anchor="end">Maria Santos</text>
+
+  <!-- Dashed Divider -->
+  <line x1="96" y1="348" x2="544" y2="348" stroke="#000000" stroke-width="1" stroke-dasharray="5,4" />
+
+  <!-- Items Table Column Headers -->
+  <text x="96" y="368" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#000000">QTY</text>
+  <text x="140" y="368" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#000000">ITEM DESCRIPTION</text>
+  <text x="444" y="368" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#000000" text-anchor="end">PRICE</text>
+  <text x="544" y="368" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#000000" text-anchor="end">AMOUNT</text>
+
+  <line x1="96" y1="378" x2="544" y2="378" stroke="#000000" stroke-width="1" stroke-dasharray="5,4" />
+
+  <!-- Line Item 1 -->
+  <text x="96" y="402" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000">2</text>
+  <text x="140" y="402" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000">Carrot Cake (Sliced)</text>
+  <text x="140" y="418" font-family="Courier New, monospace" font-size="11" fill="#000000">SKU: CK-001 | Batch: B-1021-A</text>
+  <text x="444" y="402" font-family="Courier New, monospace" font-size="12" fill="#000000" text-anchor="end">180.00</text>
+  <text x="544" y="402" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000" text-anchor="end">360.00</text>
+
+  <!-- Line Item 2 -->
+  <text x="96" y="446" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000">1</text>
+  <text x="140" y="446" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000">Choco Chip Cookies (Box)</text>
+  <text x="140" y="462" font-family="Courier New, monospace" font-size="11" fill="#000000">SKU: BP-001 | Batch: B-1021-C</text>
+  <text x="444" y="446" font-family="Courier New, monospace" font-size="12" fill="#000000" text-anchor="end">350.00</text>
+  <text x="544" y="446" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000" text-anchor="end">350.00</text>
+
+  <!-- Line Item 3 -->
+  <text x="96" y="490" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000">2</text>
+  <text x="140" y="490" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000">Strawberry Matcha (Large)</text>
+  <text x="140" y="506" font-family="Courier New, monospace" font-size="11" fill="#000000">SKU: DR-001 | Batch: B-1021-D</text>
+  <text x="444" y="490" font-family="Courier New, monospace" font-size="12" fill="#000000" text-anchor="end">220.00</text>
+  <text x="544" y="490" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000" text-anchor="end">440.00</text>
+
+  <!-- Dashed Divider -->
+  <line x1="96" y1="526" x2="544" y2="526" stroke="#000000" stroke-width="1" stroke-dasharray="5,4" />
+
+  <!-- Subtotal & Discount -->
+  <text x="96" y="550" font-family="Courier New, monospace" font-size="12" fill="#000000">Subtotal (5 items):</text>
+  <text x="544" y="550" font-family="Courier New, monospace" font-size="12" fill="#000000" text-anchor="end">PHP 1,150.00</text>
+
+  <text x="96" y="572" font-family="Courier New, monospace" font-size="12" fill="#000000">Discount (Loyalty 10%):</text>
+  <text x="544" y="572" font-family="Courier New, monospace" font-size="12" fill="#000000" text-anchor="end">-PHP 115.00</text>
+
+  <!-- Double-Ruled Grand Total (Ink-Saving — No Solid Black Box) -->
+  <line x1="96" y1="590" x2="544" y2="590" stroke="#000000" stroke-width="1.5" />
+  <text x="96" y="616" font-family="Courier New, monospace" font-size="16" font-weight="bold" fill="#000000">TOTAL AMOUNT</text>
+  <text x="544" y="616" font-family="Courier New, monospace" font-size="16" font-weight="bold" fill="#000000" text-anchor="end">PHP 1,035.00</text>
+  <line x1="96" y1="628" x2="544" y2="628" stroke="#000000" stroke-width="1.5" />
+  <line x1="96" y1="632" x2="544" y2="632" stroke="#000000" stroke-width="1" />
+
+  <!-- Payment Details (payments table) -->
+  <text x="96" y="658" font-family="Courier New, monospace" font-size="12" fill="#000000">Payment Method:</text>
+  <text x="544" y="658" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#000000" text-anchor="end">CASH</text>
+
+  <text x="96" y="678" font-family="Courier New, monospace" font-size="12" fill="#000000">Amount Tendered:</text>
+  <text x="544" y="678" font-family="Courier New, monospace" font-size="12" fill="#000000" text-anchor="end">PHP 1,100.00</text>
+
+  <text x="96" y="698" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000">Change:</text>
+  <text x="544" y="698" font-family="Courier New, monospace" font-size="13" font-weight="bold" fill="#000000" text-anchor="end">PHP 65.00</text>
+
+  <text x="96" y="718" font-family="Courier New, monospace" font-size="11" fill="#000000">Payment Ref No:</text>
+  <text x="544" y="718" font-family="Courier New, monospace" font-size="11" fill="#000000" text-anchor="end">PAY-20261021-0142</text>
+
+  <text x="96" y="738" font-family="Courier New, monospace" font-size="11" fill="#000000">Status:</text>
+  <text x="544" y="738" font-family="Courier New, monospace" font-size="11" font-weight="bold" fill="#000000" text-anchor="end">COMPLETED</text>
+
+  <!-- Dashed Divider -->
+  <line x1="96" y1="756" x2="544" y2="756" stroke="#000000" stroke-width="1" stroke-dasharray="5,4" />
+
+  <!-- Optional Custom Order Summary (Clean Outline Box) -->
+  <rect x="96" y="770" width="448" height="86" fill="none" stroke="#000000" stroke-width="1" stroke-dasharray="4,3" />
+  <text x="108" y="790" font-family="Courier New, monospace" font-size="11" font-weight="bold" fill="#000000">CUSTOM ORDER / PICKUP DETAILS (OPTIONAL)</text>
+  <text x="108" y="808" font-family="Courier New, monospace" font-size="11" fill="#000000">Order: #ORD-042 | Customer: Ana Reyes (0917-555-0192)</text>
+  <text x="108" y="824" font-family="Courier New, monospace" font-size="11" fill="#000000">Pickup: 2026-10-24 14:00 | Deposit: 460.00 | Bal: 460.00</text>
+  <text x="108" y="840" font-family="Courier New, monospace" font-size="11" fill="#000000">Note: &quot;Happy Birthday Lola Linda&quot; dedication</text>
+
+  <!-- Minimalist Barcode -->
+  <g transform="translate(206, 876)">
+    <rect x="0" y="0" width="3" height="40" fill="#000000" />
+    <rect x="7" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="12" y="0" width="4.5" height="40" fill="#000000" />
+    <rect x="20" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="25" y="0" width="3" height="40" fill="#000000" />
+    <rect x="33" y="0" width="6" height="40" fill="#000000" />
+    <rect x="43" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="48" y="0" width="3" height="40" fill="#000000" />
+    <rect x="55" y="0" width="4.5" height="40" fill="#000000" />
+    <rect x="63" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="70" y="0" width="3" height="40" fill="#000000" />
+    <rect x="77" y="0" width="6" height="40" fill="#000000" />
+    <rect x="87" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="92" y="0" width="3" height="40" fill="#000000" />
+    <rect x="100" y="0" width="4.5" height="40" fill="#000000" />
+    <rect x="108" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="114" y="0" width="3" height="40" fill="#000000" />
+    <rect x="122" y="0" width="6" height="40" fill="#000000" />
+    <rect x="132" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="137" y="0" width="3" height="40" fill="#000000" />
+    <rect x="144" y="0" width="4.5" height="40" fill="#000000" />
+    <rect x="152" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="158" y="0" width="3" height="40" fill="#000000" />
+    <rect x="165" y="0" width="6" height="40" fill="#000000" />
+    <rect x="175" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="180" y="0" width="4.5" height="40" fill="#000000" />
+    <rect x="188" y="0" width="3" height="40" fill="#000000" />
+    <rect x="195" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="200" y="0" width="6" height="40" fill="#000000" />
+    <rect x="210" y="0" width="1.5" height="40" fill="#000000" />
+    <rect x="215" y="0" width="3" height="40" fill="#000000" />
+    <rect x="222" y="0" width="4.5" height="40" fill="#000000" />
+  </g>
+  <text x="320" y="932" font-family="Courier New, monospace" font-size="11" fill="#000000" text-anchor="middle">*OR-2026-000142*</text>
+
+  <!-- Footer -->
+  <text x="320" y="962" font-family="Courier New, monospace" font-size="12" font-weight="bold" fill="#000000" text-anchor="middle">Thank you for shopping at Auntie Linda&apos;s!</text>
+  <text x="320" y="980" font-family="Courier New, monospace" font-size="10.5" fill="#000000" text-anchor="middle">Please retain this receipt for returns or order pickup.</text>
+  <text x="320" y="998" font-family="Courier New, monospace" font-size="10" fill="#000000" text-anchor="middle">This serves as your Official Sales Receipt.</text>
+</svg>

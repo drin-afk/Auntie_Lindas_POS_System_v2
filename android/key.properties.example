@@ -1,0 +1,5 @@
+# Copy this file to android/key.properties (gitignored) when building a signed production APK/AAB.
+storePassword=your-keystore-password
+keyPassword=your-key-password
+keyAlias=upload
+storeFile=../upload-keystore.jks

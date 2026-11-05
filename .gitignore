@@ -1,0 +1,59 @@
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ / Android Studio related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+/coverage/
+
+# Symbolication & Obfuscation related
+app.*.symbols
+app.*.map.json
+
+# Android build & Gradle artifacts
+/android/.gradle/
+/android/local.properties
+/android/app/debug
+/android/app/profile
+/android/app/release
+*.apk
+*.aab
+
+# Design & Debug Screenshot Artifacts (do not commit heavy binaries)
+*.fig
+flutter_*.png
+
+# Agent prompts & local workspace notes
+.agent/
+
+# Widget Preview related
+.widget_preview/
+
+# Local environment secrets & signing keys (never commit)
+.env.json
+.env
+android/key.properties
+*.jks
+*.keystore

@@ -1,0 +1,31 @@
+name: Flutter POS CI & Production Verification
+
+on:
+  push:
+    branches: [ "main", "publishing", "production" ]
+  pull_request:
+    branches: [ "main" ]
+
+jobs:
+  analyze_and_test:
+    name: Static Analysis & Automated Test Suite
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Flutter SDK
+        uses: subosito/flutter-action@v2
+        with:
+          channel: "stable"
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Verify static analysis (Zero Warnings/Errors)
+        run: flutter analyze
+
+      - name: Execute unit, widget & POS business logic tests
+        run: flutter test
