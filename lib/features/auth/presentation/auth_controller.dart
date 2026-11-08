@@ -375,6 +375,14 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
     );
   }
 
+  /// Authenticates a staff member using Username & Password.
+  ///
+  /// CS Note (Security & Finite State Machine):
+  /// 1. Checks the Brute-Force Lockout FSM (`sec.isLockedOut()`).
+  /// 2. Sanitizes username input via regex whitelist (`^[a-z0-9._-]+$`).
+  /// 3. Executes dummy HMAC-SHA256 verification even when a username does not exist
+  ///    to prevent timing-based username enumeration attacks.
+  /// 4. Transitions terminal state to `lockedUntil` after 5 consecutive failures.
   Future<void> signIn(
     String username,
     String password, {
@@ -382,6 +390,7 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
   }) async {
     if (state.isLoading) return; // Duplicate-submission guard
 
+    // Step 1: Check if the terminal is currently in the Locked-Out state.
     final sec = _security.state;
     if (sec.isLockedOut()) {
       final secs = sec.remainingLockoutSeconds();
@@ -396,6 +405,7 @@ class AuthController extends StateNotifier<AsyncValue<AppUser?>> {
       return;
     }
 
+    // Step 2: Sanitize and validate username format and minimum password length.
     final cleanUser = sanitizeUsername(username);
     if (cleanUser == null) {
       state = AsyncError(

@@ -1,7 +1,7 @@
 import 'dart:io';
 import 'package:flutter/material.dart';
 
-/// Universal, HD-optimized image view for bakery products.
+/// Universal, GPU-optimized image view for bakery products.
 ///
 /// Automatically handles:
 /// 1. Bundled assets (e.g. `assets/images/carrot.jpg`)
@@ -51,6 +51,17 @@ class ProductImageView extends StatelessWidget {
     return path;
   }
 
+  /// Computes an optimal decode width for the GPU texture cache so emulators
+  /// and low-RAM devices don't decode 800x800 bitmaps for small thumbnails.
+  int? _optimalCacheWidth() {
+    if (!enableHdCache) return null;
+    final w = width;
+    if (w != null && w.isFinite && w > 0) {
+      return (w * 2).round().clamp(96, 360);
+    }
+    return 320;
+  }
+
   Widget _buildPlaceholder(BuildContext context) {
     if (fallback != null) return fallback!;
     return Container(
@@ -94,6 +105,7 @@ class ProductImageView extends StatelessWidget {
       return _buildPlaceholder(context);
     }
 
+    final targetCacheWidth = _optimalCacheWidth();
     Widget imageWidget;
 
     if (_isAsset) {
@@ -102,8 +114,9 @@ class ProductImageView extends StatelessWidget {
         fit: fit,
         width: width,
         height: height,
-        cacheWidth: enableHdCache ? 800 : null,
-        cacheHeight: enableHdCache ? 800 : null,
+        cacheWidth: targetCacheWidth,
+        filterQuality: FilterQuality.low,
+        gaplessPlayback: true,
         errorBuilder: (ctx, err, stack) => _buildPlaceholder(context),
       );
     } else if (_isNetwork) {
@@ -112,23 +125,22 @@ class ProductImageView extends StatelessWidget {
         fit: fit,
         width: width,
         height: height,
-        cacheWidth: enableHdCache ? 800 : null,
-        cacheHeight: enableHdCache ? 800 : null,
+        cacheWidth: targetCacheWidth,
+        filterQuality: FilterQuality.low,
+        gaplessPlayback: true,
         errorBuilder: (ctx, err, stack) => _buildPlaceholder(context),
       );
     } else if (_isFile) {
       final cleanPath = _cleanFilePath(imagePath!);
       final file = File(cleanPath);
-      if (!file.existsSync()) {
-        return _buildPlaceholder(context);
-      }
       imageWidget = Image.file(
         file,
         fit: fit,
         width: width,
         height: height,
-        cacheWidth: enableHdCache ? 800 : null,
-        cacheHeight: enableHdCache ? 800 : null,
+        cacheWidth: targetCacheWidth,
+        filterQuality: FilterQuality.low,
+        gaplessPlayback: true,
         errorBuilder: (ctx, err, stack) => _buildPlaceholder(context),
       );
     } else {
@@ -149,7 +161,7 @@ class ProductImageView extends StatelessWidget {
       );
     }
 
-    return imageWidget;
+    return RepaintBoundary(child: imageWidget);
   }
 }
 
@@ -161,11 +173,11 @@ ImageProvider? getProductImageProvider(String? imagePath) {
   }
 
   if (imagePath.startsWith('assets/') || imagePath.startsWith('asset:')) {
-    return AssetImage(imagePath);
+    return ResizeImage(AssetImage(imagePath), width: 256);
   }
 
   if (imagePath.startsWith('http://') || imagePath.startsWith('https://')) {
-    return NetworkImage(imagePath);
+    return ResizeImage(NetworkImage(imagePath), width: 256);
   }
 
   final cleanPath = imagePath.startsWith('file://')
@@ -173,8 +185,8 @@ ImageProvider? getProductImageProvider(String? imagePath) {
       : imagePath;
   final file = File(cleanPath);
   if (file.existsSync()) {
-    return FileImage(file);
+    return ResizeImage(FileImage(file), width: 256);
   }
 
-  return AssetImage(imagePath);
+  return ResizeImage(AssetImage(imagePath), width: 256);
 }

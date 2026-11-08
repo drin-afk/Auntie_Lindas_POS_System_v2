@@ -11,6 +11,9 @@
 .svn/
 .swiftpm/
 migrate_working_dir/
+.database_connection.json
+database_connection.json
+
 
 # IntelliJ / Android Studio related
 *.iml
@@ -34,6 +37,7 @@ app.*.map.json
 
 # Android build & Gradle artifacts
 /android/.gradle/
+/android/build/
 /android/local.properties
 /android/app/debug
 /android/app/profile
@@ -57,3 +61,20 @@ flutter_*.png
 android/key.properties
 *.jks
 *.keystore
+
+# Large model files
+*.tflite
+*.pt
+*.onnx
+/models/
+
+#Documentation
+
+CODE_DOCUMENTATION.md
+CODE_OUTLINE.md
+PROJECT_PLAN.md
+PROMPT_WORKSHEET.md
+PROJECT_OUTLINE.md
+PRODUCTION_ANALYSIS_REPORT.md
+USER_MANUAL.md
+

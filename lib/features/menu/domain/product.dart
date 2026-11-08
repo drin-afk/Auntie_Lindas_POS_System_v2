@@ -324,8 +324,15 @@ class Product {
 
   /// Active batches with remaining sellable stock ordered strictly by FEFO/FIFO
   /// (Expiring Soon first, then earliest `bakedAt` / earliest expiry first).
+  ///
+  /// CS Note (Priority Queue Sorting — O(B log B) where B = number of batches):
+  /// 1. Filters out depleted (`qtyRemaining <= 0`) and expired batches in O(B).
+  /// 2. Sorts remaining batches using a 2-key comparator:
+  ///    - Primary Key: `BatchStatus.expiringSoon` takes priority over `BatchStatus.fresh` (FEFO).
+  ///    - Secondary Key: Chronological `bakedAt.compareTo(b.bakedAt)` (FIFO — oldest bake first).
   List<ProductBatch> get fifoOrderedActiveBatches {
     if (!tracksFifoBatches) return const [];
+    // Step 1: Filter only sellable batches that have stock > 0 and are not expired.
     final sellable = batches
         .where(
           (b) =>
@@ -333,6 +340,7 @@ class Product {
               b.effectiveStatus(shelfLifeHours) != BatchStatus.expired,
         )
         .toList();
+    // Step 2: Sort by FEFO (Expiring Soon first) then FIFO (oldest bakedAt timestamp first).
     sellable.sort((a, b) {
       final aStatus = a.effectiveStatus(shelfLifeHours);
       final bStatus = b.effectiveStatus(shelfLifeHours);

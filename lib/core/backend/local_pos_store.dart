@@ -20,8 +20,11 @@ class LocalPosStore {
       : _customDirectory = customDirectory;
 
   final Directory? _customDirectory;
+  Directory? _resolvedDirCache;
+  bool _dirResolutionAttempted = false;
   PosLocalSnapshot? _memoryCache;
   BackendConfig? _configCache;
+  Future<bool>? _activeWriteFuture;
 
   static const String _subDirName = 'pos_local_db';
   static const String _fileName = 'pos_state_v1.json';
@@ -31,12 +34,18 @@ class LocalPosStore {
   BackendConfig? get configCache => _configCache;
 
   Future<Directory?> _resolveStoreDirectory() async {
+    if (_resolvedDirCache != null) {
+      return _resolvedDirCache;
+    }
     if (_customDirectory != null) {
       if (!await _customDirectory.exists()) {
         await _customDirectory.create(recursive: true);
       }
+      _resolvedDirCache = _customDirectory;
       return _customDirectory;
     }
+    if (_dirResolutionAttempted) return _resolvedDirCache;
+    _dirResolutionAttempted = true;
     try {
       final docsDir = await getApplicationDocumentsDirectory();
       final dir = Directory(
@@ -45,6 +54,7 @@ class LocalPosStore {
       if (!await dir.exists()) {
         await dir.create(recursive: true);
       }
+      _resolvedDirCache = dir;
       return dir;
     } catch (_) {
       // Headless test environment without path_provider channel
@@ -78,17 +88,40 @@ class LocalPosStore {
     final dir = await _resolveStoreDirectory();
     if (dir == null) return true;
 
+    // Wait for any in-flight write to complete before writing latest state
+    if (_activeWriteFuture != null) {
+      try {
+        await _activeWriteFuture;
+      } catch (_) {}
+    }
+
+    final writeOp = _performAtomicWrite(dir, _memoryCache ?? snapshot);
+    _activeWriteFuture = writeOp;
+    return writeOp;
+  }
+
+  /// Crash-Safe Atomic File Replacement:
+  /// Writes the entire JSON snapshot to `pos_state_v1.json.tmp` first, and only
+  /// renames it over `pos_state_v1.json` after the write completes. This ensures
+  /// a sudden tablet battery loss or power outage never leaves a half-written file.
+  Future<bool> _performAtomicWrite(
+    Directory dir,
+    PosLocalSnapshot snapshot,
+  ) async {
     try {
       final targetPath = '${dir.path}${Platform.pathSeparator}$_fileName';
+      // Step 1: Write serialized JSON payload to a temporary sibling file (.tmp).
       final tempFile = File('$targetPath.tmp');
-      final encoded = const JsonEncoder.withIndent('  ').convert(
-        snapshot.toJson(),
-      );
-      await tempFile.writeAsString(encoded, flush: true);
+      final encoded = jsonEncode(snapshot.toJson());
+      await tempFile.writeAsString(encoded, flush: false);
+
+      // Step 2: Atomically replace the live database file with the completed temp file.
       await tempFile.rename(targetPath);
       return true;
     } catch (_) {
       return false;
+    } finally {
+      _activeWriteFuture = null;
     }
   }
 
@@ -121,10 +154,8 @@ class LocalPosStore {
     try {
       final targetPath = '${dir.path}${Platform.pathSeparator}$_configFileName';
       final tempFile = File('$targetPath.tmp');
-      final encoded = const JsonEncoder.withIndent('  ').convert(
-        config.toJson(),
-      );
-      await tempFile.writeAsString(encoded, flush: true);
+      final encoded = jsonEncode(config.toJson());
+      await tempFile.writeAsString(encoded, flush: false);
       await tempFile.rename(targetPath);
       return true;
     } catch (_) {

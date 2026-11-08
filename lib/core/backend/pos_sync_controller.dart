@@ -145,7 +145,7 @@ class PosSyncController extends StateNotifier<PosSyncState> {
     _autoSyncTimer?.cancel();
     if (_gateway.isCloudConfigured && state.config.autoSyncEnabled) {
       _autoSyncTimer = Timer.periodic(
-        const Duration(seconds: 8),
+        const Duration(seconds: 45),
         (_) => pullAndMergeCloudSnapshot(pushAfterMerge: false),
       );
     }

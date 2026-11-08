@@ -572,6 +572,9 @@ class ProductsController extends StateNotifier<List<Product>> {
     return options;
   }
 
+  /// Core FEFO/FIFO Batch Inventory Deduction Algorithm:
+  /// Deducts [qty] sold units from [p]'s active baking batches (oldest / expiring-soonest first)
+  /// and updates either the specific option's stock (e.g., Sliced vs. Whole) or base stock.
   Product _deductFromProduct(
     Product p,
     int qty, {
@@ -581,7 +584,7 @@ class ProductsController extends StateNotifier<List<Product>> {
     var remainingToDeduct = qty;
     final updatedBatches = <ProductBatch>[];
 
-    // Strictly order batches by preferredBatchId (if specified), then FEFO/FIFO
+    // Step 1: Strictly order batches by preferredBatchId (if specified), then FEFO/FIFO
     // (Expiring Soon first, then earliest bakedAt first).
     final orderedBatches = [...p.batches]..sort((a, b) {
         if (preferredBatchId != null) {
@@ -597,6 +600,8 @@ class ProductsController extends StateNotifier<List<Product>> {
         return a.bakedAt.compareTo(b.bakedAt);
       });
 
+    // Step 2: Walk through the sorted batches and deduct sold units from the oldest active batch first.
+    // If a batch's remaining quantity reaches 0, automatically mark it as BatchStatus.depleted.
     final deductedByBatchId = <String, ProductBatch>{};
     for (final b in orderedBatches) {
       final effStatus = b.effectiveStatus(p.shelfLifeHours);
@@ -617,10 +622,12 @@ class ProductsController extends StateNotifier<List<Product>> {
       }
     }
 
+    // Step 3: Preserve original batch list ordering while applying the updated quantities.
     for (final orig in p.batches) {
       updatedBatches.add(deductedByBatchId[orig.batchId] ?? orig);
     }
 
+    // Step 4: Deduct from the specific variant's stock (if per-option stock is enabled) or shared stock.
     if (p.tracksVariantStock) {
       return p.copyWith(
         options: _adjustOptionStock(p, -qty, variantLabel: variantLabel),

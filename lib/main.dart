@@ -40,6 +40,9 @@ CustomTransitionPage<void> _buildPosPageTransition({
   );
 }
 
+/// Reactive bridge between Riverpod authentication providers and GoRouter.
+/// Whenever a staff member logs in, logs out, or their session expires,
+/// this notifier triggers GoRouter to re-evaluate its RBAC route guards.
 class _RouterRefreshNotifier extends ChangeNotifier {
   _RouterRefreshNotifier(this._ref) {
     _lastAuthKey = _computeAuthKey();
@@ -77,6 +80,9 @@ final rootNavigatorKeyProvider = Provider<GlobalKey<NavigatorState>>((_) {
   return GlobalKey<NavigatorState>(debugLabel: 'rootNav');
 });
 
+/// Declarative Navigation & Role-Based Access Control (RBAC) Router.
+/// Automatically redirects unauthenticated users to Login (`/`) and prevents
+/// Cashiers from accessing Manager/Administrator back-office routes (`/admin/*`).
 final routerProvider = Provider<GoRouter>((ref) {
   final refreshNotifier = _RouterRefreshNotifier(ref);
   final navKey = ref.watch(rootNavigatorKeyProvider);
@@ -101,6 +107,7 @@ final routerProvider = Provider<GoRouter>((ref) {
       }
 
       // 2. Authenticated user visiting Login ('/') is sent to their role home
+      //    Cashiers go to '/cashier'; Managers and Admins go to '/admin'.
       if (path == '/' || path == '/home') {
         return user.role.defaultHomeRoute;
       }

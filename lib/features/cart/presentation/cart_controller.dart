@@ -41,13 +41,22 @@ class CartController extends StateNotifier<CartState> {
     String? batchId,
     int qty = 1,
   }) {
+    // Step 1: Reject invalid quantities or products without configured options.
     if (p.options.isEmpty || qty < 1) return false;
+
+    // Step 2: Select the requested variant, or fall back to the first in-stock variant.
     final v = variant ?? p.firstAvailableOption ?? p.options.first;
+
+    // Step 3: Prevent adding more units than are physically available in stock.
     if (qty > availableFor(p, v)) return false;
+
+    // Step 4: Build a unique line key (productId::variantLabel) and bind the oldest active FIFO batch.
     final key = CartItem.keyOf(p, v);
     final resolvedBatch = batchId ?? p.activeBatch?.batchId;
     final items = [...state.items];
     final i = items.indexWhere((e) => e.key == key);
+
+    // Step 5: Insert a new basket line or increment the quantity if the same variant is already in the cart.
     if (i < 0) {
       items.add(CartItem(p, v, qty, batchId: resolvedBatch));
     } else {
@@ -484,6 +493,8 @@ class TransactionsController extends StateNotifier<List<PosTransaction>> {
     return 'OR-$ymd-${_sequence.toString().padLeft(4, '0')}';
   }
 
+  /// Creates an immutable [PosTransaction], [PaymentRecord], and itemized [TransactionItemRecord]s
+  /// when a cashier completes a Cash, GCash, Maya, or MariBank checkout.
   PosTransaction recordTransaction({
     required CartState cart,
     required String userId,
@@ -493,7 +504,8 @@ class TransactionsController extends StateNotifier<List<PosTransaction>> {
     DateTime? timestamp,
     String? idempotencyKey,
   }) {
-    // Idempotency protection: return existing transaction if same key was already processed
+    // Step 1 (Idempotency Guard): If the cashier double-taps Checkout or a network retry occurs
+    // with the same idempotencyKey, return the already-created transaction instead of double-charging.
     if (idempotencyKey != null && idempotencyKey.trim().isNotEmpty) {
       final existingIdx =
           state.indexWhere((t) => t.idempotencyKey == idempotencyKey.trim());
@@ -502,6 +514,7 @@ class TransactionsController extends StateNotifier<List<PosTransaction>> {
       }
     }
 
+    // Step 2: Generate sequential Transaction ID, Official Receipt Number (OR-YYYYMMDD-XXXX), and Payment ID.
     final now = timestamp ?? DateTime.now();
     final seqStr = _sequence.toString().padLeft(4, '0');
     final ymd =
@@ -511,6 +524,7 @@ class TransactionsController extends StateNotifier<List<PosTransaction>> {
     final payId = 'PAY-$ymd-$seqStr';
     _sequence++;
 
+    // Step 3: Snapshot every cart line item (including SKU code, variant, batch ID, and integer centavo price).
     final itemRecords = <TransactionItemRecord>[];
     for (var i = 0; i < cart.items.length; i++) {
       final item = cart.items[i];
@@ -530,10 +544,12 @@ class TransactionsController extends StateNotifier<List<PosTransaction>> {
       );
     }
 
+    // Step 4: Compute exact integer centavo payment settlement and customer change due.
     final total = cart.total;
     final paid = amountPaidCentavos >= total ? amountPaidCentavos : total;
     final change = paid - total;
 
+    // Step 5: Build the PaymentRecord (Cash is marked verified immediately; E-Wallets await admin verification).
     final paymentRecord = PaymentRecord(
       paymentId: payId,
       transactionId: txnId,
@@ -549,6 +565,7 @@ class TransactionsController extends StateNotifier<List<PosTransaction>> {
       verified: cart.payment == PaymentMethod.cash,
     );
 
+    // Step 6: Assemble the final immutable PosTransaction and prepend it to the transaction ledger.
     final txn = PosTransaction(
       transactionId: txnId,
       userId: userId,

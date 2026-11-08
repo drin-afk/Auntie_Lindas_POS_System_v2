@@ -147,10 +147,25 @@ class CartState {
   final String referenceNo;
   final String? linkedCustomOrderId;
 
+  // ==========================================================================
+  // BASKET AGGREGATION & INTEGER FINANCIAL FORMULAS
+  // ==========================================================================
+  // CS Note (Data Structures & Complexity):
+  // Uses functional list reduction (.fold) in O(N) time over N cart line items.
+  // All calculations use 64-bit integer centavos (no IEEE-754 floats) to ensure
+  // exact financial determinism.
+  // ==========================================================================
+
+  /// Total unit count across all line items in the basket: O(N) time.
   int get itemCount => items.fold(0, (sum, e) => sum + e.qty);
 
+  /// Gross subtotal in centavos before discounts: sum(unitPriceCentavos * qty).
   int get subtotal => items.fold(0, (sum, e) => sum + e.lineTotal);
 
+  /// Computes the exact discount in integer centavos.
+  /// - Fixed discount: clamped to [0, subtotal] so total never turns negative.
+  /// - Percentage discount (e.g., Senior/PWD 20%): uses truncating integer
+  ///   division `(subtotal * percent) ~/ 100`.
   int get discountAmount {
     if (subtotal <= 0) return 0;
     if (discount.type == DiscountType.fixed) {
@@ -159,17 +174,22 @@ class CartState {
     return (subtotal * discount.percent) ~/ 100;
   }
 
+  /// Net payable total in centavos after subtracting the discount.
   int get total => (subtotal - discountAmount).clamp(0, subtotal);
 
   /// Effective `amount_paid` for `payments` table in the ERD.
+  /// Online wallets (GCash/Maya/MariBank) default to exact `total` if no custom tender is set.
   int get effectiveAmountPaid => payment.isOnline
       ? (tenderedCentavos > 0 ? tenderedCentavos : total)
       : tenderedCentavos;
 
-  /// Computed `change_amount` for `payments` table in the ERD.
+  /// Computed `change_amount` for `payments` table in the ERD (`paid - total`).
   int get changeAmount =>
       effectiveAmountPaid > total ? effectiveAmountPaid - total : 0;
 
+  /// Poka-Yoke (Error-Prevention) Guard:
+  /// Blocks checkout if the cart is empty, if E-Wallet reference number is missing (< 4 chars),
+  /// or if Cash tendered is less than the net payable total.
   bool get isPaymentSufficient {
     if (items.isEmpty) return false;
     if (payment.isOnline) {
