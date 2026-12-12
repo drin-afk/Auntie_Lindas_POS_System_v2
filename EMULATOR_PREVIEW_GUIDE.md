@@ -6,9 +6,31 @@ This guide shows two ways to preview **Auntie Linda's POS System**:
 
 ---
 
-## 1. One-Time Setup
+## 1. Clone the Repository from GitHub
 
-1. Open a PowerShell terminal in the project root (`Auntie_Lindas_POS_System_Production`) and install Flutter packages:
+**Prerequisites:** Make sure **Git** and **Flutter SDK (`>= 3.3.0`)** are installed on your machine.
+
+### Option A — Terminal (PowerShell)
+```powershell
+git clone https://github.com/drin-afk/Auntie_Lindas_POS_System_v2.git
+cd Auntie_Lindas_POS_System_v2
+```
+
+### Option B — VS Code
+1. Press `Ctrl+Shift+P` to open the Command Palette.
+2. Run **Git: Clone** and paste:
+   ```text
+   https://github.com/drin-afk/Auntie_Lindas_POS_System_v2.git
+   ```
+3. Choose a destination folder and open the cloned repository.
+
+> **Pulling latest updates later:** Run `git pull origin main` inside the project folder.
+
+---
+
+## 2. One-Time Setup
+
+1. Open a PowerShell terminal inside the cloned project folder (`Auntie_Lindas_POS_System_v2`) and install Flutter packages:
    ```powershell
    flutter pub get
    ```
@@ -17,7 +39,7 @@ This guide shows two ways to preview **Auntie Linda's POS System**:
 
 ---
 
-## 2. Option 1: Run on an Android Emulator (`emulator-5554`)
+## 3. Option 1: Run on an Android Emulator (`emulator-5554`)
 
 ### A. Easiest Way (Using VS Code)
 1. Start an Android Virtual Device (AVD) from **Android Studio → Device Manager**, or launch one from the terminal:
@@ -50,7 +72,7 @@ This guide shows two ways to preview **Auntie Linda's POS System**:
 
 ---
 
-## 3. Option 2: Built-In Live Phone Emulator Preview (Fastest)
+## 4. Option 2: Built-In Live Phone Emulator Preview (Fastest)
 
 If you want to preview mobile and tablet layouts immediately without booting an Android AVD, the app includes a built-in **Live Phone Emulator Preview** (`PhoneEmulatorShell`) on screens `>= 760px` wide:
 
@@ -75,7 +97,7 @@ If you want to preview mobile and tablet layouts immediately without booting an 
 
 ---
 
-## 4. Quick Demo Login Credentials
+## 5. Quick Demo Login Credentials
 
 Once the login screen opens, sign in with **Username & Password** or the **Quick 4-Digit PIN** tab:
 
@@ -87,7 +109,7 @@ Once the login screen opens, sign in with **Username & Password** or the **Quick
 
 ---
 
-## 5. Quick Troubleshooting
+## 6. Quick Troubleshooting
 
 - **Hot Reload / Restart in Terminal:** Press `r` for Hot Reload, `R` for Hot Restart, or `q` to stop the preview.
 - **Emulator not detected (`emulator-5554`):** Run `flutter doctor` and `flutter devices` to verify Android SDK / ADB sees your running AVD.

@@ -1,0 +1,2221 @@
+[
+    {
+        "store_id":  "auntie-linda-main",
+        "payload":  {
+                        "outbox":  [
+                                       {
+                                           "status":  "FAILED",
+                                           "payload":  {
+                                                           "id":  "u-admin-1796217178096496",
+                                                           "role":  "Admin",
+                                                           "active":  true,
+                                                           "pin_hash":  "s-jessie.anne-661a66:c35341c09e41d0751b3207d3ea4150d63fdd426923af912187e515ea3b67ffb5",
+                                                           "username":  "jessie.anne",
+                                                           "created_at":  "2026-12-02T13:12:58.096496Z",
+                                                           "updated_at":  "2026-12-02T13:13:11.999008Z",
+                                                           "display_name":  "Jessie",
+                                                           "employee_code":  "ADM-003",
+                                                           "password_hash":  "s-jessie.anne-661a66:92d27aefde060024f78a0cfe40c2ee1a215e7b187e0532f218b68d734d73d2d1"
+                                                       },
+                                           "entityId":  "u-admin-1796217178096496",
+                                           "outboxId":  "OUT-0001",
+                                           "createdAt":  "2026-12-12T16:59:47.573336",
+                                           "lastError":  "HTTP 401: {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"employees\\\"\"}",
+                                           "operation":  "UPSERT_STAFF_ACCOUNT",
+                                           "retryCount":  9,
+                                           "idempotencyKey":  "EMP-u-admin-1796217178096496-1796217191999008"
+                                       },
+                                       {
+                                           "status":  "FAILED",
+                                           "payload":  {
+                                                           "id":  "u-cashier-1",
+                                                           "role":  "Cashier",
+                                                           "active":  true,
+                                                           "pin_hash":  "s-claire-9f2a:eafce6f9b8ddf2e7ee00e97909b0073a5d2caeef0cc1f1f6ba36f9af85f41a4c",
+                                                           "username":  "claire",
+                                                           "created_at":  "2026-03-11T23:45:00.000Z",
+                                                           "updated_at":  "2026-12-12T09:09:52.104529Z",
+                                                           "display_name":  "Claire",
+                                                           "employee_code":  "CSH-001",
+                                                           "password_hash":  "s-claire-9f2a:2d82769c616b5b2f7a8b373f077975cb5f9bd100a7880cf76ee4263ff19492f8"
+                                                       },
+                                           "entityId":  "u-cashier-1",
+                                           "outboxId":  "OUT-0002",
+                                           "createdAt":  "2026-12-12T17:09:52.108888",
+                                           "lastError":  "HTTP 401: {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"employees\\\"\"}",
+                                           "operation":  "UPSERT_STAFF_ACCOUNT",
+                                           "retryCount":  9,
+                                           "idempotencyKey":  "EMP-u-cashier-1-1797066592104529"
+                                       },
+                                       {
+                                           "status":  "FAILED",
+                                           "payload":  {
+                                                           "id":  "u-admin-1",
+                                                           "role":  "Admin",
+                                                           "active":  true,
+                                                           "pin_hash":  "s-admin-3e5f:2d8fdaa6fdc4a40857a107127b6ed9970c7a87ae62f48b02940b6bb0ce9bde4f",
+                                                           "username":  "admin",
+                                                           "created_at":  "2026-01-15T01:00:00.000Z",
+                                                           "updated_at":  "2026-12-12T09:11:23.638724Z",
+                                                           "display_name":  "System Admin",
+                                                           "employee_code":  "ADM-002",
+                                                           "password_hash":  "s-admin-3e5f:1a62fe78bdb76de2d96c9cff1f5e68370e82a45d011afccde97ce9f227c29b18"
+                                                       },
+                                           "entityId":  "u-admin-1",
+                                           "outboxId":  "OUT-0003",
+                                           "createdAt":  "2026-12-12T17:11:23.639048",
+                                           "lastError":  "HTTP 401: {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"employees\\\"\"}",
+                                           "operation":  "UPSERT_STAFF_ACCOUNT",
+                                           "retryCount":  8,
+                                           "idempotencyKey":  "EMP-u-admin-1-1797066683638724"
+                                       },
+                                       {
+                                           "status":  "FAILED",
+                                           "payload":  {
+                                                           "id":  "u-admin-1",
+                                                           "role":  "Admin",
+                                                           "active":  true,
+                                                           "pin_hash":  "s-admin-3e5f:2d8fdaa6fdc4a40857a107127b6ed9970c7a87ae62f48b02940b6bb0ce9bde4f",
+                                                           "username":  "admin",
+                                                           "created_at":  "2026-01-15T01:00:00.000Z",
+                                                           "updated_at":  "2026-12-12T09:12:24.180848Z",
+                                                           "display_name":  "System Admin",
+                                                           "employee_code":  "ADM-002",
+                                                           "password_hash":  "s-admin-3e5f:1a62fe78bdb76de2d96c9cff1f5e68370e82a45d011afccde97ce9f227c29b18"
+                                                       },
+                                           "entityId":  "u-admin-1",
+                                           "outboxId":  "OUT-0004",
+                                           "createdAt":  "2026-12-12T17:12:24.181246",
+                                           "lastError":  "HTTP 401: {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"employees\\\"\"}",
+                                           "operation":  "UPSERT_STAFF_ACCOUNT",
+                                           "retryCount":  7,
+                                           "idempotencyKey":  "EMP-u-admin-1-1797066744180848"
+                                       },
+                                       {
+                                           "status":  "FAILED",
+                                           "payload":  {
+                                                           "id":  "u-admin-1",
+                                                           "role":  "Admin",
+                                                           "active":  true,
+                                                           "pin_hash":  "s-admin-3e5f:2d8fdaa6fdc4a40857a107127b6ed9970c7a87ae62f48b02940b6bb0ce9bde4f",
+                                                           "username":  "admin",
+                                                           "created_at":  "2026-01-15T01:00:00.000Z",
+                                                           "updated_at":  "2026-12-12T09:14:28.235725Z",
+                                                           "display_name":  "System Admin",
+                                                           "employee_code":  "ADM-002",
+                                                           "password_hash":  "s-admin-3e5f:1a62fe78bdb76de2d96c9cff1f5e68370e82a45d011afccde97ce9f227c29b18"
+                                                       },
+                                           "entityId":  "u-admin-1",
+                                           "outboxId":  "OUT-0005",
+                                           "createdAt":  "2026-12-12T17:14:28.236069",
+                                           "lastError":  "HTTP 401: {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"employees\\\"\"}",
+                                           "operation":  "UPSERT_STAFF_ACCOUNT",
+                                           "retryCount":  6,
+                                           "idempotencyKey":  "EMP-u-admin-1-1797066868235725"
+                                       },
+                                       {
+                                           "status":  "FAILED",
+                                           "payload":  {
+                                                           "id":  "u-admin-1",
+                                                           "role":  "Admin",
+                                                           "active":  true,
+                                                           "pin_hash":  "s-admin-3e5f:2d8fdaa6fdc4a40857a107127b6ed9970c7a87ae62f48b02940b6bb0ce9bde4f",
+                                                           "username":  "admin",
+                                                           "created_at":  "2026-01-15T01:00:00.000Z",
+                                                           "updated_at":  "2026-12-12T09:21:41.640303Z",
+                                                           "display_name":  "System Admin",
+                                                           "employee_code":  "ADM-002",
+                                                           "password_hash":  "s-admin-3e5f:1a62fe78bdb76de2d96c9cff1f5e68370e82a45d011afccde97ce9f227c29b18"
+                                                       },
+                                           "entityId":  "u-admin-1",
+                                           "outboxId":  "OUT-0006",
+                                           "createdAt":  "2026-12-12T17:21:41.643113",
+                                           "lastError":  "HTTP 401: {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"employees\\\"\"}",
+                                           "operation":  "UPSERT_STAFF_ACCOUNT",
+                                           "retryCount":  5,
+                                           "idempotencyKey":  "EMP-u-admin-1-1797067301640303"
+                                       },
+                                       {
+                                           "status":  "FAILED",
+                                           "payload":  {
+                                                           "id":  "u-admin-1",
+                                                           "role":  "Admin",
+                                                           "active":  true,
+                                                           "pin_hash":  "s-admin-3e5f:2d8fdaa6fdc4a40857a107127b6ed9970c7a87ae62f48b02940b6bb0ce9bde4f",
+                                                           "username":  "admin",
+                                                           "created_at":  "2026-01-15T01:00:00.000Z",
+                                                           "updated_at":  "2026-12-12T09:29:41.267725Z",
+                                                           "display_name":  "System Admin",
+                                                           "employee_code":  "ADM-002",
+                                                           "password_hash":  "s-admin-3e5f:1a62fe78bdb76de2d96c9cff1f5e68370e82a45d011afccde97ce9f227c29b18"
+                                                       },
+                                           "entityId":  "u-admin-1",
+                                           "outboxId":  "OUT-0008",
+                                           "createdAt":  "2026-12-12T17:29:41.268117",
+                                           "lastError":  "HTTP 401: {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"employees\\\"\"}",
+                                           "operation":  "UPSERT_STAFF_ACCOUNT",
+                                           "retryCount":  3,
+                                           "idempotencyKey":  "EMP-u-admin-1-1797067781267725"
+                                       },
+                                       {
+                                           "status":  "FAILED",
+                                           "payload":  {
+                                                           "id":  "u-admin-2",
+                                                           "role":  "Admin",
+                                                           "active":  false,
+                                                           "pin_hash":  "s-linda-1a9d:ee332c782315133dc67533a791aabd9fcf9242a2dd00586ab5a3ff741f16b518",
+                                                           "username":  "linda",
+                                                           "created_at":  "2026-01-10T00:00:00.000Z",
+                                                           "updated_at":  "2026-12-12T09:36:28.735104Z",
+                                                           "display_name":  "Auntie Linda",
+                                                           "employee_code":  "ADM-001",
+                                                           "password_hash":  "s-linda-1a9d:609b063f46eabed910aa5b4ab2f18a443d64ab018bc14db13133a2beea12b607"
+                                                       },
+                                           "entityId":  "u-admin-2",
+                                           "outboxId":  "OUT-0009",
+                                           "createdAt":  "2026-12-12T17:36:28.740073",
+                                           "lastError":  "HTTP 401: {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"employees\\\"\"}",
+                                           "operation":  "UPSERT_STAFF_ACCOUNT",
+                                           "retryCount":  2,
+                                           "idempotencyKey":  "EMP-u-admin-2-1797068188735104"
+                                       },
+                                       {
+                                           "status":  "FAILED",
+                                           "payload":  {
+                                                           "id":  "u-admin-2",
+                                                           "role":  "Admin",
+                                                           "active":  true,
+                                                           "pin_hash":  "s-linda-1a9d:ee332c782315133dc67533a791aabd9fcf9242a2dd00586ab5a3ff741f16b518",
+                                                           "username":  "linda",
+                                                           "created_at":  "2026-01-10T00:00:00.000Z",
+                                                           "updated_at":  "2026-12-12T09:36:41.438771Z",
+                                                           "display_name":  "Auntie Linda",
+                                                           "employee_code":  "ADM-001",
+                                                           "password_hash":  "s-linda-1a9d:609b063f46eabed910aa5b4ab2f18a443d64ab018bc14db13133a2beea12b607"
+                                                       },
+                                           "entityId":  "u-admin-2",
+                                           "outboxId":  "OUT-0010",
+                                           "createdAt":  "2026-12-12T17:36:41.454743",
+                                           "lastError":  "HTTP 401: {\"code\":\"42501\",\"details\":null,\"hint\":null,\"message\":\"new row violates row-level security policy for table \\\"employees\\\"\"}",
+                                           "operation":  "UPSERT_STAFF_ACCOUNT",
+                                           "retryCount":  1,
+                                           "idempotencyKey":  "EMP-u-admin-2-1797068201438771"
+                                       }
+                                   ],
+                        "savedAt":  "2026-12-12T17:38:08.675050",
+                        "products":  [
+                                         {
+                                             "id":  "p-carrot-cake",
+                                             "sku":  "CK-001",
+                                             "name":  "Carrot Cake",
+                                             "stock":  20,
+                                             "active":  true,
+                                             "batches":  [
+                                                             {
+                                                                 "status":  "Fresh",
+                                                                 "bakedAt":  "2026-12-11T08:59:00.941838",
+                                                                 "batchId":  "BTH-2610-01",
+                                                                 "qtyBaked":  12,
+                                                                 "productId":  "p-carrot-cake",
+                                                                 "qualityNote":  null,
+                                                                 "qtyRemaining":  8,
+                                                                 "manualFreshOverride":  false
+                                                             },
+                                                             {
+                                                                 "status":  "Fresh",
+                                                                 "bakedAt":  "2026-12-12T10:59:00.941838",
+                                                                 "batchId":  "BTH-2610-09",
+                                                                 "qtyBaked":  12,
+                                                                 "productId":  "p-carrot-cake",
+                                                                 "qualityNote":  null,
+                                                                 "qtyRemaining":  12,
+                                                                 "manualFreshOverride":  false
+                                                             }
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Sliced",
+                                                                 "stock":  12,
+                                                                 "priceCentavos":  18000
+                                                             },
+                                                             {
+                                                                 "label":  "Tub",
+                                                                 "stock":  6,
+                                                                 "priceCentavos":  36000
+                                                             },
+                                                             {
+                                                                 "label":  "Whole",
+                                                                 "stock":  2,
+                                                                 "priceCentavos":  85000
+                                                             }
+                                                         ],
+                                             "category":  "cat-cakes",
+                                             "createdAt":  "2026-10-01T08:00:00.000",
+                                             "imageAsset":  "assets/images/carrot.jpg",
+                                             "shelfLifeHours":  72
+                                         },
+                                         {
+                                             "id":  "p-strawberry-cake",
+                                             "sku":  "CK-002",
+                                             "name":  "Strawberry Cake",
+                                             "stock":  15,
+                                             "active":  true,
+                                             "batches":  [
+                                                             {
+                                                                 "status":  "Expiring Soon",
+                                                                 "bakedAt":  "2026-12-10T21:59:00.941838",
+                                                                 "batchId":  "BTH-2610-02",
+                                                                 "qtyBaked":  10,
+                                                                 "productId":  "p-strawberry-cake",
+                                                                 "qualityNote":  null,
+                                                                 "qtyRemaining":  5,
+                                                                 "manualFreshOverride":  false
+                                                             },
+                                                             {
+                                                                 "status":  "Fresh",
+                                                                 "bakedAt":  "2026-12-12T11:59:00.941838",
+                                                                 "batchId":  "BTH-2610-10",
+                                                                 "qtyBaked":  10,
+                                                                 "productId":  "p-strawberry-cake",
+                                                                 "qualityNote":  null,
+                                                                 "qtyRemaining":  10,
+                                                                 "manualFreshOverride":  false
+                                                             }
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Sliced",
+                                                                 "stock":  10,
+                                                                 "priceCentavos":  19000
+                                                             },
+                                                             {
+                                                                 "label":  "Tub",
+                                                                 "stock":  5,
+                                                                 "priceCentavos":  38000
+                                                             },
+                                                             {
+                                                                 "label":  "Whole",
+                                                                 "stock":  0,
+                                                                 "priceCentavos":  92000
+                                                             }
+                                                         ],
+                                             "category":  "cat-cakes",
+                                             "createdAt":  "2026-10-01T08:00:00.000",
+                                             "imageAsset":  "assets/images/strawcake.jpg",
+                                             "shelfLifeHours":  48
+                                         },
+                                         {
+                                             "id":  "p-chocolate-cake",
+                                             "sku":  "CK-003",
+                                             "name":  "Chocolate Moist Cake",
+                                             "stock":  18,
+                                             "active":  true,
+                                             "batches":  [
+                                                             {
+                                                                 "status":  "Fresh",
+                                                                 "bakedAt":  "2026-12-12T02:59:00.941838",
+                                                                 "batchId":  "BTH-2610-03",
+                                                                 "qtyBaked":  20,
+                                                                 "productId":  "p-chocolate-cake",
+                                                                 "qualityNote":  null,
+                                                                 "qtyRemaining":  18,
+                                                                 "manualFreshOverride":  false
+                                                             }
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Sliced",
+                                                                 "stock":  16,
+                                                                 "priceCentavos":  17500
+                                                             },
+                                                             {
+                                                                 "label":  "Whole",
+                                                                 "stock":  2,
+                                                                 "priceCentavos":  80000
+                                                             }
+                                                         ],
+                                             "category":  "cat-cakes",
+                                             "createdAt":  "2026-10-01T08:00:00.000",
+                                             "imageAsset":  "assets/images/carrot.jpg",
+                                             "shelfLifeHours":  72
+                                         },
+                                         {
+                                             "id":  "p-cookies",
+                                             "sku":  "BP-001",
+                                             "name":  "Choco Chip Cookies",
+                                             "stock":  36,
+                                             "active":  true,
+                                             "batches":  [
+                                                             {
+                                                                 "status":  "Fresh",
+                                                                 "bakedAt":  "2026-12-11T18:59:00.941838",
+                                                                 "batchId":  "BTH-2610-04",
+                                                                 "qtyBaked":  40,
+                                                                 "productId":  "p-cookies",
+                                                                 "qualityNote":  null,
+                                                                 "qtyRemaining":  36,
+                                                                 "manualFreshOverride":  false
+                                                             }
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Piece",
+                                                                 "stock":  30,
+                                                                 "priceCentavos":  6500
+                                                             },
+                                                             {
+                                                                 "label":  "Box of 6",
+                                                                 "stock":  6,
+                                                                 "priceCentavos":  35000
+                                                             }
+                                                         ],
+                                             "category":  "cat-bread-pastry",
+                                             "createdAt":  "2026-10-02T08:00:00.000",
+                                             "imageAsset":  "assets/images/cookies.jpg",
+                                             "shelfLifeHours":  96
+                                         },
+                                         {
+                                             "id":  "p-croissant",
+                                             "sku":  "BP-002",
+                                             "name":  "Butter Croissant",
+                                             "stock":  4,
+                                             "active":  true,
+                                             "batches":  [
+                                                             {
+                                                                 "status":  "Expiring Soon",
+                                                                 "bakedAt":  "2026-12-11T20:59:00.941838",
+                                                                 "batchId":  "BTH-2610-05",
+                                                                 "qtyBaked":  24,
+                                                                 "productId":  "p-croissant",
+                                                                 "qualityNote":  null,
+                                                                 "qtyRemaining":  4,
+                                                                 "manualFreshOverride":  false
+                                                             }
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Regular",
+                                                                 "stock":  4,
+                                                                 "priceCentavos":  9500
+                                                             }
+                                                         ],
+                                             "category":  "cat-bread-pastry",
+                                             "createdAt":  "2026-10-02T08:00:00.000",
+                                             "imageAsset":  "assets/images/cookies.jpg",
+                                             "shelfLifeHours":  24
+                                         },
+                                         {
+                                             "id":  "p-ensaymada",
+                                             "sku":  "BP-003",
+                                             "name":  "Cheese Ensaymada",
+                                             "stock":  30,
+                                             "active":  true,
+                                             "batches":  [
+                                                             {
+                                                                 "status":  "Fresh",
+                                                                 "bakedAt":  "2026-12-12T06:59:00.941838",
+                                                                 "batchId":  "BTH-2610-06",
+                                                                 "qtyBaked":  32,
+                                                                 "productId":  "p-ensaymada",
+                                                                 "qualityNote":  null,
+                                                                 "qtyRemaining":  30,
+                                                                 "manualFreshOverride":  false
+                                                             }
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Solo",
+                                                                 "stock":  24,
+                                                                 "priceCentavos":  7500
+                                                             },
+                                                             {
+                                                                 "label":  "Box of 4",
+                                                                 "stock":  6,
+                                                                 "priceCentavos":  28000
+                                                             }
+                                                         ],
+                                             "category":  "cat-bread-pastry",
+                                             "createdAt":  "2026-10-03T08:00:00.000",
+                                             "imageAsset":  "assets/images/cookies.jpg",
+                                             "shelfLifeHours":  48
+                                         },
+                                         {
+                                             "id":  "p-strawberry-matcha",
+                                             "sku":  "DR-001",
+                                             "name":  "Strawberry Matcha",
+                                             "stock":  25,
+                                             "active":  true,
+                                             "batches":  [
+
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Medium (Cold)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  19000
+                                                             },
+                                                             {
+                                                                 "label":  "Large (Cold)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  22000
+                                                             },
+                                                             {
+                                                                 "label":  "Medium (Hot)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  17500
+                                                             },
+                                                             {
+                                                                 "label":  "Large (Hot)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  20500
+                                                             }
+                                                         ],
+                                             "category":  "cat-drinks",
+                                             "createdAt":  "2026-10-04T08:00:00.000",
+                                             "imageAsset":  "assets/images/matcha.jpg",
+                                             "shelfLifeHours":  0
+                                         },
+                                         {
+                                             "id":  "p-mocha",
+                                             "sku":  "DR-002",
+                                             "name":  "Mocha",
+                                             "stock":  30,
+                                             "active":  true,
+                                             "batches":  [
+
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Medium (Hot)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  15000
+                                                             },
+                                                             {
+                                                                 "label":  "Medium (Cold)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  16500
+                                                             },
+                                                             {
+                                                                 "label":  "Large (Hot)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  18000
+                                                             },
+                                                             {
+                                                                 "label":  "Large (Cold)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  19500
+                                                             }
+                                                         ],
+                                             "category":  "cat-drinks",
+                                             "createdAt":  "2026-10-04T08:00:00.000",
+                                             "imageAsset":  "assets/images/matcha.jpg",
+                                             "shelfLifeHours":  0
+                                         },
+                                         {
+                                             "id":  "p-americano",
+                                             "sku":  "DR-003",
+                                             "name":  "Americano",
+                                             "stock":  40,
+                                             "active":  true,
+                                             "batches":  [
+
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Medium (Hot)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  12000
+                                                             },
+                                                             {
+                                                                 "label":  "Medium (Cold)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  13500
+                                                             },
+                                                             {
+                                                                 "label":  "Large (Hot)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  14500
+                                                             },
+                                                             {
+                                                                 "label":  "Large (Cold)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  16000
+                                                             }
+                                                         ],
+                                             "category":  "cat-drinks",
+                                             "createdAt":  "2026-10-04T08:00:00.000",
+                                             "imageAsset":  null,
+                                             "shelfLifeHours":  0
+                                         },
+                                         {
+                                             "id":  "p-matcha-latte",
+                                             "sku":  "DR-004",
+                                             "name":  "Matcha Latte",
+                                             "stock":  28,
+                                             "active":  true,
+                                             "batches":  [
+
+                                                         ],
+                                             "options":  [
+                                                             {
+                                                                 "label":  "Medium (Hot)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  16500
+                                                             },
+                                                             {
+                                                                 "label":  "Medium (Cold)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  18000
+                                                             },
+                                                             {
+                                                                 "label":  "Large (Hot)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  19500
+                                                             },
+                                                             {
+                                                                 "label":  "Large (Cold)",
+                                                                 "stock":  null,
+                                                                 "priceCentavos":  21000
+                                                             }
+                                                         ],
+                                             "category":  "cat-drinks",
+                                             "createdAt":  "2026-10-04T08:00:00.000",
+                                             "imageAsset":  "assets/images/matcha.jpg",
+                                             "shelfLifeHours":  0
+                                         }
+                                     ],
+                        "authAudits":  [
+                                           {
+                                               "id":  "1797068266685656",
+                                               "role":  "admin",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "admin",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-12T17:37:46.685672",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797068201438883",
+                                               "role":  "admin",
+                                               "message":  "Activated staff account \"Auntie Linda\" (ADM-001) by System Admin (ADM-002) (active).",
+                                               "username":  "linda",
+                                               "eventType":  "statusChanged",
+                                               "timestamp":  "2026-12-12T17:36:41.438898",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797068188735202",
+                                               "role":  "admin",
+                                               "message":  "Suspended staff account \"Auntie Linda\" (ADM-001) by System Admin (ADM-002) (on leave).",
+                                               "username":  "linda",
+                                               "eventType":  "statusChanged",
+                                               "timestamp":  "2026-12-12T17:36:28.735265",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797067781267974",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-12T17:29:41.267994",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797067672054350",
+                                               "role":  "admin",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "admin",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-12T17:27:52.054497",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797067301640451",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-12T17:21:41.640460",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797066868235925",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-12T17:14:28.235937",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797066830867056",
+                                               "role":  "admin",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "admin",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-12T17:13:50.867065",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797066744181075",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-12T17:12:24.181093",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797066710370307",
+                                               "role":  "admin",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "admin",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-12T17:11:50.370317",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797066683638917",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-12T17:11:23.638932",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797066631405459",
+                                               "role":  "cashier",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "claire",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-12T17:10:31.405471",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1797066592105025",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-12T17:09:52.105033",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "aud-seed-3",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-12T16:17:01.001228",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "aud-seed-2",
+                                               "role":  "manager",
+                                               "message":  "Signed in via Username \u0026 Password (Manager • MGR-001).",
+                                               "username":  "manager",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-12T14:44:01.001228",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "aud-seed-1",
+                                               "role":  "admin",
+                                               "message":  "Verified morning shift roster \u0026 Quick PIN access for POS-TERM-01.",
+                                               "username":  "linda",
+                                               "eventType":  "userUpdated",
+                                               "timestamp":  "2026-12-12T11:49:01.001228",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796896582274238",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-10T17:56:22.274245",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796896576459831",
+                                               "role":  null,
+                                               "message":  "Incorrect 4-digit PIN for Auntie Linda. (4 attempts left)",
+                                               "username":  "linda",
+                                               "eventType":  "loginFailed",
+                                               "timestamp":  "2026-12-10T17:56:16.459839",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796637021594858",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-07T17:50:21.594866",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796217191999098",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-003).",
+                                               "username":  "jessie.anne",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T21:13:11.999105",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796217187658546",
+                                               "role":  "admin",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "admin",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-02T21:13:07.658555",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796217178110347",
+                                               "role":  "admin",
+                                               "message":  "Created staff account \"Jessie\" (Admin • ADM-003) by System Admin (ADM-002).",
+                                               "username":  "jessie.anne",
+                                               "eventType":  "userCreated",
+                                               "timestamp":  "2026-12-02T21:12:58.110354",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216973950057",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T21:09:33.950064",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216972763889",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T21:09:32.763894",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216971401225",
+                                               "role":  null,
+                                               "message":  "Incorrect 4-digit PIN for Auntie Linda. (4 attempts left)",
+                                               "username":  "linda",
+                                               "eventType":  "loginFailed",
+                                               "timestamp":  "2026-12-02T21:09:31.401233",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216964523365",
+                                               "role":  "cashier",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "claire",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-02T21:09:24.523376",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216938567525",
+                                               "role":  "cashier",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "claire",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-02T21:08:58.567531",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216851918744",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T21:07:31.918751",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216848967663",
+                                               "role":  null,
+                                               "message":  "Incorrect 4-digit PIN for Claire. (4 attempts left)",
+                                               "username":  "claire",
+                                               "eventType":  "loginFailed",
+                                               "timestamp":  "2026-12-02T21:07:28.967672",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216844234698",
+                                               "role":  "cashier",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "claire",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-02T21:07:24.234706",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216774142729",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T21:06:14.142735",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216733608330",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T21:05:33.608334",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216728437398",
+                                               "role":  "cashier",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "claire",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-02T21:05:28.437404",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796216702102447",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T21:05:02.102457",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796213723981800",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T20:15:23.981807",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796213670464467",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T20:14:30.464475",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796213550265321",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T20:12:30.265327",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796210493233687",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T19:21:33.233694",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796210489244416",
+                                               "role":  "admin",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "admin",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-02T19:21:29.244424",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796210476883624",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T19:21:16.883631",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796210474720665",
+                                               "role":  null,
+                                               "message":  "Incorrect 4-digit PIN for System Admin. (4 attempts left)",
+                                               "username":  "admin",
+                                               "eventType":  "loginFailed",
+                                               "timestamp":  "2026-12-02T19:21:14.720671",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796210469365999",
+                                               "role":  "cashier",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "claire",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-12-02T19:21:09.366006",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1796210462637893",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-12-02T19:21:02.637898",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1795182366694290",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-11-20T21:46:06.694294",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1795182361595879",
+                                               "role":  "cashier",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "claire",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-11-20T21:46:01.595885",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1795138965306423",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-11-20T09:42:45.306426",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1794879645775449",
+                                               "role":  "cashier",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "claire",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-11-17T09:40:45.775455",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1794879642810531",
+                                               "role":  "cashier",
+                                               "message":  "Signed in via Quick PIN (Cashier • CSH-001).",
+                                               "username":  "claire",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-11-17T09:40:42.810535",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1794642375606787",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-11-14T15:46:15.606793",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1794310962164638",
+                                               "role":  "admin",
+                                               "message":  "User signed out from terminal.",
+                                               "username":  "admin",
+                                               "eventType":  "logout",
+                                               "timestamp":  "2026-11-10T19:42:42.164643",
+                                               "terminalId":  "POS-TERM-01"
+                                           },
+                                           {
+                                               "id":  "1794310945369124",
+                                               "role":  "admin",
+                                               "message":  "Signed in via Quick PIN (Admin • ADM-002).",
+                                               "username":  "admin",
+                                               "eventType":  "loginSuccess",
+                                               "timestamp":  "2026-11-10T19:42:25.369131",
+                                               "terminalId":  "POS-TERM-01"
+                                           }
+                                       ],
+                        "customOrders":  [
+                                             {
+                                                 "id":  "co-1",
+                                                 "pickup":  "2026-10-22T14:00:00.000",
+                                                 "status":  "inProgress",
+                                                 "userId":  "u-cashier-1",
+                                                 "details":  "2-Tier Carrot Cake with cream cheese frosting, \"Happy 60th Birthday Lola!\" dedication",
+                                                 "contactNo":  "09171234567",
+                                                 "createdAt":  null,
+                                                 "itemCount":  1,
+                                                 "receiptNo":  null,
+                                                 "cashierCode":  "CSH-001",
+                                                 "cashierName":  "Claire",
+                                                 "customerName":  "Maria Santos",
+                                                 "paymentMethod":  "GCASH",
+                                                 "totalCentavos":  240000,
+                                                 "transactionId":  null,
+                                                 "depositCentavos":  120000,
+                                                 "paymentReferenceNo":  "GC-55182930"
+                                             },
+                                             {
+                                                 "id":  "co-2",
+                                                 "pickup":  "2026-10-21T10:30:00.000",
+                                                 "status":  "ready",
+                                                 "userId":  "u-cashier-2",
+                                                 "details":  "Whole Strawberry Shortcake + 2 Boxes of Choco Chip Cookies",
+                                                 "contactNo":  "09189876543",
+                                                 "createdAt":  null,
+                                                 "itemCount":  3,
+                                                 "receiptNo":  null,
+                                                 "cashierCode":  "CSH-002",
+                                                 "cashierName":  "Marco",
+                                                 "customerName":  "Carlo Reyes",
+                                                 "paymentMethod":  "CASH",
+                                                 "totalCentavos":  162000,
+                                                 "transactionId":  null,
+                                                 "depositCentavos":  100000,
+                                                 "paymentReferenceNo":  "CASH-TENDER"
+                                             },
+                                             {
+                                                 "id":  "co-3",
+                                                 "pickup":  "2026-10-19T16:00:00.000",
+                                                 "status":  "pickedUp",
+                                                 "userId":  "u-cashier-1",
+                                                 "details":  "Custom Bento Cake (Matcha \u0026 Chocolate) with gold leaf",
+                                                 "contactNo":  "09205554321",
+                                                 "createdAt":  null,
+                                                 "itemCount":  2,
+                                                 "receiptNo":  "OR-20261019-CO03",
+                                                 "cashierCode":  "CSH-001",
+                                                 "cashierName":  "Claire",
+                                                 "customerName":  "Angela Dela Cruz",
+                                                 "paymentMethod":  "MAYA",
+                                                 "totalCentavos":  95000,
+                                                 "transactionId":  null,
+                                                 "depositCentavos":  95000,
+                                                 "paymentReferenceNo":  "MY-66291044"
+                                             }
+                                         ],
+                        "transactions":  [
+                                             {
+                                                 "date":  "2026-12-02T20:32:21.324477",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-0012-1",
+                                                                   "batchId":  "BTH-2610-02",
+                                                                   "quantity":  10,
+                                                                   "productId":  "p-strawberry-cake",
+                                                                   "productCode":  "CK-002",
+                                                                   "productName":  "Strawberry Cake",
+                                                                   "variantLabel":  "Sliced",
+                                                                   "transactionId":  "TXN-20261202-0012",
+                                                                   "lineTotalCentavos":  190000,
+                                                                   "unitPriceCentavos":  19000
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-0012-2",
+                                                                   "batchId":  "BTH-2610-02",
+                                                                   "quantity":  5,
+                                                                   "productId":  "p-strawberry-cake",
+                                                                   "productCode":  "CK-002",
+                                                                   "productName":  "Strawberry Cake",
+                                                                   "variantLabel":  "Tub",
+                                                                   "transactionId":  "TXN-20261202-0012",
+                                                                   "lineTotalCentavos":  190000,
+                                                                   "unitPriceCentavos":  38000
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-0012-3",
+                                                                   "batchId":  "BTH-2610-03",
+                                                                   "quantity":  16,
+                                                                   "productId":  "p-chocolate-cake",
+                                                                   "productCode":  "CK-003",
+                                                                   "productName":  "Chocolate Moist Cake",
+                                                                   "variantLabel":  "Sliced",
+                                                                   "transactionId":  "TXN-20261202-0012",
+                                                                   "lineTotalCentavos":  280000,
+                                                                   "unitPriceCentavos":  17500
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-0012-4",
+                                                                   "batchId":  "BTH-2610-03",
+                                                                   "quantity":  2,
+                                                                   "productId":  "p-chocolate-cake",
+                                                                   "productCode":  "CK-003",
+                                                                   "productName":  "Chocolate Moist Cake",
+                                                                   "variantLabel":  "Whole",
+                                                                   "transactionId":  "TXN-20261202-0012",
+                                                                   "lineTotalCentavos":  160000,
+                                                                   "unitPriceCentavos":  80000
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-0012-5",
+                                                                   "batchId":  "BTH-2610-04",
+                                                                   "quantity":  30,
+                                                                   "productId":  "p-cookies",
+                                                                   "productCode":  "BP-001",
+                                                                   "productName":  "Choco Chip Cookies",
+                                                                   "variantLabel":  "Piece",
+                                                                   "transactionId":  "TXN-20261202-0012",
+                                                                   "lineTotalCentavos":  195000,
+                                                                   "unitPriceCentavos":  6500
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-0012-6",
+                                                                   "batchId":  "BTH-2610-04",
+                                                                   "quantity":  6,
+                                                                   "productId":  "p-cookies",
+                                                                   "productCode":  "BP-001",
+                                                                   "productName":  "Choco Chip Cookies",
+                                                                   "variantLabel":  "Box of 6",
+                                                                   "transactionId":  "TXN-20261202-0012",
+                                                                   "lineTotalCentavos":  210000,
+                                                                   "unitPriceCentavos":  35000
+                                                               }
+                                                           ],
+                                                 "notes":  "",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-12-02T20:32:21.324477",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261202-0012",
+                                                                 "verifiedAt":  null,
+                                                                 "verifiedBy":  null,
+                                                                 "referenceNo":  "CASH-TENDER",
+                                                                 "paymentMethod":  "CASH",
+                                                                 "transactionId":  "TXN-20261202-0012",
+                                                                 "amountPaidCentavos":  1225000,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261202-0012",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Walk-in Customer",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261202-0012",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Dine-In",
+                                                 "subtotalCentavos":  1225000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  1225000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-12-02T20:14:54.324518",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-0011-1",
+                                                                   "batchId":  "BTH-2610-01",
+                                                                   "quantity":  12,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Sliced",
+                                                                   "transactionId":  "TXN-20261202-0011",
+                                                                   "lineTotalCentavos":  216000,
+                                                                   "unitPriceCentavos":  18000
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-0011-2",
+                                                                   "batchId":  "BTH-2610-01",
+                                                                   "quantity":  6,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Tub",
+                                                                   "transactionId":  "TXN-20261202-0011",
+                                                                   "lineTotalCentavos":  216000,
+                                                                   "unitPriceCentavos":  36000
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-0011-3",
+                                                                   "batchId":  "BTH-2610-01",
+                                                                   "quantity":  2,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Whole",
+                                                                   "transactionId":  "TXN-20261202-0011",
+                                                                   "lineTotalCentavos":  170000,
+                                                                   "unitPriceCentavos":  85000
+                                                               }
+                                                           ],
+                                                 "notes":  "",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-12-02T20:14:54.324518",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261202-0011",
+                                                                 "verifiedAt":  null,
+                                                                 "verifiedBy":  null,
+                                                                 "referenceNo":  "CASH-TENDER",
+                                                                 "paymentMethod":  "CASH",
+                                                                 "transactionId":  "TXN-20261202-0011",
+                                                                 "amountPaidCentavos":  602000,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261202-0011",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Walk-in Customer",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261202-0011",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Dine-In",
+                                                 "subtotalCentavos":  602000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  602000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-12-02T19:22:23.763475",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-0010-1",
+                                                                   "batchId":  "BTH-2610-01",
+                                                                   "quantity":  8,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Sliced",
+                                                                   "transactionId":  "TXN-20261202-0010",
+                                                                   "lineTotalCentavos":  144000,
+                                                                   "unitPriceCentavos":  18000
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-0010-2",
+                                                                   "batchId":  "BTH-2610-01",
+                                                                   "quantity":  6,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Tub",
+                                                                   "transactionId":  "TXN-20261202-0010",
+                                                                   "lineTotalCentavos":  216000,
+                                                                   "unitPriceCentavos":  36000
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-0010-3",
+                                                                   "batchId":  "BTH-2610-01",
+                                                                   "quantity":  2,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Whole",
+                                                                   "transactionId":  "TXN-20261202-0010",
+                                                                   "lineTotalCentavos":  170000,
+                                                                   "unitPriceCentavos":  85000
+                                                               }
+                                                           ],
+                                                 "notes":  "",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-12-02T19:22:23.763475",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261202-0010",
+                                                                 "verifiedAt":  null,
+                                                                 "verifiedBy":  null,
+                                                                 "referenceNo":  "CASH-TENDER",
+                                                                 "paymentMethod":  "CASH",
+                                                                 "transactionId":  "TXN-20261202-0010",
+                                                                 "amountPaidCentavos":  530000,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261202-0010",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Walk-in Customer",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261202-0010",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Dine-In",
+                                                 "subtotalCentavos":  530000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  530000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-11-20T21:46:16.978228",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-0009-1",
+                                                                   "batchId":  "BTH-2610-01",
+                                                                   "quantity":  4,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Sliced",
+                                                                   "transactionId":  "TXN-20261120-0009",
+                                                                   "lineTotalCentavos":  72000,
+                                                                   "unitPriceCentavos":  18000
+                                                               }
+                                                           ],
+                                                 "notes":  "",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-11-20T21:46:16.978228",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261120-0009",
+                                                                 "verifiedAt":  null,
+                                                                 "verifiedBy":  null,
+                                                                 "referenceNo":  "CASH-TENDER",
+                                                                 "paymentMethod":  "CASH",
+                                                                 "transactionId":  "TXN-20261120-0009",
+                                                                 "amountPaidCentavos":  72000,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261120-0009",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Walk-in Customer",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261120-0009",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Dine-In",
+                                                 "subtotalCentavos":  72000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  72000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-11-10T19:42:17.687075",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-0008-1",
+                                                                   "batchId":  "BTH-STD",
+                                                                   "quantity":  1,
+                                                                   "productId":  "p-matcha-latte",
+                                                                   "productCode":  "DR-004",
+                                                                   "productName":  "Matcha Latte",
+                                                                   "variantLabel":  "Medium (Hot)",
+                                                                   "transactionId":  "TXN-20261110-0008",
+                                                                   "lineTotalCentavos":  16500,
+                                                                   "unitPriceCentavos":  16500
+                                                               }
+                                                           ],
+                                                 "notes":  "",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-11-10T19:42:17.687075",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261110-0008",
+                                                                 "verifiedAt":  null,
+                                                                 "verifiedBy":  null,
+                                                                 "referenceNo":  "CASH-TENDER",
+                                                                 "paymentMethod":  "CASH",
+                                                                 "transactionId":  "TXN-20261110-0008",
+                                                                 "amountPaidCentavos":  16500,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261110-0008",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Walk-in Customer",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261110-0008",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Dine-In",
+                                                 "subtotalCentavos":  16500,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  16500,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-11-10T11:22:49.811455",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-0007-1",
+                                                                   "batchId":  "BTH-2610-05",
+                                                                   "quantity":  4,
+                                                                   "productId":  "p-croissant",
+                                                                   "productCode":  "BP-002",
+                                                                   "productName":  "Butter Croissant",
+                                                                   "variantLabel":  "Regular",
+                                                                   "transactionId":  "TXN-20261110-0007",
+                                                                   "lineTotalCentavos":  38000,
+                                                                   "unitPriceCentavos":  9500
+                                                               }
+                                                           ],
+                                                 "notes":  "",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-11-10T11:22:49.811455",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261110-0007",
+                                                                 "verifiedAt":  null,
+                                                                 "verifiedBy":  null,
+                                                                 "referenceNo":  "CASH-TENDER",
+                                                                 "paymentMethod":  "CASH",
+                                                                 "transactionId":  "TXN-20261110-0007",
+                                                                 "amountPaidCentavos":  38000,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261110-0007",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Walk-in Customer",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261110-0007",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Dine-In",
+                                                 "subtotalCentavos":  38000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  38000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-11-09T14:58:07.207221",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-0006-1",
+                                                                   "batchId":  "BTH-2610-01",
+                                                                   "quantity":  7,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Sliced",
+                                                                   "transactionId":  "TXN-20261109-0006",
+                                                                   "lineTotalCentavos":  126000,
+                                                                   "unitPriceCentavos":  18000
+                                                               }
+                                                           ],
+                                                 "notes":  "",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-11-09T14:58:07.207221",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261109-0006",
+                                                                 "verifiedAt":  null,
+                                                                 "verifiedBy":  null,
+                                                                 "referenceNo":  "CASH-TENDER",
+                                                                 "paymentMethod":  "CASH",
+                                                                 "transactionId":  "TXN-20261109-0006",
+                                                                 "amountPaidCentavos":  126000,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261109-0006",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Walk-in Customer",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261109-0006",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Dine-In",
+                                                 "subtotalCentavos":  126000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  126000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-10-24T15:20:00.000",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-1008",
+                                                                   "batchId":  "BTH-2610-09",
+                                                                   "quantity":  2,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Sliced",
+                                                                   "transactionId":  "TXN-20261024-005",
+                                                                   "lineTotalCentavos":  36000,
+                                                                   "unitPriceCentavos":  18000
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-1009",
+                                                                   "batchId":  "BTH-2610-06",
+                                                                   "quantity":  1,
+                                                                   "productId":  "p-ensaymada",
+                                                                   "productCode":  "BP-003",
+                                                                   "productName":  "Cheese Ensaymada",
+                                                                   "variantLabel":  "Box of 4",
+                                                                   "transactionId":  "TXN-20261024-005",
+                                                                   "lineTotalCentavos":  28000,
+                                                                   "unitPriceCentavos":  28000
+                                                               }
+                                                           ],
+                                                 "notes":  "Include extra napkins and pastry fork",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-10-24T15:20:00.000",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261024-005",
+                                                                 "verifiedAt":  "2026-12-12T17:34:27.126251",
+                                                                 "verifiedBy":  "System Admin",
+                                                                 "referenceNo":  "MY-8841029374",
+                                                                 "paymentMethod":  "MAYA",
+                                                                 "transactionId":  "TXN-20261024-005",
+                                                                 "amountPaidCentavos":  64000,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261024-0005",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Elena Villanueva",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261024-005",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Dine-In",
+                                                 "subtotalCentavos":  64000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  64000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-10-24T13:05:00.000",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-1006",
+                                                                   "batchId":  "BTH-2610-03",
+                                                                   "quantity":  1,
+                                                                   "productId":  "p-chocolate-cake",
+                                                                   "productCode":  "CK-003",
+                                                                   "productName":  "Chocolate Moist Cake",
+                                                                   "variantLabel":  "Whole",
+                                                                   "transactionId":  "TXN-20261024-004",
+                                                                   "lineTotalCentavos":  80000,
+                                                                   "unitPriceCentavos":  80000
+                                                               }
+                                                           ],
+                                                 "notes":  "Office meeting pastry box",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-10-24T13:05:00.000",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261024-004",
+                                                                 "verifiedAt":  "2026-10-24T14:00:00.000",
+                                                                 "verifiedBy":  "Manager",
+                                                                 "referenceNo":  "MB-7729103845",
+                                                                 "paymentMethod":  "MARIBANK",
+                                                                 "transactionId":  "TXN-20261024-004",
+                                                                 "amountPaidCentavos":  80000,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261024-0004",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Marco Reyes",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261024-004",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Take-Out",
+                                                 "subtotalCentavos":  80000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  80000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-10-23T16:30:00.000",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-1005",
+                                                                   "batchId":  "BTH-2610-04",
+                                                                   "quantity":  1,
+                                                                   "productId":  "p-cookies",
+                                                                   "productCode":  "BP-001",
+                                                                   "productName":  "Choco Chip Cookies",
+                                                                   "variantLabel":  "Box of 6",
+                                                                   "transactionId":  "TXN-20261023-003",
+                                                                   "lineTotalCentavos":  35000,
+                                                                   "unitPriceCentavos":  35000
+                                                               }
+                                                           ],
+                                                 "notes":  "Returned 1 Box of 6 cookies (switched to cake order)",
+                                                 "status":  "REFUNDED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-10-23T16:30:00.000",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261023-003",
+                                                                 "verifiedAt":  null,
+                                                                 "verifiedBy":  null,
+                                                                 "referenceNo":  "CASH-TENDER",
+                                                                 "paymentMethod":  "CASH",
+                                                                 "transactionId":  "TXN-20261023-003",
+                                                                 "amountPaidCentavos":  40000,
+                                                                 "changeAmountCentavos":  5000
+                                                             },
+                                                 "actionAt":  "2026-10-23T16:45:00.000",
+                                                 "receiptNo":  "OR-20261023-0003",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  "Manager",
+                                                 "customerName":  "Patricia Gomez",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261023-003",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Take-Out",
+                                                 "subtotalCentavos":  35000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  "Customer exchanged sealed cookie box within 15 mins",
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  35000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  35000
+                                             },
+                                             {
+                                                 "date":  "2026-10-21T10:42:00.000",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-1003",
+                                                                   "batchId":  "BTH-2610-02",
+                                                                   "quantity":  1,
+                                                                   "productId":  "p-strawberry-cake",
+                                                                   "productCode":  "CK-002",
+                                                                   "productName":  "Strawberry Cake",
+                                                                   "variantLabel":  "Whole",
+                                                                   "transactionId":  "TXN-20261021-002",
+                                                                   "lineTotalCentavos":  92000,
+                                                                   "unitPriceCentavos":  92000
+                                                               }
+                                                           ],
+                                                 "notes":  "Happy Birthday dedication on box",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-10-21T10:42:00.000",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261021-002",
+                                                                 "verifiedAt":  "2026-10-21T17:00:00.000",
+                                                                 "verifiedBy":  "Admin",
+                                                                 "referenceNo":  "GC-9048271632",
+                                                                 "paymentMethod":  "GCASH",
+                                                                 "transactionId":  "TXN-20261021-002",
+                                                                 "amountPaidCentavos":  73600,
+                                                                 "changeAmountCentavos":  0
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261021-0002",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Lola Rosa (Senior ID)",
+                                                 "discountType":  "PERCENT",
+                                                 "discountValue":  20,
+                                                 "transactionId":  "TXN-20261021-002",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Pickup",
+                                                 "subtotalCentavos":  92000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  73600,
+                                                 "discountAmountCentavos":  18400,
+                                                 "refundedAmountCentavos":  0
+                                             },
+                                             {
+                                                 "date":  "2026-10-21T09:15:00.000",
+                                                 "items":  [
+                                                               {
+                                                                   "itemId":  "TI-1001",
+                                                                   "batchId":  "BTH-2610-01",
+                                                                   "quantity":  1,
+                                                                   "productId":  "p-carrot-cake",
+                                                                   "productCode":  "CK-001",
+                                                                   "productName":  "Carrot Cake",
+                                                                   "variantLabel":  "Tub",
+                                                                   "transactionId":  "TXN-20261021-001",
+                                                                   "lineTotalCentavos":  36000,
+                                                                   "unitPriceCentavos":  36000
+                                                               },
+                                                               {
+                                                                   "itemId":  "TI-1002",
+                                                                   "batchId":  "BTH-2610-12",
+                                                                   "quantity":  1,
+                                                                   "productId":  "p-matcha-latte",
+                                                                   "productCode":  "DR-004",
+                                                                   "productName":  "Matcha Latte",
+                                                                   "variantLabel":  "Cold",
+                                                                   "transactionId":  "TXN-20261021-001",
+                                                                   "lineTotalCentavos":  18000,
+                                                                   "unitPriceCentavos":  18000
+                                                               }
+                                                           ],
+                                                 "notes":  "",
+                                                 "status":  "COMPLETED",
+                                                 "userId":  "u-cashier-1",
+                                                 "payment":  {
+                                                                 "paidAt":  "2026-10-21T09:15:00.000",
+                                                                 "verified":  true,
+                                                                 "paymentId":  "PAY-20261021-001",
+                                                                 "verifiedAt":  null,
+                                                                 "verifiedBy":  null,
+                                                                 "referenceNo":  "CASH-TENDER",
+                                                                 "paymentMethod":  "CASH",
+                                                                 "transactionId":  "TXN-20261021-001",
+                                                                 "amountPaidCentavos":  60000,
+                                                                 "changeAmountCentavos":  6000
+                                                             },
+                                                 "actionAt":  null,
+                                                 "receiptNo":  "OR-20261021-0001",
+                                                 "cashierName":  "Claire",
+                                                 "authorizedBy":  null,
+                                                 "customerName":  "Maria Santos",
+                                                 "discountType":  "NONE",
+                                                 "discountValue":  0,
+                                                 "transactionId":  "TXN-20261021-001",
+                                                 "idempotencyKey":  null,
+                                                 "fulfillmentType":  "Take-Out",
+                                                 "subtotalCentavos":  54000,
+                                                 "restockedOnReturn":  true,
+                                                 "voidOrRefundReason":  null,
+                                                 "linkedCustomOrderId":  null,
+                                                 "totalAmountCentavos":  54000,
+                                                 "discountAmountCentavos":  0,
+                                                 "refundedAmountCentavos":  0
+                                             }
+                                         ],
+                        "staffAccounts":  [
+                                              {
+                                                  "salt":  "s-linda-1a9d",
+                                                  "user":  {
+                                                               "id":  "u-admin-2",
+                                                               "role":  "admin",
+                                                               "email":  "linda@auntielindas.ph",
+                                                               "notes":  "Bakeshop founder \u0026 primary system administrator.",
+                                                               "active":  true,
+                                                               "username":  "linda",
+                                                               "contactNo":  "0917-888-0101",
+                                                               "createdAt":  "2026-01-10T08:00:00.000",
+                                                               "pinEnabled":  true,
+                                                               "displayName":  "Auntie Linda",
+                                                               "lastLoginAt":  "2026-10-24T07:30:00.000",
+                                                               "employeeCode":  "ADM-001",
+                                                               "lastLoginMode":  "credentials",
+                                                               "shiftSchedule":  "Full Day / Owner-Executive",
+                                                               "customPermissions":  null
+                                                           },
+                                                  "pinHash":  "ee332c782315133dc67533a791aabd9fcf9242a2dd00586ab5a3ff741f16b518",
+                                                  "updatedAt":  "2026-12-12T17:36:41.438771",
+                                                  "passwordHash":  "609b063f46eabed910aa5b4ab2f18a443d64ab018bc14db13133a2beea12b607"
+                                              },
+                                              {
+                                                  "salt":  "s-admin-3e5f",
+                                                  "user":  {
+                                                               "id":  "u-admin-1",
+                                                               "role":  "admin",
+                                                               "email":  "admin@auntielindas.ph",
+                                                               "notes":  "IT \u0026 POS system configuration administrator.",
+                                                               "active":  true,
+                                                               "username":  "admin",
+                                                               "contactNo":  "0917-888-0102",
+                                                               "createdAt":  "2026-01-15T09:00:00.000",
+                                                               "pinEnabled":  true,
+                                                               "displayName":  "System Admin",
+                                                               "lastLoginAt":  "2026-12-12T17:29:41.267725",
+                                                               "employeeCode":  "ADM-002",
+                                                               "lastLoginMode":  "quickPin",
+                                                               "shiftSchedule":  "Full Day / Flexible",
+                                                               "customPermissions":  null
+                                                           },
+                                                  "pinHash":  "2d8fdaa6fdc4a40857a107127b6ed9970c7a87ae62f48b02940b6bb0ce9bde4f",
+                                                  "updatedAt":  "2026-12-12T17:29:41.267725",
+                                                  "passwordHash":  "1a62fe78bdb76de2d96c9cff1f5e68370e82a45d011afccde97ce9f227c29b18"
+                                              },
+                                              {
+                                                  "salt":  "s-manager-7d8e",
+                                                  "user":  {
+                                                               "id":  "u-manager-1",
+                                                               "role":  "manager",
+                                                               "email":  "marco.mgr@auntielindas.ph",
+                                                               "notes":  "Store manager overseeing FIFO bakes, voids, refunds, and daily settlement.",
+                                                               "active":  true,
+                                                               "username":  "manager",
+                                                               "contactNo":  "0917-555-0201",
+                                                               "createdAt":  "2026-02-01T08:30:00.000",
+                                                               "pinEnabled":  true,
+                                                               "displayName":  "Marco",
+                                                               "lastLoginAt":  "2026-10-24T09:45:00.000",
+                                                               "employeeCode":  "MGR-001",
+                                                               "lastLoginMode":  "credentials",
+                                                               "shiftSchedule":  "Morning Shift (6:00 AM – 2:00 PM)",
+                                                               "customPermissions":  null
+                                                           },
+                                                  "pinHash":  "a55a8715926e65383dd3b9847a14bc2311648846b35cae3b80650ade3c0617df",
+                                                  "updatedAt":  "2026-02-01T08:30:00.000",
+                                                  "passwordHash":  "c6f22b8089c014a7ed04658988a26ce4e1c9d15da3c4715fb055330d82e46e4d"
+                                              },
+                                              {
+                                                  "salt":  "s-claire-9f2a",
+                                                  "user":  {
+                                                               "id":  "u-cashier-1",
+                                                               "role":  "cashier",
+                                                               "email":  "claire@auntielindas.ph",
+                                                               "notes":  "Lead front-counter cashier \u0026 custom cake order specialist.",
+                                                               "active":  true,
+                                                               "username":  "claire",
+                                                               "contactNo":  "0917-333-0301",
+                                                               "createdAt":  "2026-03-12T07:45:00.000",
+                                                               "pinEnabled":  true,
+                                                               "displayName":  "Claire",
+                                                               "lastLoginAt":  "2026-12-12T17:09:52.104529",
+                                                               "employeeCode":  "CSH-001",
+                                                               "lastLoginMode":  "quickPin",
+                                                               "shiftSchedule":  "Morning Shift (6:00 AM – 2:00 PM)",
+                                                               "customPermissions":  null
+                                                           },
+                                                  "pinHash":  "eafce6f9b8ddf2e7ee00e97909b0073a5d2caeef0cc1f1f6ba36f9af85f41a4c",
+                                                  "updatedAt":  "2026-12-12T17:09:52.104529",
+                                                  "passwordHash":  "2d82769c616b5b2f7a8b373f077975cb5f9bd100a7880cf76ee4263ff19492f8"
+                                              },
+                                              {
+                                                  "salt":  "s-cashier-4b1c",
+                                                  "user":  {
+                                                               "id":  "u-cashier-2",
+                                                               "role":  "cashier",
+                                                               "email":  "cashier1@auntielindas.ph",
+                                                               "notes":  "Afternoon \u0026 closing shift POS counter cashier.",
+                                                               "active":  true,
+                                                               "username":  "cashier",
+                                                               "contactNo":  "0917-333-0302",
+                                                               "createdAt":  "2026-04-05T13:30:00.000",
+                                                               "pinEnabled":  true,
+                                                               "displayName":  "Cashier 1",
+                                                               "lastLoginAt":  "2026-10-23T21:50:00.000",
+                                                               "employeeCode":  "CSH-002",
+                                                               "lastLoginMode":  "quickPin",
+                                                               "shiftSchedule":  "Afternoon Shift (2:00 PM – 10:00 PM)",
+                                                               "customPermissions":  null
+                                                           },
+                                                  "pinHash":  "3ed87666cef4a8a91fa07b884af61177fcf7b86d4d766af0bf9e10845aa4c183",
+                                                  "updatedAt":  "2026-04-05T13:30:00.000",
+                                                  "passwordHash":  "216c266e3d4948105ff9f269c64bc981835cf376ed2e0970031eb57193c65c15"
+                                              },
+                                              {
+                                                  "salt":  "s-jessie.anne-661a66",
+                                                  "user":  {
+                                                               "id":  "u-admin-1796217178096496",
+                                                               "role":  "admin",
+                                                               "email":  "jessie@gmail.com",
+                                                               "notes":  "Admin",
+                                                               "active":  true,
+                                                               "username":  "jessie.anne",
+                                                               "contactNo":  "09456761",
+                                                               "createdAt":  "2026-12-02T21:12:58.096496",
+                                                               "pinEnabled":  true,
+                                                               "displayName":  "Jessie",
+                                                               "lastLoginAt":  "2026-12-02T21:13:11.999008",
+                                                               "employeeCode":  "ADM-003",
+                                                               "lastLoginMode":  "quickPin",
+                                                               "shiftSchedule":  "Morning Shift (6:00 AM – 2:00 PM)",
+                                                               "customPermissions":  null
+                                                           },
+                                                  "pinHash":  "c35341c09e41d0751b3207d3ea4150d63fdd426923af912187e515ea3b67ffb5",
+                                                  "updatedAt":  "2026-12-02T21:13:11.999008",
+                                                  "passwordHash":  "92d27aefde060024f78a0cfe40c2ee1a215e7b187e0532f218b68d734d73d2d1"
+                                              }
+                                          ],
+                        "stockMovements":  [
+                                               {
+                                                   "type":  "Spoilage / Expired",
+                                                   "notes":  "End-of-morning pastry tray quality check; 2 pieces overly dry.",
+                                                   "batchId":  "BTH-2610-05",
+                                                   "newStock":  4,
+                                                   "qtyDelta":  -2,
+                                                   "productId":  "p-croissant",
+                                                   "timestamp":  "2026-10-21T09:45:00.000",
+                                                   "movementId":  "MOV-2610-004",
+                                                   "performedBy":  "Admin",
+                                                   "productCode":  "BP-002",
+                                                   "productName":  "Butter Croissant",
+                                                   "variantLabel":  "Regular",
+                                                   "previousStock":  6,
+                                                   "unitValueCentavos":  9500
+                                               },
+                                               {
+                                                   "type":  "Fresh Batch (Bake-In)",
+                                                   "notes":  "Morning oven batch #2 freshly frosted.",
+                                                   "batchId":  "BTH-2610-09",
+                                                   "newStock":  20,
+                                                   "qtyDelta":  12,
+                                                   "productId":  "p-carrot-cake",
+                                                   "timestamp":  "2026-10-21T07:00:00.000",
+                                                   "movementId":  "MOV-2610-003",
+                                                   "performedBy":  "Admin",
+                                                   "productCode":  "CK-001",
+                                                   "productName":  "Carrot Cake",
+                                                   "variantLabel":  "Sliced",
+                                                   "previousStock":  8,
+                                                   "unitValueCentavos":  18000
+                                               },
+                                               {
+                                                   "type":  "Damaged / Crushed",
+                                                   "notes":  "Top glaze smudged during chiller transfer; pulled from display.",
+                                                   "batchId":  "BTH-2610-02",
+                                                   "newStock":  0,
+                                                   "qtyDelta":  -1,
+                                                   "productId":  "p-strawberry-cake",
+                                                   "timestamp":  "2026-10-20T17:15:00.000",
+                                                   "movementId":  "MOV-2610-002",
+                                                   "performedBy":  "Manager",
+                                                   "productCode":  "CK-002",
+                                                   "productName":  "Strawberry Cake",
+                                                   "variantLabel":  "Whole",
+                                                   "previousStock":  1,
+                                                   "unitValueCentavos":  92000
+                                               },
+                                               {
+                                                   "type":  "Fresh Batch (Bake-In)",
+                                                   "notes":  "Standard morning brioche bake.",
+                                                   "batchId":  "BTH-2610-06",
+                                                   "newStock":  30,
+                                                   "qtyDelta":  24,
+                                                   "productId":  "p-ensaymada",
+                                                   "timestamp":  "2026-10-20T06:45:00.000",
+                                                   "movementId":  "MOV-2610-001",
+                                                   "performedBy":  "Admin",
+                                                   "productCode":  "BP-003",
+                                                   "productName":  "Cheese Ensaymada",
+                                                   "variantLabel":  "Solo",
+                                                   "previousStock":  6,
+                                                   "unitValueCentavos":  7500
+                                               }
+                                           ],
+                        "transactionAudits":  [
+                                                  {
+                                                      "type":  "Payment Ref Verified",
+                                                      "reason":  "Updated Ref: MY-8841029374 • Customer: Elena Villanueva",
+                                                      "auditId":  "AUD-1015",
+                                                      "receiptNo":  "OR-20261024-0005",
+                                                      "timestamp":  "2026-12-12T17:34:27.126313",
+                                                      "performedBy":  "System Admin",
+                                                      "authorizedBy":  "System Admin",
+                                                      "paymentMethod":  "MAYA",
+                                                      "transactionId":  "TXN-20261024-005",
+                                                      "amountImpactCentavos":  64000
+                                                  },
+                                                  {
+                                                      "type":  "Customer / Notes Updated",
+                                                      "reason":  "Updated Ref: MY-8841029374 • Customer: Elena Villanueva",
+                                                      "auditId":  "AUD-1014",
+                                                      "receiptNo":  "OR-20261024-0005",
+                                                      "timestamp":  "2026-12-12T17:27:29.387457",
+                                                      "performedBy":  "System Admin",
+                                                      "authorizedBy":  "System Admin",
+                                                      "paymentMethod":  "MAYA",
+                                                      "transactionId":  "TXN-20261024-005",
+                                                      "amountImpactCentavos":  64000
+                                                  },
+                                                  {
+                                                      "type":  "Payment Ref Verified",
+                                                      "reason":  "Verified Maya reference MY-8841029374",
+                                                      "auditId":  "AUD-1013",
+                                                      "receiptNo":  "OR-20261024-0005",
+                                                      "timestamp":  "2026-12-12T17:27:24.593163",
+                                                      "performedBy":  "System Admin",
+                                                      "authorizedBy":  "System Admin",
+                                                      "paymentMethod":  "MAYA",
+                                                      "transactionId":  "TXN-20261024-005",
+                                                      "amountImpactCentavos":  64000
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Dine-In order (69 items) • Ref: CASH-TENDER",
+                                                      "auditId":  "AUD-1012",
+                                                      "receiptNo":  "OR-20261202-0012",
+                                                      "timestamp":  "2026-12-02T20:32:21.324477",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "CASH",
+                                                      "transactionId":  "TXN-20261202-0012",
+                                                      "amountImpactCentavos":  1225000
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Dine-In order (20 items) • Ref: CASH-TENDER",
+                                                      "auditId":  "AUD-1011",
+                                                      "receiptNo":  "OR-20261202-0011",
+                                                      "timestamp":  "2026-12-02T20:14:54.324518",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "CASH",
+                                                      "transactionId":  "TXN-20261202-0011",
+                                                      "amountImpactCentavos":  602000
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Dine-In order (16 items) • Ref: CASH-TENDER",
+                                                      "auditId":  "AUD-1010",
+                                                      "receiptNo":  "OR-20261202-0010",
+                                                      "timestamp":  "2026-12-02T19:22:23.763475",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "CASH",
+                                                      "transactionId":  "TXN-20261202-0010",
+                                                      "amountImpactCentavos":  530000
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Dine-In order (4 items) • Ref: CASH-TENDER",
+                                                      "auditId":  "AUD-1009",
+                                                      "receiptNo":  "OR-20261120-0009",
+                                                      "timestamp":  "2026-11-20T21:46:16.978228",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "CASH",
+                                                      "transactionId":  "TXN-20261120-0009",
+                                                      "amountImpactCentavos":  72000
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Dine-In order (1 items) • Ref: CASH-TENDER",
+                                                      "auditId":  "AUD-1008",
+                                                      "receiptNo":  "OR-20261110-0008",
+                                                      "timestamp":  "2026-11-10T19:42:17.687075",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "CASH",
+                                                      "transactionId":  "TXN-20261110-0008",
+                                                      "amountImpactCentavos":  16500
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Dine-In order (4 items) • Ref: CASH-TENDER",
+                                                      "auditId":  "AUD-1007",
+                                                      "receiptNo":  "OR-20261110-0007",
+                                                      "timestamp":  "2026-11-10T11:22:49.811455",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "CASH",
+                                                      "transactionId":  "TXN-20261110-0007",
+                                                      "amountImpactCentavos":  38000
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Dine-In order (7 items) • Ref: CASH-TENDER",
+                                                      "auditId":  "AUD-1006",
+                                                      "receiptNo":  "OR-20261109-0006",
+                                                      "timestamp":  "2026-11-09T14:58:07.207221",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "CASH",
+                                                      "transactionId":  "TXN-20261109-0006",
+                                                      "amountImpactCentavos":  126000
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Dine-In order settled via Maya (Ref: MY-8841029374)",
+                                                      "auditId":  "AUD-1005",
+                                                      "receiptNo":  "OR-20261024-0005",
+                                                      "timestamp":  "2026-10-24T15:20:00.000",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "MAYA",
+                                                      "transactionId":  "TXN-20261024-005",
+                                                      "amountImpactCentavos":  64000
+                                                  },
+                                                  {
+                                                      "type":  "Payment Ref Verified",
+                                                      "reason":  "Verified MariBank settlement ref MB-7729103845",
+                                                      "auditId":  "AUD-1004",
+                                                      "receiptNo":  "OR-20261024-0004",
+                                                      "timestamp":  "2026-10-24T14:00:00.000",
+                                                      "performedBy":  "Manager",
+                                                      "authorizedBy":  "Manager",
+                                                      "paymentMethod":  "MARIBANK",
+                                                      "transactionId":  "TXN-20261024-004",
+                                                      "amountImpactCentavos":  80000
+                                                  },
+                                                  {
+                                                      "type":  "Full Refund Issued",
+                                                      "reason":  "Customer exchanged sealed cookie box within 15 mins (Restocked to BTH-2610-04)",
+                                                      "auditId":  "AUD-1003",
+                                                      "receiptNo":  "OR-20261023-0003",
+                                                      "timestamp":  "2026-10-23T16:45:00.000",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  "Manager",
+                                                      "paymentMethod":  "CASH",
+                                                      "transactionId":  "TXN-20261023-003",
+                                                      "amountImpactCentavos":  35000
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Senior / PWD 20% discount applied • GCash Ref GC-9048271632",
+                                                      "auditId":  "AUD-1002",
+                                                      "receiptNo":  "OR-20261021-0002",
+                                                      "timestamp":  "2026-10-21T10:42:00.000",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "GCASH",
+                                                      "transactionId":  "TXN-20261021-002",
+                                                      "amountImpactCentavos":  73600
+                                                  },
+                                                  {
+                                                      "type":  "Sale Recorded",
+                                                      "reason":  "Take-Out order settled in Cash (Tendered ₱600.00, Change ₱60.00)",
+                                                      "auditId":  "AUD-1001",
+                                                      "receiptNo":  "OR-20261021-0001",
+                                                      "timestamp":  "2026-10-21T09:15:00.000",
+                                                      "performedBy":  "Claire",
+                                                      "authorizedBy":  null,
+                                                      "paymentMethod":  "CASH",
+                                                      "transactionId":  "TXN-20261021-001",
+                                                      "amountImpactCentavos":  54000
+                                                  }
+                                              ]
+                    },
+        "updated_by":  "POS-TERM-01",
+        "updated_at":  "2026-12-12T09:38:08.950879+00:00"
+    }
+]

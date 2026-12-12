@@ -2,5 +2,8 @@
   "dart.flutterHotReloadOnSave": "all",
   "files.autoSave": "afterDelay",
   "files.autoSaveDelay": 600,
-  "editor.formatOnSave": true
+  "editor.formatOnSave": true,
+  "pgsql.pgBinaryDirs": [
+    "C:\\Program Files\\PostgreSQL\\17\\bin"
+  ]
 }
