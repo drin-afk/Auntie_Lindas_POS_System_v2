@@ -338,13 +338,20 @@ final _seedProducts = <Product>[
   ),
 ];
 
+/// Manages the bakeshop product catalog, variant stock, and FIFO baking batches.
+///
+/// Every stock change creates a new immutable list of [Product] objects so
+/// Riverpod listeners (Cashier Menu, Stocks page, and Cloud Sync) update instantly.
 class ProductsController extends StateNotifier<List<Product>> {
+  /// Initializes the catalog with the starter bakery menu items.
   ProductsController() : super(_seedProducts);
 
+  /// Adds a new [product] to the catalog.
   void add(Product product) {
     state = [...state, product];
   }
 
+  /// Replaces the catalog item matching [updated]'s ID.
   void update(Product updated) {
     state = [
       for (final p in state)
@@ -352,6 +359,7 @@ class ProductsController extends StateNotifier<List<Product>> {
     ];
   }
 
+  /// Removes the product matching [id] from the catalog.
   void remove(String id) {
     state = state.where((p) => p.id != id).toList();
   }

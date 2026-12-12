@@ -3,7 +3,12 @@ import '../../custom_orders/domain/custom_order.dart';
 import '../../menu/domain/product.dart';
 import '../domain/cart.dart';
 
+/// Manages the active cashier shopping basket, stock limits, discounts, and payment inputs.
+///
+/// Uses Riverpod's [StateNotifier] so any UI widget watching [cartProvider]
+/// automatically redraws whenever items, quantities, or discounts change.
 class CartController extends StateNotifier<CartState> {
+  /// Creates an empty shopping cart with default payment settings.
   CartController() : super(const CartState());
 
   // Products with per-option stock (e.g. Sliced / Whole) are validated per
@@ -20,8 +25,10 @@ class CartController extends StateNotifier<CartState> {
           e.key != excludeKey)
       .fold(0, (s, e) => s + e.qty);
 
-  /// Units of [v] that can still be added to the cart, taking into account
-  /// what's already in the cart (optionally excluding the line [excludeKey]).
+  /// Calculates how many more units of [v] for product [p] can be added to the cart.
+  ///
+  /// Subtracts units already in the basket, optionally skipping the line with
+  /// [excludeKey] when editing an existing cart row.
   int availableFor(Product p, ProductVariant v, {String? excludeKey}) {
     final remaining = p.tracksVariantStock
         ? p.stockFor(v) - _qtyOfOption(p, v, excludeKey: excludeKey)
@@ -29,12 +36,15 @@ class CartController extends StateNotifier<CartState> {
     return remaining < 0 ? 0 : remaining;
   }
 
-  /// Returns current quantity of [productId] in the cart across all variants.
+  /// Returns the total quantity of [productId] currently in the cart across all variants.
   int qtyInCartForProduct(String productId) => state.items
       .where((e) => e.product.id == productId)
       .fold(0, (s, e) => s + e.qty);
 
-  /// Returns false if adding would exceed available stock.
+  /// Adds [qty] units of [p] (and optional [variant] or [batchId]) to the cart.
+  ///
+  /// Returns `false` if the product has no options or adding [qty] would exceed
+  /// available stock.
   bool add(
     Product p, {
     ProductVariant? variant,
@@ -69,22 +79,28 @@ class CartController extends StateNotifier<CartState> {
     return true;
   }
 
+  /// Decreases the quantity of the cart line matching [key] by `1`, removing it at `0`.
   void decrement(String key) {
     final items = <CartItem>[];
     for (final e in state.items) {
       if (e.key != key) {
         items.add(e);
       } else if (e.qty > 1) {
+        // Keep the item with quantity reduced by 1; items with qty == 1 are dropped.
         items.add(e.withQty(e.qty - 1));
       }
     }
     state = state.copyWith(items: items);
   }
 
+  /// Removes the entire cart line matching [key].
   void remove(String key) => state =
       state.copyWith(items: state.items.where((e) => e.key != key).toList());
 
-  /// Change variant/quantity/batch of a line. Returns false if invalid or over stock.
+  /// Updates the variant [v], quantity [qty], or [batchId] of the cart line matching [key].
+  ///
+  /// Merges lines automatically if the new variant already exists in the basket.
+  /// Returns `false` if [qty] is invalid or exceeds available stock.
   bool update(
     String key,
     ProductVariant v,
@@ -106,11 +122,13 @@ class CartController extends StateNotifier<CartState> {
     final items = state.items.where((e) => e.key != key).toList();
     final j = items.indexWhere((e) => e.key == newKey);
     if (j >= 0) {
+      // Merge into the existing line for the same product + variant.
       items[j] = items[j].withQty(
         items[j].qty + qty,
         batchId: targetBatch,
-      ); // merge same variant
+      );
     } else {
+      // Re-insert the updated line at its original position in the basket.
       items.insert(
         idx.clamp(0, items.length),
         CartItem(old.product, v, qty, batchId: targetBatch),
@@ -120,21 +138,40 @@ class CartController extends StateNotifier<CartState> {
     return true;
   }
 
+  /// Empties the basket after checkout while remembering the last selected payment method.
   void clear() => state = CartState(payment: state.payment);
+
+  /// Updates the walk-in customer name printed on the receipt.
   void setCustomer(String v) => state = state.copyWith(customer: v);
+
+  /// Updates optional kitchen or counter notes attached to the order.
   void setNotes(String v) => state = state.copyWith(notes: v);
+
+  /// Applies a [DiscountOption] (such as Senior/PWD 20%) to the basket.
   void setDiscount(DiscountOption d) => state = state.copyWith(discount: d);
+
+  /// Selects the active [PaymentMethod] (`CASH`, `GCASH`, `MAYA`, or `MARIBANK`).
   void setPayment(PaymentMethod m) => state = state.copyWith(payment: m);
+
+  /// Sets whether the order is Dine-In, Take-Out, or Pickup.
   void setFulfillmentType(OrderFulfillmentType t) =>
       state = state.copyWith(fulfillmentType: t);
+
+  /// Sets the cash tendered in integer centavos, clamping negative inputs to `0`.
   void setTenderedCentavos(int c) =>
       state = state.copyWith(tenderedCentavos: c < 0 ? 0 : c);
+
+  /// Stores the e-wallet reference number entered by the cashier.
   void setReferenceNo(String refNo) =>
       state = state.copyWith(referenceNo: refNo);
+
+  /// Links this checkout to a custom cake order ID, or clears the link when `null`.
   void setLinkedCustomOrderId(String? orderId) => state = state.copyWith(
         linkedCustomOrderId: orderId,
         clearLinkedCustomOrder: orderId == null,
       );
+
+  /// Replaces the entire basket state when recalling a previously held order.
   void restoreState(CartState restored) => state = restored;
 }
 

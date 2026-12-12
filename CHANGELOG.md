@@ -77,6 +77,16 @@ This document tracks all features, architectural standards, and chronological ch
 
 ## 3. Chronological Change Log
 
+### [v2.2.1] - 2026-12-04
+#### Added
+- **Student-Friendly Code Documentation (`CODE_DOCUMENTATION.md`):** Added a plain-language guide covering the 4-layer architecture, folder structure, integer-centavo math, Riverpod state management, FIFO batch inventory, offline-first sync, module-by-module function reference, and defense Q&A cheat sheet.
+- **Non-Technical User Manual (`USER_MANUAL.md`):** Added a step-by-step bakeshop operations manual for Cashiers, Managers, and Admins.
+- **In-Code Documentation Comments:** Added Effective Dart `///` doc comments and beginner-friendly inline comments to `cart_controller.dart`, `custom_orders_providers.dart`, `menu_providers.dart`, and `reports_providers.dart`.
+
+#### Changed / Improved
+- **Supabase Cloud Connection (`backend_config.dart`, `.vscode/launch.json`):** Configured default publishable Supabase URL/key and added `--dart-define-from-file=database_connection.json` to all VS Code launch configurations.
+- **Android Build Compatibility (`android/settings.gradle.kts`):** Upgraded Android Gradle Plugin `9.1.0` → `9.1.1` for release APK builds.
+
 ### [v2.2.0] - 2026-11-05
 #### Added & Fixed
 - **Phone-Responsive Confirm Log-Out & POS Modals (`side_rail.dart`, `product_form_dialog.dart`, `restock_dialog.dart`, `stocks_management_page.dart`, `transactions_management_page.dart`, `pos_success_dialog.dart`, `main.dart`):**

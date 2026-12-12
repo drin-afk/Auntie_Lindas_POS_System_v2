@@ -2,7 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../cart/domain/cart.dart';
 import '../domain/custom_order.dart';
 
+/// Aggregated financial totals displayed in the Custom Orders summary header.
+///
+/// All currency fields are stored in integer centavos (for example, `₱1,000.00`
+/// is `100000`) to avoid floating-point rounding errors.
 class CustomOrderSalesSummary {
+  /// Creates a summary snapshot of custom cake orders and payments.
   const CustomOrderSalesSummary({
     required this.totalOrdersCount,
     required this.totalContractValueCentavos,
@@ -13,12 +18,25 @@ class CustomOrderSalesSummary {
     required this.receiptsIssuedCount,
   });
 
+  /// Total number of custom orders recorded.
   final int totalOrdersCount;
+
+  /// Combined full contract price of all custom orders in centavos.
   final int totalContractValueCentavos;
+
+  /// Total deposits and settled balances already collected in centavos.
   final int collectedSalesCentavos;
+
+  /// Remaining unpaid balance across all custom orders in centavos.
   final int pendingBalanceCentavos;
+
+  /// Number of custom orders that are 100% paid.
   final int fullyPaidCount;
+
+  /// Number of custom orders already handed over to customers.
   final int pickedUpCount;
+
+  /// Number of custom orders that have an official sales receipt issued.
   final int receiptsIssuedCount;
 }
 
@@ -75,13 +93,20 @@ final _initialCustomOrders = <CustomOrder>[
   ),
 ];
 
+/// Manages the list of custom cake and pastry pre-orders.
+///
+/// Supports creating new pre-orders, updating order details, advancing kitchen
+/// status (`inProgress` -> `ready` -> `pickedUp`), and recording final payments.
 class CustomOrdersController extends StateNotifier<List<CustomOrder>> {
+  /// Initializes the controller with starter sample custom orders.
   CustomOrdersController() : super(_initialCustomOrders);
 
+  /// Inserts a new custom [order] at the top of the list so it appears first.
   void add(CustomOrder order) {
     state = [order, ...state];
   }
 
+  /// Replaces the existing custom order matching [updated]'s ID.
   void update(CustomOrder updated) {
     state = [
       for (final o in state)
@@ -89,6 +114,10 @@ class CustomOrdersController extends StateNotifier<List<CustomOrder>> {
     ];
   }
 
+  /// Updates the fulfillment [status] and optional payment/receipt fields for order [id].
+  ///
+  /// When [status] becomes [CustomOrderStatus.pickedUp] and [depositCentavos] is
+  /// omitted, the collected amount automatically settles to the full order total.
   void setStatus(
     String id,
     CustomOrderStatus status, {
@@ -105,6 +134,7 @@ class CustomOrdersController extends StateNotifier<List<CustomOrder>> {
             status: status,
             transactionId: transactionId ?? o.transactionId,
             receiptNo: receiptNo ?? o.receiptNo,
+            // Auto-settle remaining balance when marked as picked up.
             depositCentavos: depositCentavos ??
                 (status == CustomOrderStatus.pickedUp
                     ? o.totalCentavos
@@ -117,6 +147,7 @@ class CustomOrdersController extends StateNotifier<List<CustomOrder>> {
     ];
   }
 
+  /// Deletes the custom order matching [id].
   void remove(String id) {
     state = state.where((o) => o.id != id).toList();
   }

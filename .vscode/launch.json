@@ -6,7 +6,10 @@
       "request": "launch",
       "type": "dart",
       "program": "lib/main.dart",
-      "flutterMode": "debug"
+      "flutterMode": "debug",
+      "args": [
+        "--dart-define-from-file=database_connection.json"
+      ]
     },
     {
       "name": "Auntie Linda's POS (Android Tablet Emulator)",
@@ -14,7 +17,10 @@
       "type": "dart",
       "program": "lib/main.dart",
       "deviceId": "emulator-5554",
-      "flutterMode": "debug"
+      "flutterMode": "debug",
+      "args": [
+        "--dart-define-from-file=database_connection.json"
+      ]
     },
     {
       "name": "Auntie Linda's POS (Chrome Web)",
@@ -22,7 +28,10 @@
       "type": "dart",
       "program": "lib/main.dart",
       "deviceId": "chrome",
-      "flutterMode": "debug"
+      "flutterMode": "debug",
+      "args": [
+        "--dart-define-from-file=database_connection.json"
+      ]
     }
   ]
 }

@@ -5,7 +5,7 @@
 
 ## 1. Executive Summary (What the App Is)
 
-**Auntie Linda’s POS & Inventory System** is a production-ready, offline-first Point of Sale (POS), Inventory, Custom Cake Order, and Staff Management application purpose-built for bakeshop operations on **Android phones, iPhones/iPads, tablets, and desktop terminals**.
+**Auntie Linda’s POS & Inventory System** is a production-ready, offline-first Point of Sale (POS), Inventory, Custom Cake Order, and Staff Management application purpose-built for bakeshop operations on **Android phones, tablets, and desktop**.
 
 It replaces manual logbooks, calculators, and spreadsheets with a single unified platform where **Cashiers**, **Store Managers**, and **Administrators** can process daily counter sales, track custom cake orders from deposit to pickup, monitor batch shelf-life using **FIFO (First-In, First-Out)** inventory deduction, and review real-time financial analytics.
 
@@ -27,7 +27,7 @@ It replaces manual logbooks, calculators, and spreadsheets with a single unified
 
 | Layer / Category | Technology Used | Why It Was Chosen for Auntie Linda’s POS |
 | :--- | :--- | :--- |
-| **Cross-Platform Framework** | **Flutter (Material 3)** | Single codebase that runs natively on **Android**, **iOS (iPhone/iPad)**, **Web (PWA)**, **Windows**, and **macOS** at 60–120 FPS. |
+| **Cross-Platform Framework** | **Flutter (Material 3)** | Single codebase that runs natively on **Android**, **Web (PWA)**, **Windows**, and **macOS** at 60–120 FPS. |
 | **Programming Language** | **Dart 3 (`>=3.3.0 <4.0.0`)** | Strongly typed, null-safe language with pattern matching and ahead-of-time (AOT) compilation for fast startup on POS terminals. |
 | **State Management** | **Flutter Riverpod (`flutter_riverpod ^2.5.1`)** | Reactive, compile-safe state management (`StateNotifierProvider`, `AsyncNotifierProvider`) connecting the Cashier Cart, FIFO Inventory, Custom Orders, Staff RBAC, and Sales Reports in real time. |
 | **Navigation & Routing Guard** | **GoRouter (`go_router ^14.2.0`)** | Declarative URL/route navigation with automatic Role-Based Access Control (RBAC) redirect guards so Cashiers cannot access Admin routes. |

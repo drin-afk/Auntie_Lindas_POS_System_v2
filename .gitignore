@@ -78,3 +78,9 @@ PROJECT_OUTLINE.md
 PRODUCTION_ANALYSIS_REPORT.md
 USER_MANUAL.md
 
+CLIENT_APP_OVERVIEW_AND_FLOWCHART.md
+CODE_DOCUMENTATION.docx
+.gitignore
+DOCUMENTATION/Auntie_Linda_App_Manual.docx
+DOCUMENTATION/Auntie_Lindas_POS_Code_Documentation.docx
+android/gradle/wrapper/gradle-wrapper.properties

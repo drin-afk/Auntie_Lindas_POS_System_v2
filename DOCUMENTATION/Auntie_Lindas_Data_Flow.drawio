@@ -1,0 +1,404 @@
+<mxfile host="app.diagrams.net" agent="Antigravity" pages="3">
+  <diagram id="page-1-system-navigation" name="1. System Architecture &amp; RBAC Flowchart">
+    <mxGraphModel dx="1020" dy="610" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1480" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1_start" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="START: Launch Auntie Linda&#39;s POS App" vertex="1">
+          <mxGeometry height="50" width="280" x="520" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_login" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="POS Terminal Login Screen (login)" vertex="1">
+          <mxGeometry height="55" width="280" x="520" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_mode" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Select Authentication Mode" vertex="1">
+          <mxGeometry height="80" width="240" x="540" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_cred" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Enter Username &amp; Password" vertex="1">
+          <mxGeometry height="55" width="210" x="260" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_pin" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Select Staff &amp;amp; Enter 4-Digit Quick PIN" vertex="1">
+          <mxGeometry height="55" width="230" x="850" y="212" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_hash" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#EDF2F7;strokeColor=#2D3748;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="PasswordHasher" vertex="1">
+          <mxGeometry height="60" width="360" x="480" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_valid" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Credentials Valid?" vertex="1">
+          <mxGeometry height="80" width="200" x="560" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_attempts" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF5F5;strokeColor=#C53030;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Failed Attempts &gt;= 5?" vertex="1">
+          <mxGeometry height="80" width="200" x="900" y="415" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_lockout" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FED7D7;strokeColor=#C53030;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Terminal Lockout (30s Timer) + Security Audit Log" vertex="1">
+          <mxGeometry height="60" width="230" x="1160" y="425" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_override" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Manager / Admin Supervisor PIN Override" vertex="1">
+          <mxGeometry height="55" width="230" x="1160" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_rbac" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Evaluate UserRole" vertex="1">
+          <mxGeometry height="85" width="260" x="530" y="535" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_cashier_hub" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Cashier POS Workspace (Cashier / Manager / Admin)" vertex="1">
+          <mxGeometry height="55" width="280" x="100" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_c_menu" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Counter Menu &amp;amp; Checkout (cashier)" vertex="1">
+          <mxGeometry height="50" width="280" x="100" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_c_custom" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Custom Cake Orders &amp;amp; Receipts (cashier/custom)" vertex="1">
+          <mxGeometry height="50" width="280" x="100" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_mgr_hub" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#7B341E;strokeColor=#5E0E10;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Store Operations Hub (Manager / Admin)" vertex="1">
+          <mxGeometry height="55" width="280" x="520" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_m_stocks" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Stocks &amp;amp; FEFO/FIFO Batch Control (admin/stocks)" vertex="1">
+          <mxGeometry height="50" width="280" x="520" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_m_txns" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Transactions, Voids, Refunds &amp;amp; E-Wallet Verify (admin/transactions)" vertex="1">
+          <mxGeometry height="50" width="280" x="520" y="825" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_adm_hub" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#2D3748;strokeColor=#1A202C;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Executive Administration Hub (Admin Only)" vertex="1">
+          <mxGeometry height="55" width="280" x="940" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_a_reports" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Sales Reports &amp;amp; Charts (admin)" vertex="1">
+          <mxGeometry height="45" width="280" x="940" y="750" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_a_products" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Products &amp;amp; Multi-Variant Catalog (admin/products)" vertex="1">
+          <mxGeometry height="45" width="280" x="940" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_a_users" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Staff Directory, 10-Perm RBAC &amp;amp; Audit (admin/users)" vertex="1">
+          <mxGeometry height="45" width="280" x="940" y="870" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_sync" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#E6FFFA;strokeColor=#2C7A7B;fontColor=#1A202C;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Offline-First Local Store + Supabase PostgreSQL Cloud Sync" vertex="1">
+          <mxGeometry height="70" width="560" x="380" y="960" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e1" edge="1" parent="1" source="p1_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_login" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e2" edge="1" parent="1" source="p1_login" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_mode" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e3" edge="1" parent="1" source="p1_mode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_cred" value="Password">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e4" edge="1" parent="1" source="p1_mode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_pin" value="Quick PIN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e5" edge="1" parent="1" source="p1_cred" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_hash" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e6" edge="1" parent="1" source="p1_pin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_hash" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e7" edge="1" parent="1" source="p1_hash" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_valid" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e8" edge="1" parent="1" source="p1_valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_attempts" value="No (Invalid)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e9" edge="1" parent="1" source="p1_attempts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_login" value="&lt; 5 Attempts">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e10" edge="1" parent="1" source="p1_attempts" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_lockout" value="5th Failure">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e11" edge="1" parent="1" source="p1_lockout" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_override" value="Supervisor PIN">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e12" edge="1" parent="1" source="p1_override" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=1;entryY=0.25;entryDx=0;entryDy=0;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_login" value="Unlocked">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e13" edge="1" parent="1" source="p1_valid" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_rbac" value="Yes (Authenticated)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e14" edge="1" parent="1" source="p1_rbac" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_cashier_hub" value="Cashier / All Staff">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e15" edge="1" parent="1" source="p1_rbac" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_mgr_hub" value="Manager / Admin">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e16" edge="1" parent="1" source="p1_rbac" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_adm_hub" value="Admin Only">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e17" edge="1" parent="1" source="p1_cashier_hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_c_menu" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e18" edge="1" parent="1" source="p1_c_menu" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_c_custom" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e19" edge="1" parent="1" source="p1_mgr_hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_m_stocks" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e20" edge="1" parent="1" source="p1_m_stocks" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_m_txns" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e21" edge="1" parent="1" source="p1_adm_hub" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_a_reports" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e22" edge="1" parent="1" source="p1_a_reports" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_a_products" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e23" edge="1" parent="1" source="p1_a_products" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_a_users" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e24" edge="1" parent="1" source="p1_c_custom" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_sync" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e25" edge="1" parent="1" source="p1_m_txns" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_sync" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1_e26" edge="1" parent="1" source="p1_a_users" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p1_sync" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-2-checkout-fifo" name="2. Counter Checkout &amp; FIFO Inventory Flowchart">
+    <mxGraphModel dx="708" dy="424" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1260" pageHeight="1260" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2_start" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="START: Walk-In Customer Order at Counter (cashier)" vertex="1">
+          <mxGeometry height="50" width="340" x="460" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_select" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Cashier Filters Catalog &amp; Taps Product Variant (e.g., Sliced / Tub / Whole)" vertex="1">
+          <mxGeometry height="55" width="360" x="450" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_stock" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="CartController.availableFor(p, v) &gt;= qty?" vertex="1">
+          <mxGeometry height="85" width="280" x="490" y="195" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_alert" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FED7D7;strokeColor=#C53030;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Block Addition &amp; Show Non-Stacking StockAlert Banner" vertex="1">
+          <mxGeometry height="55" width="260" x="860" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_add" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Bind Oldest Active Batch (BTH-YYMM-XX) &amp; Merge/Add Line to CartState" vertex="1">
+          <mxGeometry height="55" width="360" x="450" y="315" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_disc" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Select Fulfillment (Dine-In / Take-Out / Pickup) &amp; Optional Discount (Senior/PWD 20%)" vertex="1">
+          <mxGeometry height="60" width="360" x="450" y="400" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_math" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#EDF2F7;strokeColor=#2D3748;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Compute Exact Integer Centavos: total = subtotal - ((subtotal * percent) ~/ 100)" vertex="1">
+          <mxGeometry height="55" width="360" x="450" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_paymode" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Select Payment Channel" vertex="1">
+          <mxGeometry height="80" width="240" x="510" y="575" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_cash" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="CASH: Enter Tendered Centavos on Keypad / Quick Bills (Exact, P100, P500, P1000)" vertex="1">
+          <mxGeometry height="60" width="300" x="140" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_cash_ok" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Tendered &gt;= Total?" vertex="1">
+          <mxGeometry height="75" width="200" x="190" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_change" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Compute Change Due (paid - total) &amp; Set verified = true" vertex="1">
+          <mxGeometry height="55" width="300" x="140" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_ewallet" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="GCASH / MAYA / MARIBANK: Enter Digital Wallet Reference No" vertex="1">
+          <mxGeometry height="60" width="300" x="820" y="585" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_ref_ok" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Reference No &gt;= 4 Chars?" vertex="1">
+          <mxGeometry height="75" width="200" x="870" y="680" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_unverified" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Record Reference No &amp; Queue for Admin Verification (verified = false)" vertex="1">
+          <mxGeometry height="55" width="300" x="820" y="790" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_record" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="TransactionsController.recordTransaction(): Check idempotencyKey &amp; Generate OR-YYYYMMDD-XXXX" vertex="1">
+          <mxGeometry height="60" width="400" x="430" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_fifo" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="ProductsController._deductFromProduct(): Sort Batches by FEFO/FIFO &amp; Deduct Variant + Batch Stock" vertex="1">
+          <mxGeometry height="60" width="400" x="430" y="970" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_persist" parent="1" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#EDF2F7;strokeColor=#2D3748;fontColor=#1A202C;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="LocalPosStore + Enqueue Supabase SyncOutboxItem" vertex="1">
+          <mxGeometry height="65" width="360" x="450" y="1060" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_end" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="END: Display &amp; Print Official POS Receipt (ReceiptDialog)" vertex="1">
+          <mxGeometry height="50" width="340" x="460" y="1155" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e1" edge="1" parent="1" source="p2_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_select" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e2" edge="1" parent="1" source="p2_select" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_stock" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e3" edge="1" parent="1" source="p2_stock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_alert" value="No (Out of Stock)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e4" edge="1" parent="1" source="p2_stock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_add" value="Yes (In Stock)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e5" edge="1" parent="1" source="p2_add" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_disc" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e6" edge="1" parent="1" source="p2_disc" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_math" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e7" edge="1" parent="1" source="p2_math" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_paymode" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e8" edge="1" parent="1" source="p2_paymode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_cash" value="Cash">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e9" edge="1" parent="1" source="p2_paymode" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_ewallet" value="GCash / Maya / MariBank">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e10" edge="1" parent="1" source="p2_cash" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_cash_ok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e11" edge="1" parent="1" source="p2_cash_ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_cash" value="No (Under-Tender)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e12" edge="1" parent="1" source="p2_cash_ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_change" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e13" edge="1" parent="1" source="p2_ewallet" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_ref_ok" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e14" edge="1" parent="1" source="p2_ref_ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_ewallet" value="No (Missing Ref)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e15" edge="1" parent="1" source="p2_ref_ok" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_unverified" value="Yes">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e16" edge="1" parent="1" source="p2_change" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_record" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e17" edge="1" parent="1" source="p2_unverified" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_record" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e18" edge="1" parent="1" source="p2_record" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_fifo" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e19" edge="1" parent="1" source="p2_fifo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_persist" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2_e20" edge="1" parent="1" source="p2_persist" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p2_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram id="page-3-custom-orders-refunds" name="3. Custom Cake Orders, Voids &amp; Refunds Flowchart">
+    <mxGraphModel dx="708" dy="424" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1440" pageHeight="940" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p3_co_start" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="START A: Customer Requests Custom Cake / Bulk Order" vertex="1">
+          <mxGeometry height="50" width="340" x="120" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_co_form" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Open NewCustomOrderDialog: Enter Customer Info, Cake Specs, Pickup Date &amp; Total Price" vertex="1">
+          <mxGeometry height="60" width="340" x="120" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_co_paytype" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Initial Payment Type?" vertex="1">
+          <mxGeometry height="80" width="240" x="170" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_co_dep" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Record Downpayment Deposit (e.g., 50%) + Payment Channel" vertex="1">
+          <mxGeometry height="55" width="220" x="40" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_co_full" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Record 100% Full Payment + Payment Channel" vertex="1">
+          <mxGeometry height="55" width="220" x="310" y="325" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_co_save" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Save CustomOrder &amp; Auto-Generate Official Receipt (recordCustomOrderTransaction)" vertex="1">
+          <mxGeometry height="60" width="360" x="110" y="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_co_kitchen" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Kitchen Lifecycle: In Progress -&gt; Ready for Pickup" vertex="1">
+          <mxGeometry height="50" width="340" x="120" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_co_bal" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Customer Arrives: Balance Due &gt; 0?" vertex="1">
+          <mxGeometry height="80" width="260" x="160" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_co_settle" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Click &#39;Settle Balance &amp; Receipt&#39;: Collect Remaining Balance (Cash / E-Wallet)" vertex="1">
+          <mxGeometry height="55" width="360" x="110" y="715" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_co_end" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="END A: Mark Order &#39;Picked-up&#39; &amp; Sync Revenue to Sales Reports" vertex="1">
+          <mxGeometry height="50" width="340" x="120" y="810" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e1" edge="1" parent="1" source="p3_co_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_form" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e2" edge="1" parent="1" source="p3_co_form" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_paytype" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e3" edge="1" parent="1" source="p3_co_paytype" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_dep" value="Deposit">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e4" edge="1" parent="1" source="p3_co_paytype" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_full" value="Full Paid">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e5" edge="1" parent="1" source="p3_co_dep" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_save" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e6" edge="1" parent="1" source="p3_co_full" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_save" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e7" edge="1" parent="1" source="p3_co_save" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_kitchen" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e8" edge="1" parent="1" source="p3_co_kitchen" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_bal" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e9" edge="1" parent="1" source="p3_co_bal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_settle" value="Yes (Collect Balance)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e10" edge="1" parent="1" source="p3_co_bal" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_end" value="No (Already Paid)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e11" edge="1" parent="1" source="p3_co_settle" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_co_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_vr_start" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="START B: Request Transaction Void or Refund" vertex="1">
+          <mxGeometry height="50" width="340" x="760" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_vr_select" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FAF6F2;strokeColor=#5E0E10;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Select Completed Receipt (OR-YYYYMMDD-XXXX) in Receipts or Admin Ledger" vertex="1">
+          <mxGeometry height="55" width="340" x="760" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_vr_role" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Is Operator a Cashier?" vertex="1">
+          <mxGeometry height="80" width="240" x="810" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_vr_pin" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FEFCBF;strokeColor=#B7791F;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Prompt for Manager / Admin 4-Digit Supervisor PIN &amp;amp; Verify" vertex="1">
+          <mxGeometry height="55" width="260" x="1100" y="222" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_vr_restock" parent="1" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFBEB;strokeColor=#C05621;fontColor=#7B341E;fontStyle=1;fontSize=11;strokeWidth=1.5;" value="Restock Returned Items to Inventory?" vertex="1">
+          <mxGeometry height="80" width="260" x="800" y="330" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_vr_restore" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#E6FFFA;strokeColor=#2C7A7B;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="ProductsController.restoreStock(): Restore Exact Qty to Variant &amp; FIFO Batch" vertex="1">
+          <mxGeometry height="60" width="280" x="640" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_vr_spoil" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#FED7D7;strokeColor=#C53030;fontColor=#1A202C;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Do Not Restock (Write Off as Spoilage / Damaged Return)" vertex="1">
+          <mxGeometry height="60" width="280" x="960" y="450" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_vr_update" parent="1" style="rounded=1;arcSize=12;;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="Update PosTransaction Status (VOIDED / REFUNDED) &amp; Append TransactionAuditLog" vertex="1">
+          <mxGeometry height="60" width="360" x="750" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_vr_end" parent="1" style="rounded=1;arcSize=50;whiteSpace=wrap;html=1;fillColor=#5E0E10;strokeColor=#3B0809;fontColor=#FFFFFF;fontStyle=1;fontSize=12;strokeWidth=1.5;" value="END B: Persist Reversal Atomically &amp; Sync via Supabase RPC" vertex="1">
+          <mxGeometry height="50" width="340" x="760" y="660" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e12" edge="1" parent="1" source="p3_vr_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_select" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e13" edge="1" parent="1" source="p3_vr_select" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_role" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e14" edge="1" parent="1" source="p3_vr_role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_pin" value="Yes (Needs PIN)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e15" edge="1" parent="1" source="p3_vr_role" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_restock" value="No (Manager/Admin)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e16" edge="1" parent="1" source="p3_vr_pin" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_restock" value="PIN Verified">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e17" edge="1" parent="1" source="p3_vr_restock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_restore" value="Yes (Sealed/Fresh)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e18" edge="1" parent="1" source="p3_vr_restock" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_spoil" value="No (Spoiled)">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e19" edge="1" parent="1" source="p3_vr_restore" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_update" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e20" edge="1" parent="1" source="p3_vr_spoil" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_update" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p3_e21" edge="1" parent="1" source="p3_vr_update" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;;strokeColor=#2D3748;strokeWidth=1.5;fontSize=11;fontStyle=1;fontColor=#2D3748;labelBackgroundColor=#FFFFFF;endArrow=block;endFill=1;" target="p3_vr_end" value="">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

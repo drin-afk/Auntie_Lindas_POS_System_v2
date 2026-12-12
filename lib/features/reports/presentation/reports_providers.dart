@@ -31,17 +31,21 @@ const _weekdays = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 
 String _fmt(DateTime d) => '${_months[d.month - 1]} ${d.day}, ${d.year}';
 
+/// Returns `true` when [a] and [b] fall on the same calendar year, month, and day.
 bool isSameDay(DateTime a, DateTime b) =>
     a.year == b.year && a.month == b.month && a.day == b.day;
 
+/// Holds the currently selected report timeframe (Daily, Weekly, Monthly, or Custom).
 final reportPeriodProvider =
     StateProvider<ReportPeriod>((_) => ReportPeriod.weekly);
 
+/// Holds the anchor date used for Daily, Weekly, and Monthly sales reports.
 final reportSelectedDateProvider = StateProvider<DateTime>((_) {
   final now = DateTime.now();
   return DateTime(now.year, now.month, now.day);
 });
 
+/// Holds the start and end dates when the user selects a custom date range.
 final reportCustomRangeProvider = StateProvider<DateTimeRange>((_) {
   final now = DateTime.now();
   final end = DateTime(now.year, now.month, now.day);
@@ -57,6 +61,10 @@ const _seedTransactionIds = <String>{
   'TXN-20261021-001',
 };
 
+/// Computes the live [SalesReport] by combining baseline metrics with new completed sales.
+///
+/// Automatically recalculates whenever the selected period, date range, or
+/// [transactionsProvider] changes. Voided transactions are excluded from revenue.
 final salesReportProvider = Provider<SalesReport>((ref) {
   final period = ref.watch(reportPeriodProvider);
   final date = ref.watch(reportSelectedDateProvider);
@@ -64,6 +72,7 @@ final salesReportProvider = Provider<SalesReport>((ref) {
   final txns = ref.watch(transactionsProvider);
   final base = computeSalesReport(period, date, customRange);
 
+  // Filter out starter demo rows and voided sales so only live net sales are added.
   final liveTxns = txns.where(
     (t) =>
         !_seedTransactionIds.contains(t.transactionId) &&
@@ -71,6 +80,7 @@ final salesReportProvider = Provider<SalesReport>((ref) {
   );
   if (liveTxns.isEmpty) return base;
 
+  // Sum net centavos from live transactions and add them to the latest trend bar.
   final liveSalesCentavos =
       liveTxns.fold<int>(0, (sum, t) => sum + t.netAmountCentavos);
   final liveTxnCount = liveTxns.length;
@@ -94,6 +104,7 @@ final salesReportProvider = Provider<SalesReport>((ref) {
   );
 });
 
+/// Builds a [SalesReport] for the given [period], anchor [date], and [customRange].
 SalesReport computeSalesReport(
   ReportPeriod period,
   DateTime date,
